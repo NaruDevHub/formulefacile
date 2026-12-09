@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Générateur de formules Excel en français</title>
+<meta name="description" content="Décris ce que tu veux calculer, obtiens la formule Excel ou Google Sheets en français, avec les bons noms de fonctions et les points-virgules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papier:#f7f8f4; --encre:#1b2a22; --grille:#d9ded3; --vert:#1d6b43; --vert-clair:#e3f0e8; --alerte:#a63d2f; --gris:#5d6b62;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --papier:#121915; --encre:#e8eee9; --grille:#26322b; --vert:#4fb27d; --vert-clair:#1b2c22; --alerte:#e58a7d; --gris:#97a69c; color-scheme: dark; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-padding-top:env(safe-area-inset-top,0px)}
+  body{
+    margin:0; padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+    background-color:var(--papier);
+    background-image:linear-gradient(var(--grille) 1px,transparent 1px),linear-gradient(90deg,var(--grille) 1px,transparent 1px);
+    background-size:44px 28px; color:var(--encre);
+    font-family:"Source Sans 3",system-ui,sans-serif; font-size:18px; line-height:1.5;
+  }
+  main{max-width:720px;margin:0 auto;padding:48px 20px 64px}
+  h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+  .intro{color:var(--gris);margin:0 0 32px;max-width:52ch}
+  .carte{background:var(--papier);border:2px solid var(--encre);padding:20px}
+  label{display:block;font-weight:600;margin-bottom:6px}
+  textarea,select{
+    width:100%;font:inherit;color:inherit;background:var(--papier);
+    border:1.5px solid var(--grille);border-radius:0;padding:12px;
+  }
+  textarea{min-height:110px;resize:vertical}
+  textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--vert);outline-offset:1px}
+  .ligne{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:16px}
+  .ligne > div{flex:1 1 200px}
+  button{
+    font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--encre);
+    background:var(--vert);color:#fff;padding:12px 20px;border-radius:0;
+  }
+  button:disabled{opacity:.55;cursor:wait}
+  .reste{margin:12px 0 0;color:var(--gris);font-size:.95rem}
+  #resultat{margin-top:28px}
+  .formule{
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:1rem;
+    background:var(--vert-clair);border:2px solid var(--vert);padding:14px;
+    overflow-x:auto;white-space:pre-wrap;word-break:break-word;margin:0 0 10px;
+  }
+  .btn-copier{background:var(--papier);color:var(--encre);padding:8px 14px;font-size:.95rem}
+  .explication{margin:14px 0 0;max-width:60ch}
+  .erreur{color:var(--alerte);font-weight:600}
+  .pro{border:2px dashed var(--vert);padding:16px;margin-top:20px}
+  .pro strong{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+  footer{margin-top:40px;color:var(--gris);font-size:.9rem}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ta formule Excel, en français.</h1>
+  <p class="intro">Décris ce que tu veux calculer. Tu obtiens la formule avec les bons noms de fonctions (SI, RECHERCHEV, SOMME.SI.ENS) et les points-virgules, prête à coller.</p>
+
+  <section class="carte" aria-label="Générateur">
+    <label for="question">Que veux-tu calculer ?</label>
+    <textarea id="question" maxlength="500" placeholder="Ex. : additionner les ventes de la colonne C quand la ville en colonne A est Paris et que le mois en colonne B est mars"></textarea>
+
+    <div class="ligne">
+      <div>
+        <label for="logiciel">Logiciel</label>
+        <select id="logiciel">
+          <option value="excel">Excel (français)</option>
+          <option value="sheets">Google Sheets (français)</option>
+        </select>
+      </div>
+      <button id="go" type="button">Générer la formule</button>
+    </div>
+    <p class="reste" id="reste"></p>
+  </section>
+
+  <section id="resultat" aria-live="polite" hidden>
+    <pre class="formule" id="formule"></pre>
+    <button class="btn-copier" id="copier" type="button">Copier la formule</button>
+    <p class="explication" id="explication"></p>
+  </section>
+
+  <section class="pro" id="pro" hidden>
+    <strong>Tu as utilisé tes 3 formules gratuites du jour.</strong>
+    <p>L'offre Pro (formules illimitées, correction de formules cassées, macros) arrive bientôt. Reviens demain pour 3 nouvelles formules gratuites.</p>
+  </section>
+
+  <p class="erreur" id="erreur" role="alert" hidden></p>
+
+  <footer>Vérifie toujours le résultat sur tes données avant de l'utiliser pour un travail important.</footer>
+</main>
+
+<script>
+(function(){
+  var LIMITE = 3;
+  var $ = function(id){ return document.getElementById(id); };
+
+  function aujourdhui(){ return new Date().toISOString().slice(0,10); }
+
+  function lireCompteur(){
+    try{
+      var brut = localStorage.getItem("formule-fr-compteur");
+      var c = brut ? JSON.parse(brut) : null;
+      if(c && c.jour === aujourdhui()) return c.n;
+    }catch(e){}
+    return 0;
+  }
+  function ecrireCompteur(n){
+    try{ localStorage.setItem("formule-fr-compteur", JSON.stringify({jour:aujourdhui(), n:n})); }catch(e){}
+  }
+
+  function majReste(){
+    var n = lireCompteur();
+    var restant = Math.max(0, LIMITE - n);
+    $("reste").textContent = restant > 0
+      ? restant + " formule" + (restant > 1 ? "s" : "") + " gratuite" + (restant > 1 ? "s" : "") + " restante" + (restant > 1 ? "s" : "") + " aujourd’hui."
+      : "";
+    $("pro").hidden = restant > 0;
+    $("go").disabled = restant === 0;
+  }
+
+  function montrerErreur(msg){
+    $("erreur").textContent = msg;
+    $("erreur").hidden = !msg;
+  }
+
+  $("go").addEventListener("click", function(){
+    montrerErreur("");
+    var question = $("question").value.trim();
+    if(question.length < 5){ montrerErreur("Décris ce que tu veux calculer (5 caractères minimum)."); return; }
+    if(lireCompteur() >= LIMITE){ majReste(); return; }
+
+    var bouton = $("go");
+    bouton.disabled = true;
+    bouton.textContent = "Génération…";
+
+    fetch("/api/formule", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({question:question, logiciel:$("logiciel").value})
+    })
+    .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+    .then(function(res){
+      if(!res.ok){ montrerErreur(res.d.erreur || "Une erreur est survenue."); return; }
+      if(!res.d.formule){ montrerErreur(res.d.explication || "Aucune formule trouvée."); return; }
+      $("formule").textContent = res.d.formule;
+      $("explication").textContent = res.d.explication;
+      $("resultat").hidden = false;
+      ecrireCompteur(lireCompteur() + 1);
+    })
+    .catch(function(){ montrerErreur("Connexion impossible. Vérifie ta connexion et réessaie."); })
+    .then(function(){
+      bouton.textContent = "Générer la formule";
+      majReste();
+    });
+  });
+
+  $("copier").addEventListener("click", function(){
+    var texte = $("formule").textContent;
+    var b = $("copier");
+    function ok(){ b.textContent = "Copiée"; setTimeout(function(){ b.textContent = "Copier la formule"; }, 1500); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(texte).then(ok).catch(function(){});
+    }
+  });
+
+  majReste();
+})();
+</script>
+</body>
+</html>
