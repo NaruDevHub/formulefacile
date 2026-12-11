@@ -593,10 +593,7 @@ var INFOS = {
   date: "11 décembre 2026"                  // Date de dernière mise à jour des pages légales
 };
 
-/* Supabase : colle ici l'adresse du projet et la clé PUBLIQUE (sb_publishable_...).
-   Ne mets JAMAIS la clé secrète ici. */
-var SUPABASE_URL = "";
-var SUPABASE_PUBLISHABLE_KEY = "";
+/* Supabase : l'adresse et la clé publique sont lues automatiquement depuis Vercel (rien à remplir ici). */
 
 /* Boutons de connexion affichés (Apple demande un compte Apple Developer payant) */
 var CONNEXION = { google: true, apple: false };
@@ -612,7 +609,7 @@ var ROLES = {
 };
 
 /* ============================================================ */
-(function(){
+function demarrer(CFG){
   var $ = function(id){ return document.getElementById(id); };
 
   /* ---------- Infos légales ---------- */
@@ -624,8 +621,8 @@ var ROLES = {
   /* ---------- Connexion à Supabase ---------- */
   var sb = null;
   try{
-    if(window.supabase && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY){
-      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    if(window.supabase && CFG.url && CFG.cle){
+      sb = window.supabase.createClient(CFG.url, CFG.cle);
     }
   }catch(e){ sb = null; }
 
@@ -1230,7 +1227,13 @@ var ROLES = {
   afficher();
   chargerAnnonces();
   majInterface();
-})();
+}
+
+/* Récupère les réglages Supabase auprès du serveur, puis démarre le site */
+fetch("/api/config")
+  .then(function(r){ return r.json(); })
+  .catch(function(){ return {}; })
+  .then(function(cfg){ demarrer(cfg || {}); });
 </script>
 </body>
 </html>
