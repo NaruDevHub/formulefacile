@@ -404,6 +404,79 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
 .lot,.msg-tete .sujet{text-wrap:balance}
 .lien-pseudo .pdp,.lien-pseudo img{margin:0}
 .annonce .auteur{margin-bottom:6px}
+
+/* ===== Badge FONDATEUR (le plus prestigieux : dégradé or/jaune/orange, couronne, halo et reflet animés) ===== */
+.b-fondateur{
+  --c1:#ffe14d;--c2:#ff8a00;--t:#3b1d00;border-color:#7a3d00;font-weight:800;padding-right:10px;
+  text-shadow:0 1px 0 rgba(255,255,255,.5);
+  background:linear-gradient(120deg,#fff27a 0%,#ffc21a 35%,#ff8a00 70%,#ffb52e 100%);background-size:220% 100%;
+  box-shadow:0 0 0 1px rgba(255,222,100,.95),0 0 9px 2px rgba(255,170,0,.65),0 0 20px 4px rgba(255,138,0,.35);
+  animation:halo-fondateur 2.8s ease-in-out infinite,flux-fondateur 7s linear infinite;
+}
+.b-fondateur svg{width:16px;height:16px;filter:drop-shadow(0 0 2px rgba(255,255,255,.95))}
+.b-fondateur::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.98),transparent);animation-duration:3.2s}
+@keyframes halo-fondateur{
+  0%,100%{box-shadow:0 0 0 1px rgba(255,222,100,.95),0 0 8px 2px rgba(255,170,0,.55),0 0 16px 3px rgba(255,138,0,.28)}
+  50%{box-shadow:0 0 0 1px rgba(255,240,150,1),0 0 14px 4px rgba(255,190,0,.85),0 0 30px 8px rgba(255,138,0,.5)}
+}
+@keyframes flux-fondateur{0%{background-position:0 0}100%{background-position:220% 0}}
+@media (prefers-reduced-motion: reduce){.b-fondateur{animation:none}}
+
+/* ===== Classement : places libres ===== */
+.classement li.libre{opacity:.55;border-style:dashed}
+.classement li.libre .pdp-vide{width:44px;height:44px;border:2px dashed var(--grille);display:block}
+.classement li.libre .nom{color:var(--gris)}
+
+/* ===== Tableau de bord Fondateur ===== */
+#btn-fondateur .ico{fill:#f5b800;stroke:#3a2a00}
+#vue-fondateur h1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#fd-onglets{overflow-x:auto;flex-wrap:nowrap;max-width:100%}
+#fd-onglets .onglet{white-space:nowrap;flex:1 0 auto;padding:12px 16px}
+.groupe-kpi h2{font-size:1.2rem;margin:26px 0 0}
+.groupe-kpi .stats{margin:10px 0 0}
+.kpi small{display:block;color:var(--gris);font-size:.8rem;margin-top:3px}
+.kpi.alerte{border-color:var(--alerte)}
+.kpi.vert{border-color:var(--vert);background:var(--vert-clair)}
+.jauge{height:16px;border:2px solid var(--encre);background:var(--papier);margin:8px 0 4px}
+.jauge i{display:block;height:100%;background:var(--vert)}
+.jauge.haut i{background:var(--alerte)}
+.periodes{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.periodes .petit-btn.actif{background:var(--vert);color:#fff;border-color:var(--vert)}
+.graph{border:2px solid var(--encre);padding:12px 14px;margin:0 0 16px;background:var(--papier)}
+.graph h3{margin:0 0 8px;font-size:1.05rem}
+.graph svg{width:100%;height:auto;display:block}
+.graph .legende{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem;margin:8px 0 0}
+.graph .legende i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.graph details{margin-top:8px;font-size:.9rem}
+.graph table{border-collapse:collapse;width:100%;margin-top:6px}
+.graph th,.graph td{border:1px solid var(--grille);padding:3px 6px;text-align:right}
+.graph th:first-child,.graph td:first-child{text-align:left}
+.recherche{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 14px}
+@media (min-width:700px){.recherche{grid-template-columns:1fr 230px}}
+.recherche input,.recherche select{font:inherit;padding:10px 12px;border:2px solid var(--encre);background:var(--papier);color:var(--encre);border-radius:0;min-height:46px;width:100%}
+.user{border:2px solid var(--encre);background:var(--papier);padding:12px 14px;margin:0 0 10px;display:grid;gap:10px}
+.user .tete{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.user .tete .espace{flex:1}
+.fiche{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 18px;margin:0}
+.fiche dt{font-size:.74rem;color:var(--gris);text-transform:uppercase;letter-spacing:.04em}
+.fiche dd{margin:0;overflow-wrap:anywhere}
+.point{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--grille);border:1.5px solid var(--encre);margin-right:6px}
+.point.on{background:#2fcf6b;box-shadow:0 0 0 3px rgba(47,207,107,.3)}
+.etiq{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 6px;border:1.5px solid var(--encre);white-space:nowrap}
+.etiq.rouge{border-color:var(--alerte);color:var(--alerte)}
+.etiq.or{background:#ffd34d;color:#3a2600;border-color:#7a5a00}
+.actions-groupe{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.journal-ligne{border-left:4px solid var(--vert);padding:6px 10px;margin:0 0 8px;background:var(--vert-clair);font-size:.95rem;overflow-wrap:anywhere}
+.journal-ligne small{color:var(--gris)}
+.pagination{display:flex;gap:10px;align-items:center;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.avertissement-fd{border:2px dashed var(--or);padding:10px 12px;margin:10px 0;font-size:.95rem}
+.fenetre .choix-ligne{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.fenetre .choix-ligne input[type=date]{font:inherit;padding:6px 8px;border:2px solid var(--encre);background:var(--papier);color:var(--encre)}
+.fenetre label.coche{margin-bottom:8px}
+.fenetre .bloc-gestion{border-top:1px solid var(--grille);margin-top:12px;padding-top:12px}
+.fenetre .bloc-gestion h3{margin:0 0 8px;font-size:1rem}
+.fenetre input[type=text],.fenetre input[type=password],.fenetre textarea,.fenetre select{font:inherit;padding:8px 10px;border:2px solid var(--encre);background:var(--papier);color:var(--encre);border-radius:0;width:100%}
+.grille-mod-avatars{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
 </style>
 </head>
 <body>
@@ -431,6 +504,10 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>
         <span class="txt">Nouveautés</span>
         <span class="pastille" id="pastille-nl" hidden></span>
+      </a>
+      <a class="btn-nav" href="#fondateur" id="btn-fondateur" aria-label="Tableau de bord Fondateur" hidden>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 2 7l5 4 5-7 5 7 5-4-1 11z" stroke-linejoin="round"/></svg>
+        <span class="txt">Fondateur</span>
       </a>
       <a class="btn-abo" href="#tarifs">
         <span class="couronne" aria-hidden="true">
@@ -636,6 +713,43 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
   </section>
 </main>
 
+<!-- ============ TABLEAU DE BORD FONDATEUR ============ -->
+<main class="enveloppe large" id="vue-fondateur" hidden>
+  <h1>Tableau de bord <span class="bdg b-fondateur" style="font-size:.9rem;cursor:default" data-badge="founder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 2 7l5 4 5-7 5 7 5-4-1 11z"/></svg>Fondateur</span></h1>
+  <p class="message err" id="fd-acces" hidden>Cette page est réservée aux Fondateurs.</p>
+  <div id="fd-contenu" hidden>
+    <p class="petit" id="fd-maj" style="margin-top:0"></p>
+    <p class="message err" id="fd-erreur" hidden></p>
+    <div class="onglets" role="tablist" id="fd-onglets" aria-label="Sections du tableau de bord">
+      <button class="onglet actif" type="button" data-fd="apercu">Vue d’ensemble</button>
+      <button class="onglet" type="button" data-fd="graph">Graphiques</button>
+      <button class="onglet" type="button" data-fd="finance">Finances</button>
+      <button class="onglet" type="button" data-fd="users">Utilisateurs</button>
+      <button class="onglet" type="button" data-fd="journal">Journal</button>
+    </div>
+    <section id="fd-apercu"></section>
+    <section id="fd-graph" hidden></section>
+    <section id="fd-finance" hidden></section>
+    <section id="fd-users" hidden>
+      <div id="fd-liste-zone">
+        <div class="recherche">
+          <input type="search" id="fd-recherche" placeholder="Rechercher un pseudo, un e-mail ou un identifiant" aria-label="Rechercher un compte" autocomplete="off" maxlength="100">
+          <select id="fd-filtre" aria-label="Filtrer les comptes"></select>
+        </div>
+        <p class="petit" id="fd-total" style="margin:0 0 12px"></p>
+        <div id="fd-liste"></div>
+        <div class="pagination" id="fd-pagination" hidden></div>
+      </div>
+      <div id="fd-detail" hidden></div>
+    </section>
+    <section id="fd-journal" hidden>
+      <div class="recherche"><select id="fd-journal-filtre" aria-label="Filtrer par type d’action"></select></div>
+      <div id="fd-journal-liste"></div>
+      <p><button class="btn clair" id="fd-journal-plus" type="button" hidden>Voir plus ancien</button></p>
+    </section>
+  </div>
+</main>
+
 <!-- ============ PROFIL PUBLIC ============ -->
 <main class="enveloppe texte" id="vue-profil" hidden>
   <button class="btn clair retour" type="button" id="profil-retour">← Retour</button>
@@ -755,7 +869,7 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
   <p>Le service numérique étant fourni dès la souscription, tu demandes expressément son exécution immédiate et reconnais perdre, dans les limites permises par la loi, ton droit de rétractation de 14 jours.</p>
 
   <h2>8. Classement du mois, badges et récompense</h2>
-  <p>Le classement compte le nombre de formules générées chaque mois (fuseau horaire de Paris) par les comptes connectés ayant un pseudo. Seules les demandes réussies sont comptées ; une même question n’est comptée qu’une fois par jour et le comptage est plafonné par jour. Le classement repart de zéro au début de chaque mois. Les trois premiers reçoivent un badge TOP #1, #2 ou #3 pendant tout le mois suivant. La personne classée première reçoit 14 jours de générations illimitées. Les administrateurs apparaissent dans le classement « hors concours » : ils ne reçoivent ni badge TOP ni récompense. La récompense ne se convertit pas en argent ; si la personne a un abonnement annuel, elle est mise en réserve et démarre automatiquement à la fin de cet abonnement s’il n’est pas renouvelé ; plusieurs récompenses sont mises en file d’attente, jamais perdues. L’éditeur peut exclure du classement et du lot toute personne ayant triché ou utilisé des moyens automatiques.</p>
+  <p>Le classement compte le nombre de formules générées chaque mois (fuseau horaire de Paris) par les comptes connectés ayant un pseudo. Seules les demandes réussies sont comptées ; une même question n’est comptée qu’une fois par jour et le comptage est plafonné par jour. Le classement repart de zéro au début de chaque mois. Les trois premiers reçoivent un badge TOP #1, #2 ou #3 pendant tout le mois suivant. La personne classée première reçoit 14 jours de générations illimitées. Les administrateurs et les fondateurs participent au classement comme tout le monde, avec exactement les mêmes règles. La récompense ne se convertit pas en argent ; si la personne a un abonnement annuel, elle est mise en réserve et démarre automatiquement à la fin de cet abonnement s’il n’est pas renouvelé ; plusieurs récompenses sont mises en file d’attente, jamais perdues. L’éditeur peut exclure du classement et du lot toute personne ayant triché ou utilisé des moyens automatiques.</p>
   <p>Les badges « Utilisateur actif », « Utilisateur certifié » et « Membre fidèle » sont attribués manuellement par l’équipe. Le badge « certifié » ne constitue pas une vérification d’identité.</p>
 
   <h2>9. Messagerie et notifications</h2>
@@ -781,6 +895,8 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
     <li><strong>Ta description :</strong> le texte que tu écris pour obtenir une formule est envoyé à un prestataire d’intelligence artificielle (Anthropic) pour générer la réponse. N’y mets pas de données personnelles ou confidentielles.</li>
     <li><strong>Compte :</strong> ton adresse email, et ton mot de passe (stocké chiffré) si tu t’inscris par email. Si tu te connectes avec Google, nous recevons ton adresse email. Ces données sont gérées par notre prestataire Supabase.</li>
     <li><strong>Profil public :</strong> ton pseudo, ta photo, tes badges, ta date d’inscription, ton rang, tes podiums et ton nombre total de formules sont publics. Ton email n’est jamais affiché.</li>
+    <li><strong>Présence en ligne :</strong> pour savoir combien de personnes utilisent le site en ce moment, ton navigateur envoie toutes les minutes un identifiant aléatoire (stocké dans ton navigateur), et ton compte si tu es connecté. Aucune adresse IP n’est conservée dans ce but ; ces données sont supprimées automatiquement après 24 heures.</li>
+    <li><strong>Modération :</strong> les actions de l’équipe sur un compte (changement de pseudo, avertissement, suspension, badges, Premium offert) sont enregistrées dans un journal réservé aux fondateurs, conservé 24 mois pour la sécurité du site et le respect de tes droits.</li>
     <li><strong>Messages :</strong> les messages que l’équipe t’envoie et ta réponse éventuelle sont stockés sur le site. Un message signalé est lu par l’équipe.</li>
     <li><strong>Emails :</strong> si tu ne les as pas désactivés, certains messages te sont aussi envoyés par email via notre prestataire d’envoi (Resend). Ton adresse email lui est transmise pour cela.</li>
     <li><strong>Compteurs :</strong> pour limiter les essais, nous comptons tes demandes par jour ou par période. Si tu n’es pas connecté, le compteur est lié à une empreinte chiffrée de ton adresse IP (non réversible).</li>
@@ -795,7 +911,7 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
   <p>Les journaux techniques sont conservés au maximum 12 mois. Les données de compte sont conservées jusqu’à la suppression du compte, puis pendant la durée imposée par la loi pour les données de facturation.</p>
 
   <h2>Cookies</h2>
-  <p>Le site n’utilise ni cookies publicitaires, ni outil de suivi. Le navigateur garde uniquement ta session de connexion.</p>
+  <p>Le site n’utilise ni cookies publicitaires, ni outil de suivi. Le navigateur garde uniquement ta session de connexion et un identifiant technique aléatoire qui sert à compter les personnes en ligne.</p>
 
   <h2>Tes droits</h2>
   <p>Tu peux demander l’accès, la correction ou la suppression de tes données en écrivant à <span data-info="email"></span>. Tu peux aussi saisir la CNIL (cnil.fr) en cas de difficulté.</p>
@@ -838,9 +954,11 @@ var ICONES = {
   bolt: '<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
   check: '<path d="M12 2l2.4 1.6 2.9-.1 1 2.7 2.4 1.7-.9 2.8.9 2.8-2.4 1.7-1 2.7-2.9-.1L12 22l-2.4-1.6-2.9.1-1-2.7L3.3 16l.9-2.8-.9-2.8 2.4-1.7 1-2.7 2.9.1z"/><path d="M8 12l3 3 5-6" fill="none" stroke="#0b64a8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   diamond: '<path d="M6 3h12l4 6-10 13L2 9z"/>',
-  equipe: '<path d="M12 2 4 5v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11V5z"/>'
+  equipe: '<path d="M12 2 4 5v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11V5z"/>',
+  crown: '<path d="M3 18 2 7l5 4 5-7 5 7 5-4-1 11z"/><rect x="3" y="19" width="18" height="2.4"/>'
 };
 var BADGES = {
+  founder: { lib: "Fondateur", cl: "b-fondateur", ico: "crown", desc: "Fondateur de FormuleFacile : le rang le plus élevé, avec tous les pouvoirs d’administration." },
   admin: { lib: "Administrateur", cl: "b-admin", ico: "shield", desc: "Membre de l’équipe qui administre FormuleFacile." },
   premium_annuel: { lib: "Premium annuel", cl: "b-annuel", ico: "star", desc: "Abonné au plan Premium annuel : formules illimitées." },
   premium_mensuel: { lib: "Premium mensuel", cl: "b-mensuel", ico: "star", desc: "Abonné au plan Premium mensuel : 150 formules par période." },
@@ -852,6 +970,7 @@ var BADGES = {
   fidele: { lib: "Membre fidèle", cl: "b-fidele", ico: "diamond", desc: "Attribué par l’équipe aux membres présents depuis longtemps." }
 };
 var BADGES_MANUELS = [["actif", "Utilisateur actif"], ["certifie", "Utilisateur certifié"], ["fidele", "Membre fidèle"]];
+var ORDRE_BADGES = ["founder", "admin", "top1", "top2", "top3", "premium_annuel", "premium_mensuel", "actif", "certifie", "fidele"];
 
 /* ---------- Petits outils (sans dépendance) ---------- */
 function svg(nom, classe) {
@@ -921,7 +1040,9 @@ function badgeEl(code) {
 }
 function rendreBadges(codes) {
   var c = h("span", { class: "badges" });
-  (codes || []).forEach(function (code) { var e = badgeEl(code); if (e) c.appendChild(e); });
+  /* Ordre fixe : Fondateur d'abord, puis Administrateur, TOP, Premium, badges de l'équipe */
+  (codes || []).slice().sort(function (a, b) { var x = ORDRE_BADGES.indexOf(a), y = ORDRE_BADGES.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); })
+    .forEach(function (code) { var e = badgeEl(code); if (e) c.appendChild(e); });
   return c;
 }
 function initInfobulle() {
@@ -967,6 +1088,7 @@ function demarrer(CFG) {
   function etatVide() {
     return { connecte: false, email: null, role: "user", pseudo: null, avatar: null, plan: "gratuit", statut: "aucun", fin_periode: null,
       niveau: "gratuit", illimite: false, periode: "jour", max: 3, restants: null, recompense: false, recompense_fin: null,
+      est_admin: false, est_fondateur: false, id: null, offert_type: null, offert_fin: null,
       recompenses_reserve: 0, badges: [], notifs_email: true, membre_depuis: null };
   }
   var session = null, etat = etatVide();
@@ -974,6 +1096,8 @@ function demarrer(CFG) {
   var modeAuth = "connexion", recuperation = false, editionProfil = false, dernierEmail = "";
   var canal = null;
 
+  /* Administrateur OU Fondateur (le serveur revérifie de toute façon chaque action) */
+  function estAdm() { return !!(etat.connecte && (etat.est_admin || etat.role === "admin" || etat.role === "founder")); }
   function jeton() { return session && session.access_token ? session.access_token : null; }
   function api(chemin, options) {
     options = options || {};
@@ -1065,11 +1189,11 @@ function demarrer(CFG) {
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") majCompteurs(); });
 
   /* ---------- Navigation ---------- */
-  var vues = ["accueil", "tarifs", "classement", "nouveautes", "messagerie", "profil", "compte", "mentions", "cgu", "confidentialite"];
+  var vues = ["accueil", "tarifs", "classement", "nouveautes", "messagerie", "profil", "fondateur", "compte", "mentions", "cgu", "confidentialite"];
   var titres = {
     accueil: "FormuleFacile – Formules Excel et Google Sheets en français", tarifs: "Abonnements – FormuleFacile",
     classement: "Classement du mois – FormuleFacile", nouveautes: "Nouveautés – FormuleFacile", messagerie: "Messagerie – FormuleFacile",
-    profil: "Profil – FormuleFacile", compte: "Mon compte – FormuleFacile", mentions: "Mentions légales – FormuleFacile",
+    profil: "Profil – FormuleFacile", fondateur: "Tableau de bord Fondateur – FormuleFacile", compte: "Mon compte – FormuleFacile", mentions: "Mentions légales – FormuleFacile",
     cgu: "Conditions d’utilisation et de vente – FormuleFacile", confidentialite: "Politique de confidentialité – FormuleFacile"
   };
   var vueCourante = "accueil", pile = [], argProfil = null, signature = "";
@@ -1086,6 +1210,7 @@ function demarrer(CFG) {
     if (hsh === "nouveautes") { chargerNouveautes(true).then(marquerNouveautesVues); }
     if (hsh === "messagerie") { ouvrirMessagerie(); }
     if (hsh === "profil") { argProfil = arg; rendreProfil(arg); }
+    if (hsh === "fondateur") ouvrirFondateur(); else arreterFondateur();
   }
   window.addEventListener("hashchange", function () {
     var cur = location.hash || "#accueil";
@@ -1098,6 +1223,7 @@ function demarrer(CFG) {
 
   /* ---------- Interface selon le compte ---------- */
   function texteRestant() {
+    if (etat.role === "founder") return "Compte Fondateur : formules illimitées.";
     if (etat.role === "admin") return "Compte administrateur : formules illimitées.";
     if (etat.niveau === "annuel") return "Premium annuel : formules illimitées.";
     if (etat.recompense) return "Récompense du classement : formules illimitées jusqu’au " + dateLongue(etat.recompense_fin) + ".";
@@ -1120,7 +1246,7 @@ function demarrer(CFG) {
   function detailCompte() {
     var abonne = etat.plan !== "gratuit" && (etat.statut === "active" || etat.statut === "trialing");
     var t;
-    if (etat.role === "admin") t = "Accès illimité aux formules. Tu peux publier des nouveautés et écrire aux membres.";
+    if (estAdm()) t = "Accès illimité aux formules. Tu peux publier des nouveautés et écrire aux membres." + (etat.role === "founder" ? " Tu as accès au tableau de bord Fondateur." : "");
     else if (etat.niveau === "annuel") t = "Premium annuel : formules illimitées." + (etat.fin_periode ? " Période en cours jusqu’au " + dateLongue(etat.fin_periode) + "." : "");
     else if (etat.niveau === "mensuel") {
       t = etat.recompense ? "Premium mensuel + récompense : tes formules sont illimitées jusqu’au " + dateLongue(etat.recompense_fin) + " et ne sont pas décomptées de tes " + etat.max + " formules."
@@ -1136,7 +1262,8 @@ function demarrer(CFG) {
     majLimite();
     $("txt-compte").textContent = etat.connecte ? "Compte" : "Connexion";
     $("btn-compte").setAttribute("aria-label", etat.connecte ? "Mon compte" : "Connexion");
-    $("onglet-admin").hidden = !(etat.connecte && etat.role === "admin");
+    $("onglet-admin").hidden = !estAdm();
+    $("btn-fondateur").hidden = !(etat.connecte && etat.est_fondateur);
     $("bloc-invite").hidden = etat.connecte || recuperation;
     $("bloc-newmdp").hidden = !recuperation;
     $("bloc-connecte").hidden = !etat.connecte || recuperation;
@@ -1148,7 +1275,7 @@ function demarrer(CFG) {
       vider($("c-badges")).appendChild(rendreBadges(etat.badges));
       $("c-badge").hidden = true;
       $("c-detail").textContent = detailCompte();
-      $("c-abo").hidden = etat.niveau === "annuel" || etat.role === "admin" || etat.niveau === "mensuel";
+      $("c-abo").hidden = etat.niveau === "annuel" || estAdm() || etat.niveau === "mensuel";
       $("c-portail").hidden = !(etat.plan !== "gratuit" || etat.statut !== "aucun");
       var pub = $("c-public"); pub.hidden = !etat.pseudo; if (etat.pseudo) pub.setAttribute("href", "#profil/" + encodeURIComponent(etat.pseudo));
       var montrer = !etat.pseudo || editionProfil;
@@ -1162,17 +1289,17 @@ function demarrer(CFG) {
       }
     }
     document.querySelectorAll("[data-plan]").forEach(function (bt) {
-      if (etat.role === "admin" && etat.connecte) { bt.textContent = "Accès illimité (admin)"; bt.disabled = true; }
+      if (estAdm()) { bt.textContent = "Accès illimité (équipe)"; bt.disabled = true; }
       else if (etat.connecte && etat.plan !== "gratuit" && (etat.statut === "active" || etat.statut === "trialing")) { bt.textContent = "Abonnement actif"; bt.disabled = true; }
       else { bt.textContent = "S’abonner"; bt.disabled = false; }
     });
-    $("form-pub").hidden = !(etat.connecte && etat.role === "admin");
+    $("form-pub").hidden = !estAdm();
     majPastilles();
   }
   function rafraichirStatut() {
     return api("/api/statut").then(function (res) {
       if (res.ok && res.d && typeof res.d.connecte === "boolean") { etat = res.d; }
-      majInterface();
+      majInterface(); battement();
       /* Si on était déjà sur une page (profil, messagerie…) avant de connaître le compte, on la redessine */
       var sig = etat.connecte + "|" + etat.role + "|" + etat.pseudo;
       var change = sig !== signature; signature = sig;
@@ -1182,6 +1309,7 @@ function demarrer(CFG) {
         else if (vueCourante === "messagerie") ouvrirMessagerie();
         else if (vueCourante === "nouveautes") { rendreNouveautes(); marquerNouveautesVues(); }
         else if (vueCourante === "classement") chargerClassement();
+        else if (vueCourante === "fondateur") ouvrirFondateur();
       });
     }).catch(function () { majInterface(); });
   }
@@ -1412,7 +1540,7 @@ function demarrer(CFG) {
   function chargerClassement() {
     var mois = moisClassement === "precedent" ? debutMoisParis(-1) : debutMoisParis(0);
     $("classement-sous-titre").textContent = "Les personnes qui ont fait le plus de demandes en " + nomMois(mois) + ". Le classement repart de zéro chaque mois (heure de Paris).";
-    $("classement-regle").textContent = "Les administrateurs apparaissent « hors concours » : ils ne reçoivent ni badge TOP ni récompense. Seules les demandes réussies comptent.";
+    $("classement-regle").textContent = "Tout le monde concourt avec les mêmes règles, équipe comprise. Seules les demandes réussies comptent, une même question n’est comptée qu’une fois par jour.";
     var inv = vider($("classement-invite"));
     if (sb && !etat.connecte) { inv.hidden = false; inv.appendChild(h("a", { href: "#compte", text: "Connecte-toi pour apparaître dans le classement." })); }
     else if (sb && etat.connecte && !etat.pseudo) { inv.hidden = false; inv.appendChild(h("a", { href: "#compte", text: "Choisis un pseudo et une photo pour apparaître dans le classement." })); }
@@ -1422,16 +1550,22 @@ function demarrer(CFG) {
     return Promise.resolve(sb.rpc("classement_mois", { p_mois: mois })).then(function (r) {
       var lignes = (r && r.data) || [];
       vider(liste);
-      if (!lignes.length) { liste.appendChild(h("li", { style: "display:block", text: moisClassement === "precedent" ? "Aucun classement pour le mois dernier." : "Personne n’est encore au classement ce mois-ci. Sois le premier !" })); return; }
+      if (!lignes.length) { liste.appendChild(h("li", { style: "display:block", text: moisClassement === "precedent" ? "Aucun classement pour le mois dernier." : "Personne n’est encore au classement ce mois-ci. Sois le premier !" })); }
       var moi = (etat.pseudo || "").toLowerCase();
       lignes.forEach(function (l) {
-        var rang = h("span", { class: "rang" }, l.hors_concours ? "—" : (l.rang <= 3 ? medaille(l.rang) : "#" + l.rang));
-        var nom = h("span", { class: "nom" }, lienPseudo(l.pseudo), rendreBadges(l.badges), l.hors_concours ? h("small", { class: "vide", text: "Hors concours" }) : null);
-        var li = h("li", { class: (moi && l.pseudo.toLowerCase() === moi ? "moi " : "") + (l.hors_concours ? "hors" : "") },
+        var rang = h("span", { class: "rang" }, l.rang <= 3 ? medaille(l.rang) : "#" + l.rang);
+        var nom = h("span", { class: "nom" }, lienPseudo(l.pseudo), rendreBadges(l.badges));
+        var li = h("li", { class: moi && l.pseudo.toLowerCase() === moi ? "moi" : "" },
           rang, h("a", { class: "lien-pseudo", href: "#profil/" + encodeURIComponent(l.pseudo), "aria-label": "Profil de " + l.pseudo, tabindex: "-1" }, creerAvatar(l.avatar, "pdp")),
           nom, h("span", { class: "score", text: pluriel(l.n, "utilisation") }));
         liste.appendChild(li);
       });
+      /* Toujours 100 places affichées : les places vides sont purement visuelles (aucun faux compte en base) */
+      for (var i = lignes.length + 1; i <= 100; i++) {
+        liste.appendChild(h("li", { class: "libre", "aria-label": "Place " + i + " libre" },
+          h("span", { class: "rang", text: "#" + i }), h("span", { class: "pdp-vide", "aria-hidden": "true" }),
+          h("span", { class: "nom", text: "Place libre" }), h("span", { class: "score", text: "—" })));
+      }
     }).catch(function () { vider(liste).appendChild(h("li", { style: "display:block", text: "Classement indisponible pour le moment." })); });
   }
 
@@ -1455,7 +1589,7 @@ function demarrer(CFG) {
       var art = h("article", { class: "annonce" }, auteur,
         h("header", null, h("h2", { text: a.titre }), h("time", { datetime: a.created_at, text: dateHeure(a.created_at) })),
         h("p", { text: a.texte }));
-      if (etat.connecte && etat.role === "admin") {
+      if (estAdm()) {
         art.appendChild(h("button", { type: "button", class: "suppr", text: "Supprimer", onclick: function () {
           modal("Supprimer cette nouveauté ?", h("p", { text: "Cette action est définitive." }), [
             { texte: "Supprimer", action: function (fermer) { api("/api/admin", { method: "POST", body: JSON.stringify({ action: "supprimer_nouveaute", id: a.id }) }).then(function () { fermer(); chargerNouveautes(true); }); } },
@@ -1676,12 +1810,13 @@ function demarrer(CFG) {
       var mr = p.meilleur_rang;
       box.appendChild(h("div", { class: "stats" },
         h("div", { class: "stat" }, h("b", { text: mr ? "#" + mr.rang : "—" }), h("span", { text: mr ? "Meilleur rang (" + nomMois(mr.mois) + ")" : "Meilleur rang : aucun pour l’instant" })),
-        h("div", { class: "stat" }, h("b", { text: p.hors_concours ? "Hors concours" : (p.rang_actuel ? "#" + p.rang_actuel : "—") }), h("span", { text: "Rang actuel" })),
+        h("div", { class: "stat" }, h("b", { text: p.rang_actuel ? "#" + p.rang_actuel : "—" }), h("span", { text: "Rang actuel" })),
         h("div", { class: "stat" }, h("b", { text: String(p.total || 0) }), h("span", { text: "Formules générées" })),
         h("div", { class: "stat" }, h("b", { text: String(p.podiums || 0) }), h("span", { text: "Podiums (top 3)" }))));
-      if (etat.connecte && etat.role === "admin") {
+      if (estAdm()) {
         box.appendChild(h("div", { class: "actions" },
-          h("button", { type: "button", class: "btn", text: "Gérer les badges", onclick: function () { gererBadges(p.pseudo); } }),
+          etat.est_fondateur ? h("button", { type: "button", class: "btn", text: "Gérer le compte (Fondateur)", onclick: function () { fd.ouvrirPseudo = p.pseudo; fd.detail = null; location.hash = "#fondateur"; } }) : null,
+          h("button", { type: "button", class: "btn" + (etat.est_fondateur ? " clair" : ""), text: "Gérer les badges", onclick: function () { gererBadges(p.pseudo); } }),
           h("button", { type: "button", class: "btn clair", text: "Envoyer un message", onclick: function () { envoyerMessageA(p.pseudo); } })));
       }
       box.appendChild(h("p", { class: "depuis", text: "Membre depuis " + dateCourte(p.membre_depuis) + " (" + anciennete(p.membre_depuis) + ")" }));
@@ -1689,12 +1824,18 @@ function demarrer(CFG) {
   }
   function gererBadges(pseudo) {
     api("/api/admin", { method: "POST", body: JSON.stringify({ action: "badges_lire", pseudo: pseudo }) }).then(function (res) {
-      var actuels = res.d.actifs || [], coches = {};
+      /* Si on n'a pas pu lire les badges actuels, on N'AFFICHE PAS des cases décochées (risque de tout retirer par erreur) */
+      if (!res.ok || !res.d || !Array.isArray(res.d.actifs)) {
+        modal("Gérer les badges", h("p", { class: "message err", text: "Impossible de lire les badges actuels de " + pseudo + " : " + ((res.d && res.d.erreur) || "réponse invalide") + ". Par sécurité, l’enregistrement est désactivé." }), [{ texte: "Fermer", clair: true, action: function (fermer) { fermer(); } }]);
+        return;
+      }
+      var actuels = res.d.actifs, coches = {};
       var form = h("div", null, h("p", { text: "Badges manuels de " + pseudo + ". Cocher envoie un message de félicitations (une seule réponse possible). Décocher ne prévient pas la personne." }));
       BADGES_MANUELS.forEach(function (b) {
         var inp = h("input", { type: "checkbox", value: b[0] }); inp.checked = actuels.indexOf(b[0]) > -1; coches[b[0]] = inp;
         form.appendChild(h("label", { class: "coche" }, inp, badgeEl(b[0])));
       });
+      if (etat.est_fondateur) form.appendChild(h("p", { class: "petit", style: "margin:0", text: "Pour les rôles, le Premium offert et les badges TOP, utilise « Gérer le compte (Fondateur) »." }));
       var info = h("p", { class: "message err", hidden: true });
       form.appendChild(info);
       modal("Gérer les badges", form, [
@@ -1706,6 +1847,8 @@ function demarrer(CFG) {
           });
         } },
         { texte: "Annuler", clair: true, action: function (fermer) { fermer(); } }]);
+    }).catch(function () {
+      modal("Gérer les badges", h("p", { class: "message err", text: "Connexion impossible : les badges actuels n’ont pas pu être lus. L’enregistrement est désactivé." }), [{ texte: "Fermer", clair: true, action: function (fermer) { fermer(); } }]);
     });
   }
   function envoyerMessageA(pseudo) {
@@ -1754,12 +1897,633 @@ function demarrer(CFG) {
       .catch(function () { b.textContent = "Sélectionne et copie à la main"; });
   });
 
+  /* ============================================================
+     TABLEAU DE BORD FONDATEUR
+     (l'écran est caché aux autres, mais c'est le SERVEUR qui refuse tout appel d'un non-Fondateur)
+     ============================================================ */
+  var fd = { onglet: "apercu", periode: "30j", timer: null, tic: 0, filtre: "tous", recherche: "", page: 0, detail: null, ouvrirPseudo: null, avant: null, journalFiltre: "" };
+  var nf = new Intl.NumberFormat("fr-FR");
+  function n0(v) { return nf.format(Number(v) || 0); }
+  function argent(centimes, dev) {
+    try { return (Number(centimes) / 100).toLocaleString("fr-FR", { style: "currency", currency: String(dev || "eur").toUpperCase() }); } catch (e) { return (Number(centimes) / 100).toFixed(2) + " " + dev; }
+  }
+  function ilYa(iso) {
+    if (!iso) return "jamais";
+    var s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+    if (s < 90) return "à l’instant";
+    if (s < 3600) return "il y a " + Math.round(s / 60) + " min";
+    if (s < 86400) return "il y a " + Math.round(s / 3600) + " h";
+    return "il y a " + Math.round(s / 86400) + " j";
+  }
+  var LIB_ROLE = { user: "Utilisateur", admin: "Administrateur", founder: "Fondateur" };
+  var LIB_ACTION = {
+    role: "Rôle modifié", pseudo: "Pseudo modifié", pseudo_retire: "Pseudo retiré", avatar: "Photo modifiée", avatar_reinitialise: "Photo réinitialisée",
+    avertissement: "Avertissement", suspension: "Suspension", suspension_levee: "Suspension levée", sessions_revoquees: "Sessions révoquées",
+    badge_ajout: "Badge ajouté", badge_retrait: "Badge retiré", badge_duree: "Durée de badge modifiée", premium_offert: "Premium offert", premium_retire: "Premium retiré",
+    message_prive: "Message privé", premier_fondateur: "Premier Fondateur"
+  };
+  function valeurTxt(v) {
+    if (v === null || v === undefined) return "—";
+    if (typeof v === "string") return BADGES[v] ? BADGES[v].lib : (LIB_ROLE[v] || v);
+    if (typeof v === "object") {
+      if (v.badge) return (BADGES[v.badge] ? BADGES[v.badge].lib : v.badge) + (v.expire_le ? " (jusqu’au " + dateCourte(v.expire_le) + ")" : "");
+      if (v.type) return "Premium " + v.type + (v.fin ? " jusqu’au " + dateCourte(v.fin) : " sans fin");
+    }
+    var t = JSON.stringify(v); return t.length > 90 ? t.slice(0, 90) + "…" : t;
+  }
+  function dateValeur(v) { return typeof v === "string" && /^\d{4}-\d{2}-\d{2}T/.test(v) ? dateHeure(v) : valeurTxt(v); }
+
+  function appelF(action, corps) {
+    corps = corps || {}; corps.action = action;
+    return api("/api/fondateur", { method: "POST", body: JSON.stringify(corps) });
+  }
+  function erreurFd(msg) { var e = $("fd-erreur"); e.textContent = msg || ""; e.hidden = !msg; }
+
+  /* ----- Navigation du tableau de bord ----- */
+  function ouvrirFondateur() {
+    var ok = etat.connecte && etat.est_fondateur;
+    $("fd-contenu").hidden = !ok;
+    $("fd-acces").hidden = ok;
+    if (!ok) { arreterFondateur(); return; }
+    basculerFd(fd.onglet, true);
+    if (!fd.timer) fd.timer = setInterval(tickFd, 15000);
+    if (fd.ouvrirPseudo) { var p = fd.ouvrirPseudo; fd.ouvrirPseudo = null; basculerFd("users"); ouvrirDetailParPseudo(p); }
+  }
+  function arreterFondateur() { if (fd.timer) { clearInterval(fd.timer); fd.timer = null; } }
+  function basculerFd(nom, force) {
+    fd.onglet = nom; erreurFd("");
+    document.querySelectorAll("#fd-onglets .onglet").forEach(function (b) { b.classList.toggle("actif", b.getAttribute("data-fd") === nom); });
+    ["apercu", "graph", "finance", "users", "journal"].forEach(function (p) { $("fd-" + p).hidden = p !== nom; });
+    if (nom === "apercu") chargerApercu();
+    if (nom === "graph") chargerGraph();
+    if (nom === "finance") chargerFinance();
+    if (nom === "users") { if (fd.detail) rendreDetail(); else chargerUsers(); }
+    if (nom === "journal") chargerJournal(true);
+  }
+  document.querySelectorAll("#fd-onglets .onglet").forEach(function (b) {
+    b.addEventListener("click", function () { if (b.getAttribute("data-fd") === "users") fd.detail = null; basculerFd(b.getAttribute("data-fd")); });
+  });
+  /* Rafraîchissement automatique : toutes les 15 s (stats en direct), Stripe toutes les 2 minutes */
+  function tickFd() {
+    if (vueCourante !== "fondateur" || document.hidden || document.querySelector(".voile")) return;
+    fd.tic++;
+    if (fd.onglet === "apercu") chargerApercu(true);
+    else if (fd.onglet === "graph") chargerGraph(true);
+    else if (fd.onglet === "finance") { if (fd.tic % 8 === 0) chargerFinance(true); }
+    else if (fd.onglet === "users") { if (fd.detail) rafraichirDetail(); else chargerUsers(true); }
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && vueCourante === "fondateur") tickFd(); });
+
+  /* ----- Vue d'ensemble ----- */
+  function kpi(titre, valeur, aide, classe) {
+    return h("div", { class: "stat kpi" + (classe ? " " + classe : "") }, h("b", { text: String(valeur) }), h("span", { text: titre }), aide ? h("small", { text: aide }) : null);
+  }
+  function groupe(titre, cartes, extra) { return h("section", { class: "groupe-kpi" }, h("h2", { text: titre }), h("div", { class: "stats" }, cartes), extra || null); }
+  function chargerApercu(silencieux) {
+    return appelF("stats_live").then(function (r) {
+      if (!r.ok) { erreurFd(r.d.erreur || "Impossible de charger les statistiques."); return; }
+      erreurFd("");
+      var s = r.d.stats, g = s.generations, c = s.comptes, p = s.presence, a = s.abonnements, ro = s.roles, bu = r.d.budget, co = r.d.cout, t = s.tokens;
+      $("fd-maj").textContent = "Mis à jour à " + new Date(s.maintenant).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris" }) + " · actualisation automatique toutes les 15 secondes";
+      var z = vider($("fd-apercu"));
+      z.appendChild(groupe("En direct", [
+        kpi("Visiteurs présents (navigateurs actifs)", n0(p.visiteurs), "Actifs dans les 2 dernières minutes", "vert"),
+        kpi("Comptes connectés actifs", n0(p.connectes)),
+        kpi("Visiteurs non connectés", n0(p.anonymes))]));
+      z.appendChild(groupe("Comptes", [
+        kpi("Comptes au total", n0(c.total)), kpi("Nouveaux aujourd’hui", n0(c.aujourdhui)),
+        kpi("Nouveaux cette semaine", n0(c.semaine), "depuis lundi"), kpi("Nouveaux ce mois-ci", n0(c.mois)),
+        kpi("Comptes suspendus", n0(c.suspendus), null, c.suspendus ? "alerte" : "")]));
+      var ge = function (b) { return n0(b.reussies); };
+      z.appendChild(groupe("Générations de formules", [
+        kpi("Depuis le lancement (classement)", n0(g.total_classement), "Demandes comptées au classement, sans doublons"),
+        kpi("Aujourd’hui", ge(g.aujourdhui), "réussies"), kpi("Cette semaine", ge(g.semaine), "réussies"), kpi("Ce mois-ci", ge(g.mois), "réussies"),
+        kpi("Réussies (journal détaillé)", n0(g.journal.reussies), g.journal_depuis ? "depuis le " + dateCourte(g.journal_depuis) : null),
+        kpi("Échecs techniques", n0(g.journal.echecs), "aujourd’hui : " + n0(g.aujourdhui.echecs), g.aujourdhui.echecs ? "alerte" : ""),
+        kpi("Demandes hors sujet refusées", n0(g.journal.refus), "aujourd’hui : " + n0(g.aujourdhui.refus))]));
+      z.appendChild(groupe("Abonnements et avantages", [
+        kpi("Comptes gratuits", n0(a.gratuits)), kpi("Abonnés mensuels", n0(a.mensuels)), kpi("Abonnés annuels", n0(a.annuels)),
+        kpi("Récompense du classement en cours", n0(a.recompenses_actives)), kpi("Premium offerts actifs", n0(a.offerts_actifs)),
+        kpi("Abonnements terminés (statut annulé)", n0(a.resilies))]));
+      z.appendChild(groupe("Équipe", [kpi("Administrateurs", n0(ro.admins)), kpi("Fondateurs", n0(ro.fondateurs))]));
+      var pct = bu.pourcent, jauge = h("div", { class: "jauge" + (pct >= 85 ? " haut" : ""), role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct) }, h("i", { style: "width:" + pct + "%" }));
+      z.appendChild(h("section", { class: "groupe-kpi" }, h("h2", { text: "Plafond global du jour" }),
+        h("div", { class: "carte", style: "margin-top:10px" },
+          h("p", { style: "margin:0", text: n0(bu.utilise) + " demandes à l’IA utilisées sur " + n0(bu.max) + " autorisées aujourd’hui (" + pct + " %)." }), jauge,
+          h("small", { class: "vide", text: "Au-delà, les comptes non administrateurs sont mis en pause jusqu’à demain (protège ta facture IA)." }))));
+      var kc = [kpi("Jetons envoyés (ce mois)", n0(t.entree_mois)), kpi("Jetons reçus (ce mois)", n0(t.sortie_mois))];
+      if (co) {
+        var d = String(co.devise).toUpperCase();
+        kc.push(kpi("Coût IA estimé aujourd’hui", argent(co.jour * 100, d), "estimation"), kpi("Coût IA estimé ce mois-ci", argent(co.mois * 100, d), "estimation"));
+      } else kc.push(kpi("Coût IA estimé", "Non configuré", "Renseigne les prix dans Vercel (voir le guide) : rien n’est inventé"));
+      z.appendChild(groupe("Coûts de l’IA (estimation)", kc));
+    }).catch(function () { erreurFd("Connexion impossible."); });
+  }
+
+  /* ----- Graphiques (SVG simple, sans bibliothèque) ----- */
+  var PERIODES_FD = [["jour", "Aujourd’hui"], ["7j", "7 jours"], ["30j", "30 jours"], ["90j", "90 jours"], ["tout", "Depuis le lancement"]];
+  function etiqX(t) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t.slice(8, 10) + "/" + t.slice(5, 7);
+    if (/^\d{4}-\d{2}$/.test(t)) return t.slice(5, 7) + "/" + t.slice(0, 4);
+    return t;
+  }
+  function barres(titre, points, series, fmt) {
+    fmt = fmt || n0;
+    var W = 640, H = 220, mg = { l: 44, r: 8, t: 10, b: 26 }, iw = W - mg.l - mg.r, ih = H - mg.t - mg.b;
+    var max = 0;
+    points.forEach(function (p) { var s = 0; series.forEach(function (k) { s += Math.max(0, Number(p[k.cle]) || 0); }); if (s > max) max = s; });
+    var haut = max || 1;
+    var carte = h("div", { class: "graph" }, h("h3", { text: titre }));
+    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 " + W + " " + H); s.setAttribute("role", "img"); s.setAttribute("aria-label", titre + " : " + points.length + " points");
+    var ns = "http://www.w3.org/2000/svg";
+    function el(nom, attrs, texte) { var e = document.createElementNS(ns, nom); for (var k in attrs) e.setAttribute(k, attrs[k]); if (texte !== undefined) e.textContent = texte; return e; }
+    [0, 0.5, 1].forEach(function (f) {
+      var y = mg.t + ih - f * ih;
+      s.appendChild(el("line", { x1: mg.l, x2: W - mg.r, y1: y, y2: y, stroke: "currentColor", "stroke-opacity": ".15" }));
+      s.appendChild(el("text", { x: mg.l - 6, y: y + 4, "text-anchor": "end", "font-size": "11", fill: "currentColor", "fill-opacity": ".7" }, fmt(haut * f)));
+    });
+    var n = points.length, pas = iw / Math.max(n, 1), lb = Math.max(1, pas * 0.7);
+    points.forEach(function (p, i) {
+      var x = mg.l + i * pas + (pas - lb) / 2, cumul = 0, info = etiqX(p.t) + " : ";
+      var g = el("g", {});
+      series.forEach(function (k) {
+        var v = Math.max(0, Number(p[k.cle]) || 0), hh = (v / haut) * ih;
+        info += k.nom + " " + fmt(Number(p[k.cle]) || 0) + "  ";
+        if (hh > 0) g.appendChild(el("rect", { x: x, y: mg.t + ih - cumul - hh, width: lb, height: hh, fill: k.couleur }));
+        cumul += hh;
+      });
+      g.appendChild(el("rect", { x: mg.l + i * pas, y: mg.t, width: pas, height: ih, fill: "transparent" }));
+      g.appendChild(el("title", {}, info));
+      s.appendChild(g);
+    });
+    var pasLabel = Math.max(1, Math.ceil(n / 8));
+    points.forEach(function (p, i) { if (i % pasLabel === 0 || i === n - 1) s.appendChild(el("text", { x: mg.l + i * pas + pas / 2, y: H - 8, "text-anchor": "middle", "font-size": "11", fill: "currentColor", "fill-opacity": ".75" }, etiqX(p.t))); });
+    carte.appendChild(s);
+    var leg = h("div", { class: "legende" });
+    series.forEach(function (k) { leg.appendChild(h("span", null, h("i", { style: "background:" + k.couleur }), k.nom)); });
+    carte.appendChild(leg);
+    var tb = h("table", null, h("tr", null, h("th", { text: "Période" }), series.map(function (k) { return h("th", { text: k.nom }); })));
+    points.forEach(function (p) { tb.appendChild(h("tr", null, h("td", { text: etiqX(p.t) }), series.map(function (k) { return h("td", { text: fmt(Number(p[k.cle]) || 0) }); }))); });
+    carte.appendChild(h("details", null, h("summary", { text: "Voir les valeurs" }), tb));
+    return carte;
+  }
+  function selecteurPeriode(cb) {
+    var box = h("div", { class: "periodes", role: "group", "aria-label": "Période" });
+    PERIODES_FD.forEach(function (p) {
+      box.appendChild(h("button", { type: "button", class: "petit-btn" + (fd.periode === p[0] ? " actif" : ""), text: p[1], onclick: function () { fd.periode = p[0]; cb(); } }));
+    });
+    return box;
+  }
+  function chargerGraph(silencieux) {
+    var periode = fd.periode;
+    return appelF("series", { periode: periode }).then(function (r) {
+      if (!r.ok) { erreurFd(r.d.erreur || "Graphiques indisponibles."); return; }
+      erreurFd("");
+      var z = vider($("fd-graph"));
+      z.appendChild(selecteurPeriode(function () { chargerGraph(); }));
+      z.appendChild(barres("Nouveaux comptes", r.d.points, [{ cle: "comptes", nom: "Nouveaux comptes", couleur: "#2f5bea" }]));
+      z.appendChild(barres("Générations de formules", r.d.points, [
+        { cle: "reussies", nom: "Réussies", couleur: "#1d6b43" }, { cle: "refus", nom: "Refusées (hors sujet)", couleur: "#f2a516" }, { cle: "echecs", nom: "Échecs techniques", couleur: "#a63d2f" }]));
+      z.appendChild(h("p", { class: "petit", style: "margin:0", text: "Les générations sont comptées par heure/jour/mois (heure de Paris) depuis la mise en place du journal. Avant cette date, seul le total du classement existe." }));
+      z.appendChild(h("p", { class: "petit", style: "margin-top:8px", text: "Les encaissements Stripe sont dans l’onglet Finances." }));
+    }).catch(function () { erreurFd("Connexion impossible."); });
+  }
+
+  /* ----- Finances (données Stripe vérifiées) ----- */
+  function chargerFinance(silencieux) {
+    var periode = fd.periode;
+    return Promise.all([appelF("finance", { periode: periode }), appelF("series", { periode: periode })]).then(function (rs) {
+      var r = rs[0], sr = rs[1];
+      if (!r.ok) { erreurFd(r.d.erreur || "Finances indisponibles."); return; }
+      erreurFd("");
+      var f = r.d, z = vider($("fd-finance"));
+      if (!f.disponible) {
+        z.appendChild(h("div", { class: "message err", text: "Chiffres financiers indisponibles : " + (f.raison || "Stripe ne répond pas.") + " Aucun chiffre n’est affiché plutôt que de risquer une valeur fausse." }));
+        return;
+      }
+      var d = f.devise;
+      z.appendChild(h("p", { class: "avertissement-fd" },
+        h("strong", { text: f.mode === "live" ? "Stripe en mode RÉEL. " : "Stripe en mode TEST (les montants sont fictifs, ce n’est pas de l’argent réel). " }),
+        "Chiffres lus directement chez Stripe à " + new Date(f.maj).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris" }) + ". MRR = abonnements actifs au prix catalogue (remises non déduites)." +
+        (f.tronque ? " Attention : plus de 3000 éléments, les totaux sont partiels." : "") + (f.devises_multiples ? " Plusieurs devises détectées : seule la principale est comptée." : "")));
+      z.appendChild(groupe("Revenus récurrents", [
+        kpi("MRR (par mois)", argent(f.mrr, d)), kpi("ARR (par an)", argent(f.arr, d), "MRR × 12"),
+        kpi("Abonnements actifs chez Stripe", n0(f.abonnes_stripe)), kpi("Résiliations programmées", n0(f.resiliation_programmee), "actifs jusqu’à la fin de période")]));
+      z.appendChild(groupe("Encaissements nets (payés − remboursés)", [
+        kpi("Aujourd’hui", argent(f.net.aujourdhui, d)), kpi("Cette semaine", argent(f.net.semaine, d)),
+        kpi("Ce mois-ci", argent(f.net.mois, d)), kpi("Depuis le lancement", argent(f.net.total, d), "encaissé " + argent(f.encaisse.total, d) + " · remboursé " + argent(f.rembourse.total, d))]));
+      z.appendChild(groupe("Abonnements résiliés", [
+        kpi("Aujourd’hui", n0(f.resilies.aujourdhui)), kpi("Cette semaine", n0(f.resilies.semaine)), kpi("Ce mois-ci", n0(f.resilies.mois)), kpi("Depuis le lancement", n0(f.resilies.total))]));
+      var m = f.marge;
+      z.appendChild(h("section", { class: "groupe-kpi" }, h("h2", { text: "Marge estimée du mois" }),
+        h("div", { class: "stats" }, m ? [kpi("Marge estimée", argent(m.estimee, d), "encaissements nets du mois − coût IA estimé"), kpi("Coût IA estimé du mois", argent(m.cout_ia_mois, d))]
+          : kpi("Marge estimée", "Indisponible", "Il faut les prix de l’IA dans Vercel (guide d’installation)")),
+        h("p", { class: "avertissement-fd", text: "Ce n’est PAS un bénéfice comptable : sont exclus les frais Stripe, la TVA, l’hébergement, les impôts et cotisations. Ne l’utilise pas pour une déclaration." })));
+      z.appendChild(selecteurPeriode(function () { chargerFinance(); }));
+      if (sr.ok) {
+        var mp = {}; f.serie.forEach(function (x) { mp[x.t] = x.montant; });
+        var pts = sr.d.points.map(function (p) { return { t: p.t, montant: mp[p.t] || 0 }; });
+        z.appendChild(barres("Encaissements nets (" + d.toUpperCase() + ")", pts, [{ cle: "montant", nom: "Encaissé − remboursé", couleur: "#1d6b43" }], function (c) { return argent(c, d); }));
+      }
+    }).catch(function () { erreurFd("Connexion impossible."); });
+  }
+
+  /* ----- Utilisateurs ----- */
+  var FILTRES_FD = [["tous", "Tous les comptes"], ["en_ligne", "En ligne"], ["hors_ligne", "Hors ligne"], ["gratuit", "Gratuits"], ["mensuel", "Abonnés mensuels"], ["annuel", "Abonnés annuels"], ["admins", "Administrateurs"], ["fondateurs", "Fondateurs"], ["recents", "Inscrits récemment (7 j)"], ["suspendus", "Suspendus"]];
+  var timerRecherche = null;
+  (function () {
+    var champ = $("fd-recherche"), filtre = $("fd-filtre");
+    FILTRES_FD.forEach(function (f) { filtre.appendChild(h("option", { value: f[0], text: f[1] })); });
+    champ.addEventListener("input", function () {
+      clearTimeout(timerRecherche);
+      timerRecherche = setTimeout(function () { fd.recherche = champ.value.trim(); fd.page = 0; chargerUsers(); }, 350);
+    });
+    filtre.addEventListener("change", function () { fd.filtre = filtre.value; fd.page = 0; chargerUsers(); });
+  })();
+  function quotaTxt(q) {
+    if (!q) return "—";
+    if (q.illimite) return "Illimité";
+    return q.restants + " sur " + q.max + (q.periode === "mois" ? " (période)" : " (aujourd’hui)");
+  }
+  function libPlan(u) {
+    var parts = [];
+    if (u.plan !== "gratuit" && (u.statut === "active" || u.statut === "trialing")) parts.push(u.plan === "annuel" ? "Premium annuel (payant)" : "Premium mensuel (payant)");
+    if (u.offert) parts.push("Premium offert " + u.offert.type + (u.offert.fin ? " jusqu’au " + dateCourte(u.offert.fin) : " sans fin"));
+    if (!parts.length) parts.push(u.statut === "canceled" ? "Gratuit (abonnement terminé)" : "Gratuit");
+    return parts.join(" + ");
+  }
+  function ficheUtilisateur(u) {
+    var dl = h("dl", { class: "fiche" });
+    function ligne(t, v) { dl.appendChild(h("div", null, h("dt", { text: t }), h("dd", null, v))); }
+    ligne("E-mail", u.email || "—");
+    ligne("Identifiant unique", h("span", null, h("code", { text: u.id }), " ", h("button", { type: "button", class: "petit-btn", text: "Copier", onclick: function () { copierTexte(u.id); } })));
+    ligne("Rôle", LIB_ROLE[u.role] || u.role);
+    ligne("Abonnement", libPlan(u));
+    ligne("Statut", h("span", null, h("span", { class: "point" + (u.en_ligne ? " on" : "") }), u.en_ligne ? "En ligne" : "Hors ligne"));
+    ligne("Dernière activité", u.derniere_activite ? ilYa(u.derniere_activite) + " (" + dateHeure(u.derniere_activite) + ")" : "Jamais vu");
+    ligne("Compte créé", dateCourte(u.created_at) + " · ancienneté : " + anciennete(u.created_at));
+    ligne("Formules générées (total)", n0(u.total_formules));
+    ligne("Demandes comptées aujourd’hui", n0(u.compte_aujourdhui));
+    ligne("Demandes restantes", quotaTxt(u.quota));
+    ligne("Rang actuel", u.rang_actuel ? "#" + u.rang_actuel : "Pas classé ce mois-ci");
+    ligne("Meilleur rang historique", u.meilleur_rang ? "#" + u.meilleur_rang : "Aucun");
+    ligne("Podiums", n0(u.podiums));
+    ligne("Récompenses", (u.recompense_active_fin ? "Active jusqu’au " + dateCourte(u.recompense_active_fin) : "Aucune active") + " · " + n0(u.recompenses_reserve) + " en attente");
+    if (u.suspendu_jusqu_au) ligne("Suspension", "Jusqu’au " + dateHeure(u.suspendu_jusqu_au) + (u.suspension_motif ? " — " + u.suspension_motif : ""));
+    return dl;
+  }
+  function carteUtilisateur(u) {
+    var tete = h("div", { class: "tete" },
+      creerAvatar(u.avatar, "pdp petit"),
+      h("strong", { text: u.pseudo || "(sans pseudo)" }),
+      rendreBadges(u.badges),
+      u.suspendu_jusqu_au ? h("span", { class: "etiq rouge", text: "Suspendu" }) : null,
+      h("span", { class: "espace" }),
+      h("button", { type: "button", class: "btn", style: "min-height:40px;padding:6px 14px", text: "Gérer", onclick: function () { ouvrirDetail(u.id); } }));
+    return h("article", { class: "user" }, tete, ficheUtilisateur(u));
+  }
+  function chargerUsers(silencieux) {
+    var requete = { recherche: fd.recherche, filtre: fd.filtre, page: fd.page };
+    return appelF("utilisateurs", requete).then(function (r) {
+      if (!r.ok) { erreurFd(r.d.erreur || "Liste indisponible."); return; }
+      if (fd.detail || fd.onglet !== "users") return;
+      erreurFd("");
+      var z = vider($("fd-liste"));
+      $("fd-total").textContent = n0(r.d.total) + " compte" + (r.d.total > 1 ? "s" : "") + " · actualisation automatique";
+      if (!r.d.lignes.length) z.appendChild(h("p", { class: "vide", text: "Aucun compte ne correspond." }));
+      r.d.lignes.forEach(function (u) { z.appendChild(carteUtilisateur(u)); });
+      var pages = Math.max(1, Math.ceil(r.d.total / r.d.par_page));
+      var pg = vider($("fd-pagination")); pg.hidden = pages <= 1;
+      if (pages > 1) {
+        pg.appendChild(h("button", { type: "button", class: "btn clair", text: "← Précédent", disabled: fd.page === 0, onclick: function () { fd.page--; chargerUsers(); } }));
+        pg.appendChild(h("span", { text: "Page " + (fd.page + 1) + " / " + pages }));
+        pg.appendChild(h("button", { type: "button", class: "btn clair", text: "Suivant →", disabled: fd.page + 1 >= pages, onclick: function () { fd.page++; chargerUsers(); } }));
+      }
+    }).catch(function () { erreurFd("Connexion impossible."); });
+  }
+
+  /* ----- Fiche d'un compte + modération ----- */
+  function ouvrirDetail(id) { fd.detail = { id: id, u: null, journal: [] }; $("fd-liste-zone").hidden = true; $("fd-detail").hidden = false; rafraichirDetail(true); }
+  function ouvrirDetailParPseudo(pseudo) {
+    appelF("utilisateurs", { recherche: pseudo, filtre: "tous", page: 0 }).then(function (r) {
+      if (!r.ok) { erreurFd(r.d.erreur || "Compte introuvable."); return; }
+      var l = (r.d.lignes || []).filter(function (u) { return (u.pseudo || "").toLowerCase() === pseudo.toLowerCase(); })[0];
+      if (l) ouvrirDetail(l.id); else erreurFd("Compte introuvable.");
+    });
+  }
+  function fermerDetail() { fd.detail = null; $("fd-detail").hidden = true; $("fd-liste-zone").hidden = false; chargerUsers(); }
+  function rafraichirDetail(premier) {
+    if (!fd.detail) return Promise.resolve();
+    var id = fd.detail.id;
+    return appelF("utilisateur", { id: id }).then(function (r) {
+      if (!fd.detail || fd.detail.id !== id) return;
+      if (!r.ok) { erreurFd(r.d.erreur || "Compte indisponible."); if (premier) fermerDetail(); return; }
+      erreurFd(""); fd.detail.u = r.d.utilisateur; fd.detail.journal = r.d.journal || []; rendreDetail();
+    }).catch(function () { erreurFd("Connexion impossible."); });
+  }
+  function ligneJournal(j, avecCible) {
+    return h("div", { class: "journal-ligne" },
+      h("strong", { text: LIB_ACTION[j.action] || j.action }), " ",
+      h("small", { text: dateHeure(j.cree_le) }), h("br"),
+      "Par " + (j.acteur_pseudo || "système") + (avecCible ? " → " + (j.cible_pseudo || "(compte sans pseudo)") : ""), h("br"),
+      "Avant : " + dateValeur(j.ancienne_valeur) + "  ·  Après : " + dateValeur(j.nouvelle_valeur),
+      j.raison ? h("span", null, h("br"), "Raison : " + j.raison) : null);
+  }
+  function rendreDetail() {
+    var d = fd.detail; if (!d || !d.u) return;
+    var u = d.u, z = vider($("fd-detail"));
+    var cible = u.role === "founder";
+    z.appendChild(h("button", { type: "button", class: "btn clair retour", text: "← Retour à la liste", onclick: fermerDetail }));
+    z.appendChild(h("div", { class: "profil-tete" }, creerAvatar(u.avatar, "pdp grand"), h("div", null, h("div", { class: "nom-gros", text: u.pseudo || "(sans pseudo)" }), rendreBadges(u.badges))));
+    z.appendChild(ficheUtilisateur(u));
+    z.appendChild(h("h2", { style: "margin-top:22px", text: "Actions" }));
+    var g = h("div", { class: "actions-groupe" });
+    function bt(t, f, cl) { g.appendChild(h("button", { type: "button", class: "petit-btn" + (cl ? " " + cl : ""), text: t, onclick: f })); }
+    bt("Rôles, badges et Premium…", function () { gererBadgesFondateur(u); });
+    if (!cible || u.id === (etat.id || "")) {
+      bt("Changer le pseudo", function () { actionPseudo(u); });
+      bt("Retirer le pseudo", function () { actionRetirerPseudo(u); }, "danger");
+      bt("Changer la photo", function () { actionAvatar(u); });
+      bt("Réinitialiser la photo", function () { actionAvatarReset(u); });
+    }
+    bt("Envoyer un message privé", function () { actionMessage(u); });
+    if (!cible) {
+      bt("Envoyer un avertissement", function () { actionAvertir(u); }, "danger");
+      if (u.suspendu_jusqu_au) bt("Lever la suspension", function () { actionLever(u); });
+      else bt("Suspendre temporairement", function () { actionSuspendre(u); }, "danger");
+      bt("Révoquer les sessions", function () { actionSessions(u); }, "danger");
+    }
+    z.appendChild(g);
+    if (cible) z.appendChild(h("p", { class: "petit", style: "margin:0 0 12px", text: "Les actions de modération ne s’appliquent pas à un autre Fondateur." }));
+    z.appendChild(h("h2", { style: "margin-top:22px", text: "Historique des actions sur ce compte" }));
+    if (!d.journal.length) z.appendChild(h("p", { class: "vide", text: "Aucune action enregistrée." }));
+    d.journal.forEach(function (j) { z.appendChild(ligneJournal(j, false)); });
+  }
+  /* Petit utilitaire : fenêtre avec champ texte, appel API, rafraîchissement */
+  function fenetreAction(titre, intro, champs, texteBouton, construire, apres) {
+    var info = h("p", { class: "message err", hidden: true }), contenu = h("div", null, intro ? h("p", { text: intro }) : null);
+    var refs = {};
+    champs.forEach(function (c) {
+      var inp = c.type === "textarea" ? h("textarea", { maxlength: String(c.max || 500), rows: "3", "aria-label": c.lib }) : c.type === "select"
+        ? h("select", { "aria-label": c.lib }, c.options.map(function (o) { return h("option", { value: o[0], text: o[1] }); }))
+        : h("input", { type: c.type || "text", maxlength: String(c.max || 200), "aria-label": c.lib, autocomplete: "off" });
+      refs[c.cle] = inp;
+      contenu.appendChild(h("label", { text: c.lib, style: "display:block;margin-top:10px" })); contenu.appendChild(inp);
+    });
+    contenu.appendChild(info);
+    modal(titre, contenu, [
+      { texte: texteBouton, action: function (fermer, b) {
+        var valeurs = {}; for (var k in refs) valeurs[k] = refs[k].value;
+        var corps = construire(valeurs);
+        if (typeof corps === "string") { info.textContent = corps; info.hidden = false; return; }
+        b.disabled = true;
+        appelF(corps.action, corps.corps).then(function (r) {
+          if (r.ok) { fermer(); if (apres) apres(r.d); rafraichirDetail(); }
+          else { b.disabled = false; info.textContent = r.d.erreur || "Erreur."; info.hidden = false; }
+        }).catch(function () { b.disabled = false; info.textContent = "Connexion impossible."; info.hidden = false; });
+      } },
+      { texte: "Annuler", clair: true, action: function (fermer) { fermer(); } }]);
+  }
+  function actionPseudo(u) {
+    fenetreAction("Changer le pseudo", "Nouveau pseudo pour " + (u.pseudo || "ce compte") + " (3 à 20 caractères : lettres, chiffres, _ ou -). La personne est prévenue.",
+      [{ cle: "pseudo", lib: "Nouveau pseudo", max: 20 }, { cle: "raison", lib: "Raison (enregistrée dans le journal)", type: "textarea" }], "Modifier",
+      function (v) { if (!/^[A-Za-z0-9_-]{3,20}$/.test(v.pseudo.trim())) return "Pseudo invalide."; return { action: "pseudo", corps: { id: u.id, pseudo: v.pseudo.trim(), raison: v.raison } }; });
+  }
+  function confirmerSaisie(titre, texte, attendu, texteBouton, corps, apres, champsExtra) {
+    var extra = champsExtra || [];
+    var info = h("p", { class: "message err", hidden: true }), saisie = h("input", { type: "text", "aria-label": "Confirmation", autocomplete: "off" });
+    var refs = {}, contenu = h("div", null, h("p", { text: texte }));
+    extra.forEach(function (c) {
+      var inp = c.type === "textarea" ? h("textarea", { maxlength: String(c.max || 500), rows: "3", "aria-label": c.lib }) : c.type === "select"
+        ? h("select", { "aria-label": c.lib }, c.options.map(function (o) { return h("option", { value: o[0], text: o[1] }); })) : h("input", { type: "text", maxlength: "200", "aria-label": c.lib });
+      refs[c.cle] = inp; contenu.appendChild(h("label", { text: c.lib, style: "display:block;margin-top:10px" })); contenu.appendChild(inp);
+    });
+    contenu.appendChild(h("label", { text: "Pour confirmer, retape : " + attendu, style: "display:block;margin-top:14px;font-weight:700" })); contenu.appendChild(saisie); contenu.appendChild(info);
+    modal(titre, contenu, [
+      { texte: texteBouton, action: function (fermer, b) {
+        if (saisie.value.trim().toLowerCase() !== attendu.toLowerCase()) { info.textContent = "La confirmation ne correspond pas."; info.hidden = false; return; }
+        var c = corps(function (k) { return refs[k] ? refs[k].value : ""; });
+        if (typeof c === "string") { info.textContent = c; info.hidden = false; return; }
+        c.corps.confirmer = true; b.disabled = true;
+        appelF(c.action, c.corps).then(function (r) {
+          if (r.ok) { fermer(); if (apres) apres(r.d); rafraichirDetail(); } else { b.disabled = false; info.textContent = r.d.erreur || "Erreur."; info.hidden = false; }
+        }).catch(function () { b.disabled = false; info.textContent = "Connexion impossible."; info.hidden = false; });
+      } },
+      { texte: "Annuler", clair: true, action: function (fermer) { fermer(); } }]);
+  }
+  function motConfirm(u) { return u.pseudo || "CONFIRMER"; }
+  function actionRetirerPseudo(u) {
+    confirmerSaisie("Retirer le pseudo", "Le pseudo de ce compte sera supprimé (il disparaît du classement tant que la personne n’en a pas choisi un nouveau). La personne est prévenue.", motConfirm(u), "Retirer le pseudo",
+      function (v) { return { action: "pseudo", corps: { id: u.id, retirer: true, raison: v("raison") } }; }, null, [{ cle: "raison", lib: "Raison (journal)", type: "textarea" }]);
+  }
+  function actionAvatar(u) {
+    var choisi = null, info = h("p", { class: "message err", hidden: true }), grille = h("div", { class: "grille-mod-avatars" });
+    AVATARS.forEach(function (nom) {
+      var inp = h("input", { type: "radio", name: "mod-avatar", value: nom, "aria-label": "Photo " + nom });
+      inp.addEventListener("change", function () { choisi = nom; });
+      grille.appendChild(h("label", { class: "choix-avatar" }, inp, h("img", { src: "/avatars/" + nom, alt: "", width: 64, height: 64, loading: "lazy" })));
+    });
+    modal("Changer la photo", h("div", null, h("p", { text: "Choisis une photo parmi celles autorisées." }), grille, info), [
+      { texte: "Appliquer", action: function (fermer, b) {
+        if (!choisi) { info.textContent = "Choisis une photo."; info.hidden = false; return; }
+        b.disabled = true;
+        appelF("avatar", { id: u.id, avatar: choisi }).then(function (r) { if (r.ok) { fermer(); rafraichirDetail(); } else { b.disabled = false; info.textContent = r.d.erreur || "Erreur."; info.hidden = false; } });
+      } }, { texte: "Annuler", clair: true, action: function (fermer) { fermer(); } }]);
+  }
+  function actionAvatarReset(u) {
+    modal("Réinitialiser la photo", h("p", { text: "La photo de " + (u.pseudo || "ce compte") + " sera retirée." }), [
+      { texte: "Réinitialiser", action: function (fermer, b) { b.disabled = true; appelF("avatar", { id: u.id, reinitialiser: true }).then(function (r) { if (r.ok) { fermer(); rafraichirDetail(); } else b.disabled = false; }); } },
+      { texte: "Annuler", clair: true, action: function (fermer) { fermer(); } }]);
+  }
+  function actionMessage(u) {
+    fenetreAction("Message privé à " + (u.pseudo || "ce compte"), "La personne pourra répondre une seule fois.",
+      [{ cle: "titre", lib: "Titre (facultatif)", max: 120 }, { cle: "texte", lib: "Message", type: "textarea", max: 2000 }], "Envoyer",
+      function (v) { if (!v.texte.trim()) return "Écris un message."; return { action: "message", corps: { id: u.id, titre: v.titre, texte: v.texte } }; });
+  }
+  function actionAvertir(u) {
+    confirmerSaisie("Envoyer un avertissement", "Un avertissement officiel est envoyé à la personne (et conservé dans le journal).", motConfirm(u), "Envoyer l’avertissement",
+      function (v) { if (!v("texte").trim()) return "Écris le texte de l’avertissement."; return { action: "avertir", corps: { id: u.id, texte: v("texte"), raison: v("raison") } }; },
+      null, [{ cle: "texte", lib: "Texte de l’avertissement", type: "textarea", max: 1500 }, { cle: "raison", lib: "Raison (journal)", type: "textarea" }]);
+  }
+  function actionSuspendre(u) {
+    confirmerSaisie("Suspendre temporairement", "La personne ne pourra plus générer de formules ni modifier son profil, et ses sessions sont fermées. Elle est prévenue par message.", motConfirm(u), "Suspendre",
+      function (v) { if (v("raison").trim().length < 3) return "La raison est obligatoire."; return { action: "suspendre", corps: { id: u.id, jours: Number(v("jours")), raison: v("raison") } }; },
+      null, [{ cle: "jours", lib: "Durée", type: "select", options: [["1", "1 jour"], ["3", "3 jours"], ["7", "7 jours"], ["14", "14 jours"], ["30", "30 jours"], ["90", "90 jours"], ["365", "1 an"]] }, { cle: "raison", lib: "Raison (visible par la personne et dans le journal)", type: "textarea" }]);
+  }
+  function actionLever(u) {
+    modal("Lever la suspension", h("p", { text: "Rendre l’accès à " + (u.pseudo || "ce compte") + " maintenant ?" }), [
+      { texte: "Lever la suspension", action: function (fermer, b) { b.disabled = true; appelF("lever_suspension", { id: u.id }).then(function (r) { if (r.ok) { fermer(); rafraichirDetail(); } else b.disabled = false; }); } },
+      { texte: "Annuler", clair: true, action: function (fermer) { fermer(); } }]);
+  }
+  function actionSessions(u) {
+    confirmerSaisie("Révoquer les sessions", "Toutes les connexions de cette personne sont fermées : elle devra se reconnecter (les accès déjà émis expirent d’eux-mêmes en moins d’une heure).", motConfirm(u), "Révoquer les sessions",
+      function (v) { return { action: "revoquer_sessions", corps: { id: u.id, raison: v("raison") } }; }, function (d) { if (d && d.sessions_revoquees === false) alert("Les sessions n’ont pas pu être fermées automatiquement."); },
+      [{ cle: "raison", lib: "Raison (journal)", type: "textarea" }]);
+  }
+
+  /* ----- Gestion des rôles / badges / Premium (cases PRÉ-COCHÉES ; si la lecture échoue : erreur et enregistrement BLOQUÉ) ----- */
+  var HONNEURS = [["actif", "Utilisateur actif"], ["certifie", "Utilisateur certifié"], ["fidele", "Membre fidèle"], ["top1", "TOP #1 (honorifique)"], ["top2", "TOP #2 (honorifique)"], ["top3", "TOP #3 (honorifique)"]];
+  function jourPourInput(iso) { return iso ? new Date(iso).toLocaleDateString("en-CA", { timeZone: "Europe/Paris" }) : ""; }
+  function finDeJour(valeur) { return new Date(valeur + "T23:59:59").toISOString(); }
+  function gererBadgesFondateur(u) {
+    var contenu = h("div", null, h("p", { class: "vide", text: "Chargement des badges…" }));
+    var btns = [{ texte: "Fermer", clair: true, action: function (fermer) { fermer(); } }];
+    var fermerModal = modal("Rôles, badges et Premium : " + (u.pseudo || "ce compte"), contenu, btns);
+    appelF("badges_etat", { id: u.id }).then(function (r) {
+      if (!r.ok || !r.d || !Array.isArray(r.d.honneurs) || typeof r.d.role !== "string") {
+        vider(contenu).appendChild(h("p", { class: "message err", text: "Impossible de lire les badges actuels de cette personne : " + ((r.d && r.d.erreur) || "réponse invalide") + ". Par sécurité, l’enregistrement est désactivé (rien n’est modifié)." }));
+        return;
+      }
+      construireGestion(contenu, u, r.d, fermerModal);
+    }).catch(function () {
+      vider(contenu).appendChild(h("p", { class: "message err", text: "Impossible de lire les badges actuels (connexion). Par sécurité, l’enregistrement est désactivé." }));
+    });
+  }
+  function construireGestion(contenu, u, st, fermerModal) {
+    vider(contenu);
+    var moiMeme = u.id === (etat.id || "");
+    contenu.appendChild(h("p", { class: "petit", style: "margin:0 0 8px", text: "Les cases cochées sont les badges que la personne possède déjà. Décoche puis enregistre pour retirer." }));
+    /* --- Rôles --- */
+    var bF = h("input", { type: "checkbox" }), bA = h("input", { type: "checkbox" });
+    bF.checked = st.role === "founder"; bA.checked = st.role === "admin";
+    bF.addEventListener("change", function () { if (bF.checked) bA.checked = false; majConf(); });
+    bA.addEventListener("change", function () { if (bA.checked) bF.checked = false; majConf(); });
+    if (moiMeme) { bF.disabled = true; bA.disabled = true; }
+    contenu.appendChild(h("div", { class: "bloc-gestion" }, h("h3", { text: "Rôles (modifient les vraies permissions)" }),
+      h("label", { class: "coche" }, bF, badgeEl("founder")), h("label", { class: "coche" }, bA, badgeEl("admin")),
+      moiMeme ? h("p", { class: "petit", style: "margin:0", text: "Tu ne peux pas modifier ton propre rôle." }) : null));
+    /* --- Premium --- */
+    var reel = st.premium_reel, off = st.premium_offert, cases = {};
+    var blocP = h("div", { class: "bloc-gestion" }, h("h3", { text: "Premium" }));
+    if (reel) blocP.appendChild(h("p", { class: "avertissement-fd", text: "Cette personne a un VRAI abonnement payant (" + reel.plan + "). Il n’est jamais modifié ici : les cases Premium sont verrouillées." }));
+    [["annuel", "Premium annuel", "premium_annuel"], ["mensuel", "Premium mensuel", "premium_mensuel"], ["personnalise", "Premium personnalisé (illimité)", "premium_annuel"]].forEach(function (t) {
+      var inp = h("input", { type: "checkbox" });
+      inp.checked = reel ? (t[0] === reel.plan) : (off && off.type === t[0]);
+      inp.disabled = !!reel;
+      inp.addEventListener("change", function () { if (inp.checked) for (var k in cases) if (k !== t[0]) cases[k].checked = false; majDate(); });
+      cases[t[0]] = inp;
+      blocP.appendChild(h("label", { class: "coche" }, inp, t[0] === "personnalise" ? h("span", { class: "etiq or", text: t[1] }) : badgeEl(t[2]), t[0] !== "personnalise" ? null : null));
+    });
+    var dFin = h("input", { type: "date", "aria-label": "Date de fin du Premium offert" }), sans = h("input", { type: "checkbox" });
+    dFin.value = off && off.fin ? jourPourInput(off.fin) : ""; sans.checked = !off || !off.fin;
+    var ligneFin = h("div", { class: "choix-ligne" }, h("span", { text: "Jusqu’au" }), dFin, h("label", { class: "coche", style: "margin:0" }, sans, "Sans date de fin"));
+    sans.addEventListener("change", function () { if (sans.checked) dFin.value = ""; });
+    dFin.addEventListener("input", function () { if (dFin.value) sans.checked = false; });
+    function majDate() { var any = false; for (var k in cases) if (cases[k].checked) any = true; ligneFin.hidden = reel ? true : !any; }
+    blocP.appendChild(ligneFin); majDate();
+    blocP.appendChild(h("p", { class: "petit", style: "margin:0", text: "Un Premium offert ne crée aucun paiement Stripe et n’apparaît pas dans les chiffres financiers." }));
+    contenu.appendChild(blocP);
+    /* --- Badges honorifiques --- */
+    var blocH = h("div", { class: "bloc-gestion" }, h("h3", { text: "Badges honorifiques (n’influencent ni le classement réel ni les récompenses)" })), hon = {};
+    var actuelsH = {}; st.honneurs.forEach(function (x) { actuelsH[x.badge] = x.expire_le || null; });
+    HONNEURS.forEach(function (b) {
+      var inp = h("input", { type: "checkbox" }), d = h("input", { type: "date", "aria-label": "Fin de " + b[1] });
+      inp.checked = Object.prototype.hasOwnProperty.call(actuelsH, b[0]); d.value = jourPourInput(actuelsH[b[0]]);
+      hon[b[0]] = { inp: inp, d: d, init: d.value, iso: actuelsH[b[0]] };
+      blocH.appendChild(h("div", { class: "choix-ligne" }, h("label", { class: "coche", style: "margin:0" }, inp, badgeEl(b[0])), h("span", { class: "petit", style: "margin:0", text: "jusqu’au" }), d));
+    });
+    blocH.appendChild(h("p", { class: "petit", style: "margin:0", text: "Date vide = pas d’expiration. La personne reçoit une notification pour chaque badge ajouté." }));
+    contenu.appendChild(blocH);
+    /* --- Confirmation renforcée (seulement si le rôle change) --- */
+    var zoneConf = h("div", { class: "bloc-gestion", hidden: true }), saisiePseudo = h("input", { type: "text", "aria-label": "Retape le pseudo", autocomplete: "off" }), code = h("input", { type: "password", "aria-label": "Code de sécurité Fondateur", autocomplete: "off" });
+    zoneConf.appendChild(h("p", { class: "avertissement-fd", text: "Changer un rôle donne ou retire de vraies permissions. Confirmation renforcée requise." }));
+    zoneConf.appendChild(h("label", { text: "Retape exactement le pseudo : " + (u.pseudo || "(aucun pseudo : impossible)"), style: "display:block" })); zoneConf.appendChild(saisiePseudo);
+    zoneConf.appendChild(h("label", { text: "Code de sécurité Fondateur", style: "display:block;margin-top:10px" })); zoneConf.appendChild(code);
+    contenu.appendChild(zoneConf);
+    var raison = h("textarea", { maxlength: "500", rows: "2", "aria-label": "Raison" });
+    contenu.appendChild(h("div", { class: "bloc-gestion" }, h("label", { text: "Raison (enregistrée dans le journal)", style: "display:block" }), raison));
+    var info = h("p", { class: "message err", hidden: true }); contenu.appendChild(info);
+    function roleChoisi() { return bF.checked ? "founder" : bA.checked ? "admin" : "user"; }
+    function majConf() { zoneConf.hidden = roleChoisi() === st.role; }
+    /* --- Bouton Enregistrer (ajouté à la fenêtre) --- */
+    var actions = contenu.parentNode.querySelector(".actions");
+    var enr = h("button", { type: "button", class: "btn", text: "Enregistrer", onclick: function () {
+      info.hidden = true;
+      var corps = { id: u.id, raison: raison.value, confirmer: true };
+      var role = roleChoisi();
+      if (role !== st.role) {
+        if (!u.pseudo || saisiePseudo.value.trim().toLowerCase() !== u.pseudo.toLowerCase()) { info.textContent = "Retape exactement le pseudo pour confirmer le changement de rôle."; info.hidden = false; return; }
+        if (!code.value) { info.textContent = "Saisis ton code de sécurité Fondateur."; info.hidden = false; return; }
+        corps.role = role; corps.confirmation_pseudo = saisiePseudo.value.trim(); corps.code = code.value;
+      }
+      if (!reel) {
+        var type = null; for (var k in cases) if (cases[k].checked) type = k;
+        var finIso = null;
+        if (type) {
+          if (!sans.checked) {
+            if (!dFin.value) { info.textContent = "Choisis une date de fin ou coche « Sans date de fin »."; info.hidden = false; return; }
+            finIso = (off && off.fin && jourPourInput(off.fin) === dFin.value) ? off.fin : finDeJour(dFin.value);
+          }
+        }
+        var avant = off ? off.type : null, avantFin = off && off.fin ? jourPourInput(off.fin) : "";
+        var change = type !== avant || (type && (sans.checked ? "" : dFin.value) !== avantFin);
+        if (change) corps.premium = { type: type, fin: finIso };
+      }
+      var liste = [];
+      for (var b in hon) {
+        if (!hon[b].inp.checked) continue;
+        var exp = null;
+        if (hon[b].d.value) exp = (hon[b].d.value === hon[b].init && hon[b].iso) ? hon[b].iso : finDeJour(hon[b].d.value);
+        liste.push({ badge: b, expire_le: exp });
+      }
+      Object.keys(actuelsH).forEach(function (b) { if (!hon[b]) liste.push({ badge: b, expire_le: actuelsH[b] }); });
+      corps.honneurs = liste;
+      enr.disabled = true;
+      appelF("appliquer", corps).then(function (r) {
+        if (r.ok) { fermerModal(); rafraichirDetail(); }
+        else { enr.disabled = false; info.textContent = r.d.erreur || "Erreur."; info.hidden = false; }
+      }).catch(function () { enr.disabled = false; info.textContent = "Connexion impossible."; info.hidden = false; });
+    } });
+    actions.insertBefore(enr, actions.firstChild);
+  }
+
+  /* ----- Journal global ----- */
+  var ACTIONS_FILTRE = [["", "Toutes les actions"]].concat(Object.keys(LIB_ACTION).map(function (k) { return [k, LIB_ACTION[k]]; }));
+  (function () {
+    var sel = $("fd-journal-filtre");
+    ACTIONS_FILTRE.forEach(function (a) { sel.appendChild(h("option", { value: a[0], text: a[1] })); });
+    sel.addEventListener("change", function () { fd.journalFiltre = sel.value; chargerJournal(true); });
+    $("fd-journal-plus").addEventListener("click", function () { chargerJournal(false); });
+  })();
+  function chargerJournal(reset) {
+    if (reset) fd.avant = null;
+    return appelF("journal", { filtre_action: fd.journalFiltre, avant: fd.avant, limite: 50 }).then(function (r) {
+      if (!r.ok) { erreurFd(r.d.erreur || "Journal indisponible."); return; }
+      erreurFd("");
+      var z = $("fd-journal-liste"); if (reset) vider(z);
+      (r.d.lignes || []).forEach(function (j) { z.appendChild(ligneJournal(j, true)); fd.avant = j.id; });
+      if (reset && !(r.d.lignes || []).length) z.appendChild(h("p", { class: "vide", text: "Aucune action enregistrée." }));
+      $("fd-journal-plus").hidden = (r.d.lignes || []).length < 50;
+    }).catch(function () { erreurFd("Connexion impossible."); });
+  }
+
+  /* ---------- Présence en ligne : un "battement" léger toutes les 60 s quand l'onglet est visible ---------- */
+  var visiteurId = (function () {
+    var v = ls("ff_visiteur");
+    if (!v || !/^[A-Za-z0-9_-]{8,64}$/.test(v)) {
+      var a = new Uint8Array(16); (window.crypto || {}).getRandomValues ? window.crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.floor(Math.random() * 256); });
+      v = Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+      ls("ff_visiteur", v);
+    }
+    return v;
+  })();
+  function battement() {
+    if (document.visibilityState !== "visible") return;
+    var hd = { "Content-Type": "application/json", "x-visiteur": visiteurId };
+    if (jeton()) hd["Authorization"] = "Bearer " + jeton();
+    try { fetch("/api/ping", { method: "POST", headers: hd, keepalive: true }).catch(function () {}); } catch (e) {}
+  }
+  setInterval(battement, 60000);
+  document.addEventListener("visibilitychange", battement);
+
   /* ---------- Démarrage ---------- */
   pile = [location.hash || "#accueil"];
   reglerMode("connexion");
   route();
   majCompteurs();
   majInterface();
+  battement();
   window.__ff = { route: route, etat: function () { return etat; } };   /* utilisé seulement par les tests */
 }
 
