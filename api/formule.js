@@ -1,5 +1,5 @@
 // POST /api/formule : génère une formule (avec quotas selon le type de compte)
-import { admin, lireUtilisateur, lireProfil, acces, cleQuota } from "../lib/serveur.js";
+import { admin, lireUtilisateur, lireProfil, acces, cleQuota, reglagesManquants } from "../lib/serveur.js";
 
 const SYSTEM = `Tu es un expert Excel et Google Sheets pour des utilisateurs francophones.
 Tu réponds UNIQUEMENT par un objet JSON, sans texte autour ni balises markdown :
@@ -16,6 +16,9 @@ Règles :
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ erreur: "Méthode non autorisée." });
+
+  const manque = reglagesManquants();
+  if (manque.length) return res.status(500).json({ erreur: "Réglage manquant dans Vercel : " + manque.join(", ") + "." });
 
   const { question, logiciel } = req.body || {};
   if (typeof question !== "string" || question.trim().length < 5) {
@@ -34,7 +37,14 @@ export default async function handler(req, res) {
   let restants = null;
   if (!a.illimite) {
     const { data, error } = await admin.rpc("utiliser_quota", { p_cle: quota.cle, p_jour: quota.jour, p_limite: a.limite });
-    if (error) return res.status(500).json({ erreur: "Service momentanément indisponible." });
+    if (error) {
+      const basePasPrete = /function|relation|schema cache|does not exist/i.test(error.message || "");
+      return res.status(500).json({
+        erreur: basePasPrete
+          ? "La base de données n’est pas prête : colle supabase.sql dans le SQL Editor de Supabase et clique sur Run."
+          : "Service momentanément indisponible.",
+      });
+    }
     if (data === -1) {
       return res.status(429).json({ erreur: "Limite atteinte.", limite: true, restants: 0, niveau: a.niveau, periode: a.periode, max: a.limite });
     }

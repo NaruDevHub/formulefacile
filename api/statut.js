@@ -1,8 +1,10 @@
 // GET /api/statut : dit au site qui est connecté, son niveau et combien d'essais il reste
-import { admin, lireUtilisateur, lireProfil, acces, cleQuota } from "../lib/serveur.js";
+import { admin, lireUtilisateur, lireProfil, acces, cleQuota, reglagesManquants } from "../lib/serveur.js";
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
+  const manque = reglagesManquants();
+  if (manque.length) return res.status(500).json({ erreur: "Réglage manquant dans Vercel : " + manque.join(", ") + "." });
   try {
     const user = await lireUtilisateur(req);
     const profil = user ? await lireProfil(user.id) : null;
