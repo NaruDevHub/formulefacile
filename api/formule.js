@@ -1,5 +1,5 @@
-// Vercel Serverless Function : POST /api/formule
-// Variable d'environnement requise : ANTHROPIC_API_KEY
+// POST /api/formule : génère une formule (avec quotas selon le type de compte)
+import { admin, lireUtilisateur, lireProfil, acces, cleQuota } from "../lib/serveur.js";
 
 const SYSTEM = `Tu es un expert Excel et Google Sheets pour des utilisateurs francophones.
 Tu réponds UNIQUEMENT par un objet JSON, sans texte autour ni balises markdown :
@@ -14,9 +14,8 @@ Règles :
 - Si la demande n'a aucun rapport avec les tableurs, renvoie {"formule": "", "explication": "Je ne réponds qu'aux questions sur Excel et Google Sheets."}`;
 
 export default async function handler(req, res) {
-  if (req.method !== "POST") {
-    return res.status(405).json({ erreur: "Méthode non autorisée." });
-  }
+  res.setHeader("Cache-Control", "no-store");
+  if (req.method !== "POST") return res.status(405).json({ erreur: "Méthode non autorisée." });
 
   const { question, logiciel } = req.body || {};
   if (typeof question !== "string" || question.trim().length < 5) {
@@ -25,6 +24,25 @@ export default async function handler(req, res) {
   if (question.length > 500) {
     return res.status(400).json({ erreur: "Message trop long (500 caractères maximum)." });
   }
+
+  const user = await lireUtilisateur(req);
+  const profil = user ? await lireProfil(user.id) : null;
+  const a = acces(profil);
+  const quota = cleQuota(req, user, a);
+
+  // On réserve un essai AVANT d'appeler l'IA (impossible à contourner côté navigateur)
+  let restants = null;
+  if (!a.illimite) {
+    const { data, error } = await admin.rpc("utiliser_quota", { p_cle: quota.cle, p_jour: quota.jour, p_limite: a.limite });
+    if (error) return res.status(500).json({ erreur: "Service momentanément indisponible." });
+    if (data === -1) {
+      return res.status(429).json({ erreur: "Limite atteinte.", limite: true, restants: 0, niveau: a.niveau, periode: a.periode, max: a.limite });
+    }
+    restants = Math.max(0, a.limite - data);
+  }
+  const rendreEssai = async () => {
+    if (!a.illimite) await admin.rpc("rendre_quota", { p_cle: quota.cle, p_jour: quota.jour });
+  };
 
   const cible = logiciel === "sheets" ? "Google Sheets (en français)" : "Excel (en français)";
 
@@ -43,21 +61,30 @@ export default async function handler(req, res) {
         messages: [{ role: "user", content: `Logiciel : ${cible}\nDemande : ${question.trim()}` }],
       }),
     });
-
     if (!r.ok) {
+      await rendreEssai();
       return res.status(502).json({ erreur: "Le service est indisponible. Réessaie dans un instant." });
     }
-
     const data = await r.json();
     const texte = (data.content || []).map((b) => b.text || "").join("").trim();
-    const propre = texte.replace(/```json|```/g, "").trim();
-    const resultat = JSON.parse(propre);
+    const resultat = JSON.parse(texte.replace(/```json|```/g, "").trim());
+
+    // Compte l'utilisation pour le classement du mois (comptes connectés seulement)
+    if (user && resultat.formule) {
+      try { await admin.rpc("compter_utilisation", { p_user: user.id }); } catch (e) { /* sans gravité */ }
+    }
 
     return res.status(200).json({
       formule: String(resultat.formule || ""),
       explication: String(resultat.explication || ""),
+      restants,
+      illimite: a.illimite,
+      niveau: a.niveau,
+      periode: a.periode,
+      max: a.limite,
     });
   } catch (e) {
+    await rendreEssai();
     return res.status(500).json({ erreur: "Impossible de générer la formule. Reformule ta demande." });
   }
 }

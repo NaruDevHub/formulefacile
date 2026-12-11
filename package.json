@@ -1,0 +1,9 @@
+{
+  "name": "formulefacile",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@supabase/supabase-js": "2.119.2",
+    "stripe": "23.2.0"
+  }
+}

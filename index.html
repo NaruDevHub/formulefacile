@@ -30,36 +30,45 @@ body{
 a{color:var(--vert)}
 .enveloppe{max-width:760px;margin:0 auto;padding:0 20px}
 .enveloppe.large{max-width:1040px}
-button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 
 /* ===== Bande verte du haut ===== */
 .bande{background:var(--bande);border-bottom:3px solid #0f3d27;padding-top:env(safe-area-inset-top,0px);position:relative;z-index:20}
-.bande .interieur{max-width:1040px;margin:0 auto;padding:10px 16px;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
+.bande .interieur{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;position:relative}
 .logo{
-  font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:clamp(1.05rem,4.6vw,1.7rem);letter-spacing:-.01em;
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:clamp(1.15rem,5.2vw,1.7rem);letter-spacing:-.01em;
   color:#fff;text-decoration:none;text-align:center;flex:1;line-height:1.1;
   -webkit-text-stroke:1.5px #0f3d27;paint-order:stroke fill;text-shadow:0 2px 0 rgba(0,0,0,.25);
 }
-@media (min-width:700px){ .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;white-space:nowrap} }
 .btn-menu{
   font:inherit;font-size:1.4rem;line-height:1;cursor:pointer;color:#fff;background:rgba(255,255,255,.12);
   border:2px solid rgba(255,255,255,.7);width:46px;height:46px;border-radius:0;flex:none;
 }
 .btn-menu:hover{background:rgba(255,255,255,.25)}
+.droite{order:3;width:100%;display:flex;flex-wrap:wrap;gap:6px}
+.droite > *{flex:1 1 auto;justify-content:center}
+@media (min-width:820px){
+  .bande .interieur{display:grid;grid-template-columns:1fr auto 1fr;gap:12px}
+  .btn-menu{justify-self:start}
+  .logo{flex:none}
+  .droite{order:0;width:auto;justify-self:end;flex-wrap:nowrap}
+  .droite > *{flex:none}
+}
+@media (min-width:820px) and (max-width:1059px){ .btn-nav .txt{display:none} }
 .menu{
-  position:absolute;left:16px;top:calc(100% + 6px);min-width:240px;background:var(--papier);color:var(--encre);
-  border:2px solid var(--encre);box-shadow:6px 6px 0 rgba(0,0,0,.25);padding:6px;display:grid;
+  position:absolute;left:16px;top:calc(100% + 6px);min-width:250px;background:var(--papier);color:var(--encre);
+  border:2px solid var(--encre);box-shadow:6px 6px 0 rgba(0,0,0,.25);padding:6px;display:grid;z-index:30;
 }
 .menu a{color:var(--encre);text-decoration:none;padding:12px 14px;font-weight:600;border-bottom:1px solid var(--grille)}
 .menu a:last-child{border-bottom:0}
 .menu a:hover,.menu a[aria-current="page"]{background:var(--vert-clair)}
 
-/* Bouton Abonnements avec couronne */
+/* Bouton Abonnements (jaune, couronne animée) */
 .btn-abo{
-  position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;flex:none;
-  background:#ffd34d;color:#3a2a00;font:inherit;font-weight:700;font-size:clamp(.85rem,3.4vw,1rem);
-  padding:9px clamp(10px,3vw,16px);min-height:46px;text-decoration:none;border:2px solid #3a2a00;
-  box-shadow:0 3px 0 #3a2a00;transition:transform .15s, box-shadow .15s;
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;
+  background:#ffd34d;color:#3a2a00;font:inherit;font-weight:700;font-size:clamp(.82rem,3.4vw,1rem);
+  padding:8px clamp(8px,2.6vw,16px);min-height:46px;text-decoration:none;border:2px solid #3a2a00;
+  box-shadow:0 3px 0 #3a2a00;transition:transform .15s, box-shadow .15s;white-space:nowrap;
 }
 .btn-abo:hover{transform:translateY(-2px);box-shadow:0 5px 0 #3a2a00}
 .btn-abo::after{
@@ -76,6 +85,15 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 @keyframes secoue{0%,78%,100%{transform:rotate(0)}81%{transform:rotate(-16deg)}84%{transform:rotate(13deg)}87%{transform:rotate(-10deg)}90%{transform:rotate(6deg)}93%{transform:rotate(0)}}
 @keyframes scintille{0%,66%,100%{opacity:0;transform:scale(.3)}74%{opacity:1;transform:scale(1.2)}84%{opacity:0;transform:scale(.4)}}
 
+/* Boutons Classement et Annonces (simples, sans animation) */
+.btn-nav{
+  position:relative;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:8px clamp(8px,2.6vw,12px);
+  color:#fff;text-decoration:none;font-weight:600;font-size:clamp(.8rem,3.3vw,.95rem);white-space:nowrap;
+  background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.7);
+}
+.btn-nav:hover{background:rgba(255,255,255,.25)}
+.btn-nav .point{position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:#e5483a;border:2px solid #fff}
+
 /* ===== Éléments communs ===== */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;cursor:pointer;
@@ -83,14 +101,17 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 }
 .btn:hover{filter:brightness(1.1)}
 .btn.clair{background:var(--papier);color:var(--encre)}
-.btn:disabled,.btn.inactif{opacity:.6;cursor:not-allowed;filter:none}
+.btn:disabled{opacity:.6;cursor:not-allowed;filter:none}
 main{padding:40px 0 56px}
 h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(2rem,7vw,3.3rem);line-height:1.04;margin:0 0 14px;letter-spacing:-.02em}
 h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.5rem;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
 .intro{color:var(--gris);margin:0 0 26px;max-width:54ch;font-size:1.08rem}
+.petit{color:var(--gris);font-size:.95rem;margin:-14px 0 20px}
 .carte{background:var(--papier);border:2px solid var(--encre);padding:clamp(14px,4vw,22px)}
 label{display:block;font-weight:600;margin-bottom:6px}
-textarea,select{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--papier);border:1.5px solid var(--grille);border-radius:0;padding:12px}
+textarea,select,input[type=email],input[type=password],input[type=text]{
+  width:100%;font:inherit;font-size:16px;color:inherit;background:var(--papier);border:1.5px solid var(--grille);border-radius:0;padding:12px
+}
 textarea{min-height:104px;resize:vertical}
 .exemples{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.95rem;color:var(--gris)}
 .puce{font:inherit;font-size:.92rem;cursor:pointer;color:var(--encre);background:var(--vert-clair);border:1.5px solid var(--vert);padding:6px 12px;border-radius:0}
@@ -116,10 +137,10 @@ textarea{min-height:104px;resize:vertical}
 .confiance{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .confiance li{border-left:4px solid var(--vert);padding:2px 0 2px 14px}
 
-/* ===== Page Abonnements ===== */
+/* ===== Abonnements ===== */
 .centre{text-align:center}
 .centre .intro{margin-left:auto;margin-right:auto}
-.plans{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:34px;align-items:stretch}
+.plans{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:34px;align-items:stretch;text-align:left}
 .plan{
   --c:var(--grille);--ct:var(--encre);position:relative;display:flex;flex-direction:column;background:var(--papier);border:2px solid var(--encre);
   transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;
@@ -139,56 +160,80 @@ textarea{min-height:104px;resize:vertical}
 .plan li::before{content:"✓";position:absolute;left:0;font-weight:700;color:var(--vert)}
 .plan.mensuel li::before{color:var(--bleu)}
 .plan.annuel li::before{color:#b87800}
+.plan li.bientot{color:var(--gris)}
+.plan li.bientot::before{content:"…";color:var(--gris)}
 .ruban{position:absolute;top:-14px;right:14px;background:#2b1d00;color:#ffd34d;font-weight:700;font-size:.85rem;padding:4px 12px;border:2px solid #2b1d00}
 .plan .btn-plan{width:100%}
 .plan.mensuel .btn-plan{background:var(--bleu);color:#fff}
 .plan.annuel .btn-plan{background:var(--or);color:#2b1d00}
 .avis{margin:30px auto 0;max-width:62ch;color:var(--gris);font-size:.95rem;text-align:center}
-.bandeau-info{border:2px solid var(--or);background:rgba(242,165,22,.14);padding:12px 14px;margin:20px auto 0;max-width:62ch;text-align:center}
 
-/* ===== Pages de texte ===== */
-.texte{max-width:70ch}
-.texte h1{font-size:clamp(1.8rem,6vw,2.6rem)}
-.texte h2{margin-top:30px;font-size:1.25rem}
-.texte p,.texte li{margin:0 0 12px}
-.manque{background:#ffe27a;color:#3a2a00;padding:0 4px}
-
-/* ===== Nouveautés, compte, formulaires ===== */
-.droite{display:flex;gap:8px;align-items:center;flex:none}
-.btn-news{
-  position:relative;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:8px 12px;flex:none;
-  color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.7);
-}
-.btn-news:hover{background:rgba(255,255,255,.25)}
-.btn-news .txt{display:none}
-@media (min-width:560px){ .btn-news .txt{display:inline} }
-.btn-news .point{position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:#e5483a;border:2px solid #fff}
-.onglets{display:flex;gap:0;margin:0 0 18px;border:2px solid var(--encre)}
+/* ===== Compte, profil ===== */
+.sociaux{display:grid;gap:10px;margin-bottom:8px}
+.btn-social{display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:600;min-height:48px;padding:10px 16px;background:#fff;color:#1b2a22;border:2px solid var(--encre);cursor:pointer;border-radius:0}
+.btn-social:hover{background:#f1f3ee}
+.btn-social .g{font-weight:700;font-size:1.15rem;color:#4285f4}
+.accord-social{font-size:.88rem;color:var(--gris);margin:6px 0 0}
+.ou{display:flex;align-items:center;gap:12px;color:var(--gris);margin:18px 0;font-size:.95rem}
+.ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--grille)}
+.onglets{display:flex;margin:0 0 18px;border:2px solid var(--encre)}
 .onglet{flex:1;font:inherit;font-weight:600;cursor:pointer;padding:12px;background:var(--papier);color:var(--encre);border:0;border-radius:0}
 .onglet + .onglet{border-left:2px solid var(--encre)}
 .onglet.actif{background:var(--vert);color:#fff}
 .champ{margin-bottom:14px}
-input[type=email],input[type=password],input[type=text]{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--papier);border:1.5px solid var(--grille);border-radius:0;padding:12px}
-input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .coche{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0 0 14px}
 .coche input{margin-top:5px;flex:none;width:18px;height:18px}
 .lien-bouton{font:inherit;background:none;border:0;color:var(--vert);text-decoration:underline;cursor:pointer;padding:6px 0}
 .message{padding:12px 14px;border:2px solid var(--vert);background:var(--vert-clair);margin:0 0 18px}
 .message.err{border-color:var(--alerte);background:transparent;color:var(--alerte);font-weight:600}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.carte-compte{border:2px solid var(--encre);padding:20px;background:var(--papier)}
+.carte-compte{border:2px solid var(--encre);padding:20px;background:var(--papier);margin-bottom:18px}
+.entete-compte{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.entete-compte .nom-gros{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:1.4rem;line-height:1.15;overflow-wrap:anywhere}
 .carte-compte p{margin:0 0 8px}
-.badge{display:inline-block;font-size:.85rem;font-weight:700;padding:2px 10px;border:2px solid var(--encre);margin-bottom:10px}
-.badge.admin{background:#2b1d00;color:#ffd34d;border-color:#2b1d00}
+.badge{display:inline-block;font-size:.85rem;font-weight:700;padding:2px 10px;border:2px solid var(--encre);margin:0 6px 8px 0}
 .badge.premium{background:var(--or);color:#2b1d00}
+.pdp{width:44px;height:44px;border:2px solid var(--encre);border-radius:50%;object-fit:cover;background:var(--grille);display:block}
+.pdp.grand{width:72px;height:72px}
+.vide-pdp{display:grid;place-items:center;font-weight:700;color:var(--gris)}
+.role{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 8px;border:2px solid;vertical-align:middle;margin-left:6px}
+.role-admin{background:#c62828;color:#fff;border-color:#7f1010}
+.avatars{border:0;padding:0;margin:0 0 14px}
+.avatars legend{font-weight:600;margin-bottom:8px;padding:0}
+.grille-avatars{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:10px}
+.choix-avatar{position:relative;cursor:pointer;display:block;margin:0}
+.choix-avatar input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choix-avatar img{width:100%;aspect-ratio:1;border-radius:50%;border:3px solid transparent;display:block;object-fit:cover}
+.choix-avatar input:checked + img{border-color:var(--vert);box-shadow:0 0 0 3px var(--or)}
+.choix-avatar input:focus-visible + img{outline:3px solid var(--or);outline-offset:2px}
+
+/* ===== Classement ===== */
+.classement{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+.classement li{display:grid;grid-template-columns:3rem 44px 1fr auto;gap:10px;align-items:center;border:2px solid var(--encre);padding:8px 12px;background:var(--papier)}
+.classement li.moi{outline:3px solid var(--or)}
+.rang{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:1.25rem;text-align:center}
+.nom{font-weight:700;overflow-wrap:anywhere}
+.score{color:var(--gris);font-size:.95rem;white-space:nowrap}
+@media (max-width:520px){
+  .classement li{grid-template-columns:2.6rem 40px 1fr}
+  .score{grid-column:3}
+}
+
+/* ===== Annonces ===== */
 .fil{display:grid;gap:14px;margin-top:22px}
-.annonce{border:2px solid var(--encre);background:var(--papier);padding:14px 16px;position:relative;border-radius:0 18px 18px 18px}
+.annonce{border:2px solid var(--encre);background:var(--papier);padding:14px 16px;border-radius:0 18px 18px 18px}
 .annonce header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;margin-bottom:6px}
 .annonce h2{margin:0;font-size:1.15rem}
 .annonce time{color:var(--gris);font-size:.9rem}
 .annonce p{margin:0;white-space:pre-wrap}
 .annonce .suppr{font:inherit;font-size:.85rem;cursor:pointer;margin-top:10px;background:none;border:1.5px solid var(--alerte);color:var(--alerte);padding:4px 10px;border-radius:0}
 .vide{color:var(--gris)}
+
+/* ===== Pages de texte ===== */
+.texte{max-width:70ch}
+.texte h1{font-size:clamp(1.8rem,6vw,2.6rem)}
+.texte h2{margin-top:30px;font-size:1.25rem}
+.texte p,.texte li{margin:0 0 12px}
 
 /* ===== Pied de page ===== */
 .pied{border-top:3px solid var(--encre);background:var(--papier);color:var(--gris);font-size:.95rem}
@@ -212,21 +257,21 @@ input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
     <button class="btn-menu" id="btn-menu" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">☰</button>
     <a class="logo" href="#accueil">FormuleFacile</a>
     <div class="droite">
-    <a class="btn-news" href="#nouveautes" id="btn-news" aria-label="Nouveautés">
-      <span aria-hidden="true">📢</span><span class="txt">Nouveautés</span><span class="point" id="point-news" hidden></span>
-    </a>
-    <a class="btn-abo" href="#tarifs">
-      <span class="couronne" aria-hidden="true">
-        <svg viewBox="0 0 24 20"><path d="M2 17 L1 5 L7 10 L12 2 L17 10 L23 5 L22 17 Z" fill="#f5b800" stroke="#3a2a00" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.6" fill="#fff4b3"/></svg>
-        <span class="etincelle e1">✦</span><span class="etincelle e2">✦</span>
-      </span>
-      Abonnements
-    </a>
+      <a class="btn-abo" href="#tarifs">
+        <span class="couronne" aria-hidden="true">
+          <svg viewBox="0 0 24 20"><path d="M2 17 L1 5 L7 10 L12 2 L17 10 L23 5 L22 17 Z" fill="#f5b800" stroke="#3a2a00" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.6" fill="#fff4b3"/></svg>
+          <span class="etincelle e1">✦</span><span class="etincelle e2">✦</span>
+        </span>
+        Abonnements
+      </a>
+      <a class="btn-nav" href="#classement"><span aria-hidden="true">🏅</span><span class="txt">Classement</span></a>
+      <a class="btn-nav" href="#annonces" id="btn-annonces"><span aria-hidden="true">📢</span><span class="txt">Annonces</span><span class="point" id="point-annonces" hidden></span></a>
     </div>
     <nav class="menu" id="menu" aria-label="Menu" hidden>
       <a href="#accueil">Accueil</a>
       <a href="#tarifs">Abonnements</a>
-      <a href="#nouveautes">Nouveautés</a>
+      <a href="#classement">Classement</a>
+      <a href="#annonces">Annonces</a>
       <a href="#compte" id="lien-compte">Connexion</a>
       <a href="#mentions">Mentions légales</a>
       <a href="#cgu">Conditions d’utilisation et de vente</a>
@@ -268,7 +313,7 @@ input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
     <p class="explication" id="explication"></p>
   </section>
 
-  <p class="limite" id="limite" hidden><a href="#tarifs">Tu as utilisé tes 3 formules gratuites du jour. Passe à l’abonnement Premium pour continuer.</a></p>
+  <p class="limite" id="limite" hidden></p>
   <p class="erreur" id="erreur" role="alert" hidden></p>
 
   <section class="bloc" aria-labelledby="titre-etapes">
@@ -305,6 +350,7 @@ input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
           <li>3 formules par jour</li>
           <li>Excel et Google Sheets</li>
           <li>Explication de chaque formule</li>
+          <li>Pseudo, photo et classement du mois</li>
         </ul>
         <a class="btn clair btn-plan" href="#accueil">Essayer maintenant</a>
       </div>
@@ -316,10 +362,10 @@ input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
         <p class="prix">4,99 € <small>/ mois</small></p>
         <p class="sous-prix">Sans engagement</p>
         <ul>
-          <li>Formules illimitées</li>
-          <li>Correction de formules cassées</li>
-          <li>Macros VBA et scripts Google Sheets</li>
-          <li>Historique de tes formules</li>
+          <li>150 formules par mois</li>
+          <li>Remises à 150 chaque mois (non cumulables)</li>
+          <li>Excel et Google Sheets</li>
+          <li class="bientot">Bientôt : correction de formules cassées, macros</li>
         </ul>
         <button class="btn btn-plan" type="button" data-plan="mensuel">S’abonner</button>
       </div>
@@ -332,9 +378,10 @@ input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
         <p class="prix">39 € <small>/ an</small></p>
         <p class="sous-prix">Soit environ 3,25 € par mois, près de 21 € d’économie</p>
         <ul>
-          <li>Tout Premium mensuel</li>
-          <li>Le meilleur prix</li>
+          <li>150 formules par mois</li>
+          <li>Remises à 150 chaque mois (non cumulables)</li>
           <li>Un seul paiement par an</li>
+          <li class="bientot">Bientôt : correction de formules cassées, macros</li>
         </ul>
         <button class="btn btn-plan" type="button" data-plan="annuel">S’abonner</button>
       </div>
@@ -345,12 +392,44 @@ input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
   <p class="avis">Paiement sécurisé par Stripe. Les abonnements ne sont pas remboursables, voir les <a href="#cgu">conditions de vente</a>.</p>
 </main>
 
+<!-- ============ CLASSEMENT ============ -->
+<main class="enveloppe texte" id="vue-classement" hidden>
+  <h1>Classement du mois</h1>
+  <p class="intro" id="classement-sous-titre">Les personnes qui ont fait le plus de demandes ce mois-ci.</p>
+  <p class="petit">Le 1er remporte 1 mois de Premium gratuitement.</p>
+  <p class="message" id="classement-invite" hidden></p>
+  <ol class="classement" id="liste-classement"></ol>
+</main>
+
+<!-- ============ ANNONCES ============ -->
+<main class="enveloppe texte" id="vue-annonces" hidden>
+  <h1>Annonces</h1>
+  <p class="intro">Les nouveautés et les nouvelles fonctions de FormuleFacile.</p>
+
+  <section class="carte" id="form-annonce" hidden>
+    <h2>Publier une annonce</h2>
+    <div class="champ"><label for="an-titre">Titre</label><input id="an-titre" type="text" maxlength="120"></div>
+    <div class="champ"><label for="an-texte">Message</label><textarea id="an-texte" maxlength="2000"></textarea></div>
+    <button class="btn" id="an-publier" type="button">Publier</button>
+    <p class="erreur" id="an-msg" role="alert" hidden></p>
+  </section>
+
+  <div class="fil" id="fil"></div>
+</main>
+
 <!-- ============ COMPTE ============ -->
 <main class="enveloppe texte" id="vue-compte" hidden>
   <h1>Mon compte</h1>
   <p class="message" id="msg-compte" hidden></p>
 
   <section id="bloc-invite">
+    <div class="sociaux">
+      <button class="btn-social" id="btn-google" type="button"><span class="g" aria-hidden="true">G</span> Continuer avec Google</button>
+      <button class="btn-social" id="btn-apple" type="button" hidden>Continuer avec Apple</button>
+    </div>
+    <p class="accord-social">En continuant, tu acceptes les <a href="#cgu">conditions d’utilisation</a> et la <a href="#confidentialite">politique de confidentialité</a>.</p>
+    <p class="ou"><span>ou avec ton email</span></p>
+
     <div class="onglets" role="tablist">
       <button class="onglet actif" type="button" data-mode="connexion">Connexion</button>
       <button class="onglet" type="button" data-mode="inscription">Créer un compte</button>
@@ -374,43 +453,42 @@ input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 
   <section id="bloc-connecte" hidden>
     <div class="carte-compte">
+      <div class="entete-compte">
+        <div id="c-avatar"></div>
+        <div>
+          <div class="nom-gros"><span id="c-pseudo"></span><span id="c-role"></span></div>
+          <div id="c-email" class="vide"></div>
+        </div>
+      </div>
       <span class="badge" id="c-badge"></span>
-      <p><strong id="c-email"></strong></p>
       <p id="c-detail"></p>
       <div class="actions">
-        <a class="btn" href="#tarifs" id="c-abo">Voir les abonnements</a>
+        <button class="btn" type="button" id="c-edit">Modifier mon profil</button>
+        <a class="btn clair" href="#tarifs" id="c-abo">Voir les abonnements</a>
         <button class="btn clair" type="button" id="c-portail" hidden>Gérer mon abonnement</button>
         <button class="btn clair" type="button" id="c-deco">Se déconnecter</button>
       </div>
     </div>
+
+    <section class="carte" id="bloc-profil" hidden>
+      <h2>Mon profil</h2>
+      <p class="vide" id="profil-aide">Ton pseudo et ta photo sont visibles dans le classement.</p>
+      <form id="form-profil" novalidate>
+        <div class="champ"><label for="p-pseudo">Pseudo (3 à 20 caractères : lettres, chiffres, _ ou -)</label><input id="p-pseudo" type="text" maxlength="20" autocomplete="nickname"></div>
+        <fieldset class="avatars"><legend>Ta photo de profil</legend><div class="grille-avatars" id="grille-avatars"></div></fieldset>
+        <button class="btn" type="submit" id="p-valider">Enregistrer</button>
+        <p class="erreur" id="p-msg" role="alert" hidden></p>
+      </form>
+    </section>
   </section>
-</main>
-
-<!-- ============ NOUVEAUTÉS ============ -->
-<main class="enveloppe texte" id="vue-nouveautes" hidden>
-  <h1>Nouveautés</h1>
-  <p class="intro">Les annonces et les nouvelles fonctions de FormuleFacile.</p>
-
-  <section class="carte" id="form-annonce" hidden>
-    <h2>Publier une annonce</h2>
-    <div class="champ"><label for="an-titre">Titre</label><input id="an-titre" type="text" maxlength="120"></div>
-    <div class="champ"><label for="an-texte">Message</label><textarea id="an-texte" maxlength="2000"></textarea></div>
-    <button class="btn" id="an-publier" type="button">Publier</button>
-    <p class="erreur" id="an-msg" role="alert" hidden></p>
-  </section>
-
-  <div class="fil" id="fil"></div>
 </main>
 
 <!-- ============ MENTIONS LÉGALES ============ -->
 <main class="enveloppe texte" id="vue-mentions" hidden>
   <h1>Mentions légales</h1>
   <h2>Éditeur du site</h2>
-  <p>Le site FormuleFacile (formulefacile.fr) est édité par <span class="manque" data-info="nom"></span>, entrepreneur individuel (micro-entreprise).<br>
-  SIRET : <span class="manque" data-info="siret"></span><br>
-  Adresse : <span class="manque" data-info="adresse"></span><br>
-  Email : <span class="manque" data-info="email"></span></p>
-  <p>Créateur du projet : Naru (pseudonyme).</p>
+  <p>Email : <span data-info="email"></span></p>
+  <p>Créateur du projet : Naru (Pseudonyme).</p>
   <h2>Hébergement</h2>
   <p>Le site est hébergé par Vercel Inc., États-Unis (vercel.com).</p>
   <h2>Nom de domaine</h2>
@@ -427,29 +505,35 @@ input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
   <p>Dernière mise à jour : <span data-info="date"></span>.</p>
 
   <h2>1. Le service</h2>
-  <p>FormuleFacile génère, à partir d’une description en français, des formules pour Excel et Google Sheets à l’aide d’une intelligence artificielle. Le service est proposé gratuitement dans la limite de 3 formules par jour, et par abonnement Premium.</p>
+  <p>FormuleFacile génère, à partir d’une description en français, des formules pour Excel et Google Sheets à l’aide d’une intelligence artificielle. Le service est proposé gratuitement dans la limite de 3 formules par jour, et par abonnement Premium dans la limite de 150 formules par mois.</p>
 
-  <h2>2. Résultats non garantis</h2>
+  <h2>2. Compte, pseudo et photo de profil</h2>
+  <p>Tu peux créer un compte avec ton email ou via Google. Ton pseudo et ta photo de profil sont visibles par tous dans le classement. Il est interdit d’utiliser un pseudo injurieux, de te faire passer pour quelqu’un d’autre ou pour l’équipe du site. L’éditeur peut modifier un pseudo ou suspendre un compte qui ne respecte pas ces règles.</p>
+
+  <h2>3. Résultats non garantis</h2>
   <p>Les formules sont générées automatiquement et peuvent contenir des erreurs. Vérifie toujours le résultat sur tes données avant de l’utiliser, surtout pour un usage professionnel, financier ou scolaire important. L’éditeur ne peut pas être tenu responsable des conséquences d’une formule incorrecte.</p>
 
-  <h2>3. Utilisation acceptable</h2>
-  <p>Tu t’engages à ne pas utiliser le service pour des usages illégaux, à ne pas chercher à contourner les limites d’utilisation et à ne pas perturber son fonctionnement.</p>
+  <h2>4. Utilisation acceptable</h2>
+  <p>Tu t’engages à ne pas utiliser le service pour des usages illégaux, à ne pas chercher à contourner les limites d’utilisation (notamment avec des programmes automatiques ou plusieurs comptes) et à ne pas perturber son fonctionnement.</p>
 
-  <h2>4. Abonnements et prix</h2>
-  <p>Premium mensuel : 4,99 € par mois. Premium annuel : 39 € par an. Les prix sont indiqués en euros, toutes taxes comprises ou, le cas échéant, sans TVA conformément au régime de l’éditeur. Le paiement est traité par Stripe : l’éditeur ne voit ni ne conserve ton numéro de carte. L’abonnement se renouvelle automatiquement à chaque période jusqu’à sa résiliation.</p>
+  <h2>5. Abonnements et prix</h2>
+  <p>Premium mensuel : 4,99 € par mois. Premium annuel : 39 € par an. Chaque abonnement donne droit à 150 formules par mois. Ce quota est remis à 150 au début de chaque mois : les formules non utilisées ne se cumulent pas. Les prix sont indiqués en euros, toutes taxes comprises ou, le cas échéant, sans TVA conformément au régime de l’éditeur. Le paiement est traité par Stripe : l’éditeur ne voit ni ne conserve ton numéro de carte. L’abonnement se renouvelle automatiquement à chaque période jusqu’à sa résiliation.</p>
 
-  <h2>5. Résiliation</h2>
-  <p>Tu peux résilier ton abonnement à tout moment. La résiliation prend effet à la fin de la période déjà payée : tu gardes l’accès Premium jusqu’à cette date.</p>
+  <h2>6. Résiliation</h2>
+  <p>Tu peux résilier ton abonnement à tout moment depuis la page « Mon compte ». La résiliation prend effet à la fin de la période déjà payée : tu gardes l’accès Premium jusqu’à cette date.</p>
 
-  <h2>6. Aucun remboursement</h2>
+  <h2>7. Aucun remboursement</h2>
   <p>Les abonnements ne sont pas remboursables : aucune somme déjà payée ne sera restituée, y compris en cas de résiliation en cours de période, sauf obligation légale impérative.</p>
   <p>Le service numérique étant fourni dès la souscription, tu demandes expressément son exécution immédiate et reconnais perdre, dans les limites permises par la loi, ton droit de rétractation de 14 jours.</p>
 
-  <h2>7. Disponibilité</h2>
+  <h2>8. Classement du mois</h2>
+  <p>Le classement compte le nombre de formules générées chaque mois par les comptes connectés ayant un pseudo. Il repart de zéro au début de chaque mois. La personne classée première, hors administrateurs, reçoit 1 mois de Premium offert. L’éditeur peut exclure du classement et du lot toute personne ayant triché ou utilisé des moyens automatiques.</p>
+
+  <h2>9. Disponibilité</h2>
   <p>Le service est fourni « en l’état » et peut être interrompu ou modifié, notamment pour maintenance.</p>
 
-  <h2>8. Droit applicable et litiges</h2>
-  <p>Les présentes conditions sont soumises au droit français. En cas de difficulté, écris à <span class="manque" data-info="email"></span> pour trouver une solution amiable. Médiateur de la consommation : <span class="manque" data-info="mediateur"></span>.</p>
+  <h2>10. Droit applicable et litiges</h2>
+  <p>Les présentes conditions sont soumises au droit français. En cas de difficulté, écris à <span data-info="email"></span> pour trouver une solution amiable.</p>
 </main>
 
 <!-- ============ POLITIQUE DE CONFIDENTIALITÉ ============ -->
@@ -457,20 +541,21 @@ input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
   <h1>Politique de confidentialité</h1>
   <p>Dernière mise à jour : <span data-info="date"></span>.</p>
 
-  <h2>Qui est responsable de tes données ?</h2>
-  <p><span class="manque" data-info="nom"></span>, éditeur du site (voir les mentions légales). Contact : <span class="manque" data-info="email"></span>.</p>
+  <h2>Contact</h2>
+  <p>Pour toute question sur tes données : <span data-info="email"></span>.</p>
 
   <h2>Quelles données sont utilisées ?</h2>
   <ul>
     <li><strong>Ta description :</strong> le texte que tu écris pour obtenir une formule est envoyé à un prestataire d’intelligence artificielle (Anthropic) pour générer la réponse. N’y mets pas de données personnelles ou confidentielles.</li>
-    <li><strong>Compte :</strong> ton adresse email et ton mot de passe (stocké chiffré), gérés par notre prestataire Supabase, pour te connecter et reconnaître ton abonnement.</li>
-    <li><strong>Essais gratuits :</strong> pour limiter les essais quotidiens, nous conservons un compteur lié à ton compte, ou, si tu n’es pas connecté, à une empreinte chiffrée de ton adresse IP (non réversible).</li>
+    <li><strong>Compte :</strong> ton adresse email, et ton mot de passe (stocké chiffré) si tu t’inscris par email. Si tu te connectes avec Google, nous recevons ton adresse email. Ces données sont gérées par notre prestataire Supabase.</li>
+    <li><strong>Pseudo et photo de profil :</strong> ils sont publics. Ils apparaissent dans le classement, avec ton nombre d’utilisations du mois.</li>
+    <li><strong>Compteurs :</strong> pour limiter les essais, nous comptons tes demandes par jour ou par mois. Si tu n’es pas connecté, le compteur est lié à une empreinte chiffrée de ton adresse IP (non réversible).</li>
     <li><strong>Hébergement :</strong> notre hébergeur (Vercel) enregistre des journaux techniques (adresse IP, date, page demandée) pour assurer la sécurité et le fonctionnement du site.</li>
     <li><strong>Paiement :</strong> le paiement est géré par Stripe. Nous ne voyons ni ne conservons ton numéro de carte, seulement l’état de ton abonnement.</li>
   </ul>
 
   <h2>Pourquoi ?</h2>
-  <p>Pour fournir le service, gérer ton compte, limiter les abus, assurer la sécurité du site et gérer les abonnements.</p>
+  <p>Pour fournir le service, gérer ton compte et le classement, limiter les abus, assurer la sécurité du site et gérer les abonnements.</p>
 
   <h2>Combien de temps ?</h2>
   <p>Les journaux techniques sont conservés au maximum 12 mois. Les données de compte sont conservées jusqu’à la suppression du compte, puis pendant la durée imposée par la loi pour les données de facturation.</p>
@@ -479,7 +564,7 @@ input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
   <p>Le site n’utilise ni cookies publicitaires, ni outil de suivi.</p>
 
   <h2>Tes droits</h2>
-  <p>Tu peux demander l’accès, la correction ou la suppression de tes données en écrivant à <span class="manque" data-info="email"></span>. Tu peux aussi saisir la CNIL (cnil.fr) en cas de difficulté.</p>
+  <p>Tu peux demander l’accès, la correction ou la suppression de tes données en écrivant à <span data-info="email"></span>. Tu peux aussi saisir la CNIL (cnil.fr) en cas de difficulté.</p>
 </main>
 
 <!-- ============ PIED DE PAGE ============ -->
@@ -488,6 +573,8 @@ input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
     <nav aria-label="Informations légales">
       <a href="#accueil">Accueil</a>
       <a href="#tarifs">Abonnements</a>
+      <a href="#classement">Classement</a>
+      <a href="#annonces">Annonces</a>
       <a href="#mentions">Mentions légales</a>
       <a href="#cgu">Conditions d’utilisation et de vente</a>
       <a href="#confidentialite">Politique de confidentialité</a>
@@ -499,15 +586,11 @@ input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 /* ============================================================
-   RÉGLAGES À REMPLIR (c'est la seule zone à modifier)
+   RÉGLAGES (c'est la seule zone à modifier dans ce fichier)
    ============================================================ */
 var INFOS = {
-  nom: "",        // Prénom et nom du parent / responsable légal
-  siret: "",      // Numéro SIRET de la micro-entreprise
-  adresse: "",    // Adresse postale
-  email: "Naru.Corporation000@gmail.com",      // Email de contact
-  mediateur: "",  // Médiateur de la consommation (nom et site)
-  date: "11 décembre 2026"
+  email: "Naru.Corporation000@gmail.com",   // Email de contact affiché dans les pages légales
+  date: "11 décembre 2026"                  // Date de dernière mise à jour des pages légales
 };
 
 /* Supabase : colle ici l'adresse du projet et la clé PUBLIQUE (sb_publishable_...).
@@ -515,21 +598,30 @@ var INFOS = {
 var SUPABASE_URL = "";
 var SUPABASE_PUBLISHABLE_KEY = "";
 
+/* Boutons de connexion affichés (Apple demande un compte Apple Developer payant) */
+var CONNEXION = { google: true, apple: false };
+
+/* Photos de profil proposées : ce sont les fichiers du dossier "avatars".
+   Pour ajouter les tiennes : mets-les dans le dossier "avatars" et ajoute leur nom ici. */
+var AVATARS = ["a1.svg","a2.svg","a3.svg","a4.svg","a5.svg","a6.svg","a7.svg","a8.svg","a9.svg","a10.svg","a11.svg","a12.svg"];
+
+/* Rôles affichés à côté du pseudo. Pour en ajouter un (ex. "ceo") : ajoute une ligne ici,
+   puis une couleur .role-ceo dans le style en haut de ce fichier. */
+var ROLES = {
+  admin: { libelle: "Administrateur", classe: "role-admin" }
+};
+
 /* ============================================================ */
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var LIMITE = 3;
 
-  /* ---------- Réglages affichés dans les pages légales ---------- */
+  /* ---------- Infos légales ---------- */
   var champs = document.querySelectorAll("[data-info]");
   for(var i = 0; i < champs.length; i++){
-    var cle = champs[i].getAttribute("data-info");
-    var val = INFOS[cle];
-    if(val){ champs[i].textContent = val; champs[i].classList.remove("manque"); }
-    else { champs[i].textContent = "[à compléter]"; }
+    champs[i].textContent = INFOS[champs[i].getAttribute("data-info")] || "";
   }
 
-  /* ---------- Connexion à Supabase (comptes) ---------- */
+  /* ---------- Connexion à Supabase ---------- */
   var sb = null;
   try{
     if(window.supabase && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY){
@@ -537,15 +629,21 @@ var SUPABASE_PUBLISHABLE_KEY = "";
     }
   }catch(e){ sb = null; }
 
+  function etatVide(){
+    return {connecte:false, email:null, role:"user", pseudo:null, avatar:null, plan:"gratuit", statut:"aucun",
+            fin_periode:null, premium_jusqu_au:null, niveau:"gratuit", illimite:false, periode:"jour", max:3, restants:null};
+  }
   var session = null;
-  var etat = {connecte:false, email:null, role:"user", plan:"gratuit", statut:"aucun", fin_periode:null, illimite:false, restants:null};
+  var etat = etatVide();
   var annonces = [];
   var modeAuth = "connexion";
   var recuperation = false;
   var viaLien = false;
+  var editionProfil = false;
+  var classementCache = [];
 
   var hashInitial = location.hash || "";
-  if(hashInitial.indexOf("access_token") > -1){
+  if(hashInitial.indexOf("access_token") > -1 || location.search.indexOf("code=") > -1){
     viaLien = true;
     if(hashInitial.indexOf("type=recovery") > -1) recuperation = true;
   }
@@ -579,14 +677,37 @@ var SUPABASE_PUBLISHABLE_KEY = "";
     if(m.indexOf("password") > -1) return "Mot de passe refusé : choisis-en un d’au moins 8 caractères.";
     return "Une erreur est survenue. Réessaie dans un instant.";
   }
+  function pluriel(n, mot){ return n + " " + mot + (n > 1 ? "s" : ""); }
+
+  /* ---------- Petits éléments d'affichage ---------- */
+  function creerAvatar(nom, classe){
+    if(nom){
+      var img = document.createElement("img");
+      img.src = "/avatars/" + nom; img.alt = "";
+      img.className = classe; img.width = 44; img.height = 44;
+      img.loading = "lazy";
+      return img;
+    }
+    var s = document.createElement("span");
+    s.className = classe + " vide-pdp"; s.textContent = "?";
+    return s;
+  }
+  function creerRole(role){
+    var r = ROLES[role];
+    if(!r) return null;
+    var s = document.createElement("span");
+    s.className = "role " + r.classe; s.textContent = r.libelle;
+    return s;
+  }
 
   /* ---------- Navigation entre les pages ---------- */
-  var vues = ["accueil","tarifs","compte","nouveautes","mentions","cgu","confidentialite"];
+  var vues = ["accueil","tarifs","classement","annonces","compte","mentions","cgu","confidentialite"];
   var titres = {
     accueil: "FormuleFacile – Formules Excel et Google Sheets en français",
     tarifs: "Abonnements – FormuleFacile",
+    classement: "Classement du mois – FormuleFacile",
+    annonces: "Annonces – FormuleFacile",
     compte: "Mon compte – FormuleFacile",
-    nouveautes: "Nouveautés – FormuleFacile",
     mentions: "Mentions légales – FormuleFacile",
     cgu: "Conditions d’utilisation et de vente – FormuleFacile",
     confidentialite: "Politique de confidentialité – FormuleFacile"
@@ -607,7 +728,8 @@ var SUPABASE_PUBLISHABLE_KEY = "";
     }
     fermerMenu();
     window.scrollTo(0,0);
-    if(h === "nouveautes"){ rendreFil(); chargerAnnonces().then(function(){ marquerVu(); }); }
+    if(h === "annonces"){ rendreFil(); chargerAnnonces().then(function(){ marquerVu(); }); }
+    if(h === "classement"){ chargerClassement(); }
   }
   window.addEventListener("hashchange", afficher);
 
@@ -622,57 +744,103 @@ var SUPABASE_PUBLISHABLE_KEY = "";
   });
   document.addEventListener("keydown", function(e){ if(e.key === "Escape") fermerMenu(); });
 
-  /* ---------- Mise à jour de l'interface selon l'état du compte ---------- */
+  /* ---------- Mise à jour de l'interface selon le compte ---------- */
+  function majLimite(){
+    var el = $("limite");
+    el.textContent = "";
+    var epuise = !etat.illimite && typeof etat.restants === "number" && etat.restants === 0;
+    el.hidden = !epuise;
+    if(!epuise) return;
+    if(etat.niveau === "premium"){
+      el.textContent = "Tu as utilisé tes " + etat.max + " formules du mois. Elles reviennent le 1er du mois prochain.";
+    } else {
+      var a = document.createElement("a");
+      a.href = "#tarifs";
+      a.textContent = "Tu as utilisé tes " + etat.max + " formules gratuites du jour. Passe à l’abonnement Premium pour continuer.";
+      el.appendChild(a);
+    }
+  }
+
   function majInterface(){
     var restant = etat.restants;
     if(etat.illimite){
-      $("reste").textContent = etat.role === "admin" ? "Compte administrateur : formules illimitées." : "Premium : formules illimitées.";
-      $("limite").hidden = true;
+      $("reste").textContent = "Compte administrateur : formules illimitées.";
       $("go").disabled = false;
     } else if(typeof restant === "number"){
       var s = restant > 1 ? "s" : "";
-      $("reste").textContent = restant > 0 ? restant + " formule" + s + " gratuite" + s + " restante" + s + " aujourd’hui." : "";
-      $("limite").hidden = restant > 0;
+      if(etat.niveau === "premium") $("reste").textContent = "Premium : " + restant + " formule" + s + " restante" + s + " ce mois-ci.";
+      else $("reste").textContent = restant > 0 ? restant + " formule" + s + " gratuite" + s + " restante" + s + " aujourd’hui." : "";
       $("go").disabled = restant === 0;
     } else {
       $("reste").textContent = "";
-      $("limite").hidden = true;
       $("go").disabled = false;
     }
+    majLimite();
 
     $("lien-compte").textContent = etat.connecte ? "Mon compte" : "Connexion";
 
     $("bloc-invite").hidden = etat.connecte || recuperation;
     $("bloc-newmdp").hidden = !recuperation;
     $("bloc-connecte").hidden = !etat.connecte || recuperation;
+
     if(etat.connecte){
+      var av = $("c-avatar"); av.textContent = "";
+      var grand = creerAvatar(etat.avatar, "pdp grand"); grand.width = 72; grand.height = 72;
+      av.appendChild(grand);
+      $("c-pseudo").textContent = etat.pseudo || "Pas encore de pseudo";
+      var rl = $("c-role"); rl.textContent = "";
+      var tag = creerRole(etat.role); if(tag) rl.appendChild(tag);
       $("c-email").textContent = etat.email || "";
+
       var badge = $("c-badge"), detail = "";
+      var abonne = etat.plan !== "gratuit" && (etat.statut === "active" || etat.statut === "trialing");
       if(etat.role === "admin"){
-        badge.textContent = "Administrateur"; badge.className = "badge admin";
-        detail = "Accès illimité aux formules. Tu peux publier des annonces dans Nouveautés.";
-      } else if(etat.illimite){
-        badge.textContent = "Premium " + (etat.plan === "annuel" ? "annuel" : "mensuel"); badge.className = "badge premium";
-        detail = "Formules illimitées." + (etat.fin_periode ? " Période en cours jusqu’au " + dateFr(etat.fin_periode) + "." : "");
+        badge.textContent = "Administrateur"; badge.className = "badge";
+        detail = "Accès illimité aux formules. Tu peux publier des annonces.";
+      } else if(etat.niveau === "premium"){
+        badge.textContent = abonne ? ("Premium " + (etat.plan === "annuel" ? "annuel" : "mensuel")) : "Premium offert";
+        badge.className = "badge premium";
+        detail = "Il te reste " + pluriel(etat.restants === null ? etat.max : etat.restants, "formule") + " sur " + etat.max + " ce mois-ci. Le quota repasse à " + etat.max + " le 1er du mois prochain (non cumulable).";
+        if(abonne && etat.fin_periode) detail += " Période en cours jusqu’au " + dateFr(etat.fin_periode) + ".";
+        if(!abonne && etat.premium_jusqu_au) detail += " Premium offert jusqu’au " + dateFr(etat.premium_jusqu_au) + ".";
       } else {
         badge.textContent = "Gratuit"; badge.className = "badge";
-        detail = "Compte gratuit : " + LIMITE + " formules par jour. Passe Premium pour des formules illimitées.";
+        detail = "Compte gratuit : " + etat.max + " formules par jour. Passe Premium pour " + 150 + " formules par mois.";
       }
       $("c-detail").textContent = detail;
-      $("c-abo").hidden = etat.illimite;
+      $("c-abo").hidden = etat.niveau !== "gratuit";
       $("c-portail").hidden = !(etat.plan !== "gratuit" || etat.statut !== "aucun");
+
+      var montrer = !etat.pseudo || editionProfil;
+      $("bloc-profil").hidden = !montrer;
+      $("c-edit").hidden = montrer;
+      $("profil-aide").textContent = etat.pseudo
+        ? "Ton pseudo et ta photo sont visibles dans le classement."
+        : "Choisis un pseudo et une photo pour apparaître dans le classement.";
+      if(montrer && !$("p-pseudo").value) $("p-pseudo").value = etat.pseudo || "";
+      if(montrer){
+        var radios = document.querySelectorAll('input[name="avatar"]');
+        var choisi = false;
+        for(var r = 0; r < radios.length; r++){ if(radios[r].checked) choisi = true; }
+        if(!choisi){
+          for(var q = 0; q < radios.length; q++){
+            if(radios[q].value === (etat.avatar || AVATARS[0])) radios[q].checked = true;
+          }
+        }
+      }
     }
 
     var boutons = document.querySelectorAll("[data-plan]");
-    for(var i = 0; i < boutons.length; i++){
-      var b = boutons[i];
-      if(etat.role === "admin" && etat.connecte){ b.textContent = "Accès illimité (admin)"; b.disabled = true; }
-      else if(etat.illimite){ b.textContent = "Abonnement actif"; b.disabled = true; }
-      else { b.textContent = "S’abonner"; b.disabled = false; }
+    for(var b = 0; b < boutons.length; b++){
+      var bt = boutons[b];
+      if(etat.role === "admin" && etat.connecte){ bt.textContent = "Accès illimité (admin)"; bt.disabled = true; }
+      else if(etat.connecte && etat.plan !== "gratuit" && (etat.statut === "active" || etat.statut === "trialing")){ bt.textContent = "Abonnement actif"; bt.disabled = true; }
+      else { bt.textContent = "S’abonner"; bt.disabled = false; }
     }
 
     $("form-annonce").hidden = !(etat.connecte && etat.role === "admin");
-    if(!$("vue-nouveautes").hidden) rendreFil();
+    if(!$("vue-annonces").hidden) rendreFil();
+    if(!$("vue-classement").hidden) rendreClassement();
   }
 
   function rafraichirStatut(){
@@ -681,6 +849,41 @@ var SUPABASE_PUBLISHABLE_KEY = "";
       majInterface();
     }).catch(function(){ majInterface(); });
   }
+
+  /* ---------- Grille des photos de profil ---------- */
+  (function(){
+    var grille = $("grille-avatars");
+    AVATARS.forEach(function(nom){
+      var lab = document.createElement("label"); lab.className = "choix-avatar";
+      var inp = document.createElement("input"); inp.type = "radio"; inp.name = "avatar"; inp.value = nom;
+      inp.setAttribute("aria-label", "Photo " + nom);
+      var img = document.createElement("img"); img.src = "/avatars/" + nom; img.alt = ""; img.width = 64; img.height = 64; img.loading = "lazy";
+      lab.appendChild(inp); lab.appendChild(img); grille.appendChild(lab);
+    });
+  })();
+
+  $("c-edit").addEventListener("click", function(){
+    editionProfil = true;
+    $("p-pseudo").value = etat.pseudo || "";
+    majInterface();
+  });
+
+  $("form-profil").addEventListener("submit", function(e){
+    e.preventDefault();
+    var pm = $("p-msg"); pm.hidden = true;
+    var choisi = document.querySelector('input[name="avatar"]:checked');
+    var pseudo = $("p-pseudo").value.trim();
+    if(!/^[A-Za-z0-9_-]{3,20}$/.test(pseudo)){ pm.textContent = "Pseudo : 3 à 20 caractères, avec des lettres, des chiffres, _ ou -."; pm.hidden = false; return; }
+    if(!choisi){ pm.textContent = "Choisis une photo de profil."; pm.hidden = false; return; }
+    var bouton = $("p-valider"); bouton.disabled = true;
+    api("/api/profil", {method:"POST", body: JSON.stringify({pseudo:pseudo, avatar:choisi.value})}).then(function(res){
+      if(!res.ok){ pm.textContent = res.d.erreur || "Impossible d’enregistrer."; pm.hidden = false; return; }
+      editionProfil = false;
+      msgCompte("Profil enregistré.", false);
+      return rafraichirStatut();
+    }).catch(function(){ pm.textContent = "Connexion impossible. Réessaie."; pm.hidden = false; })
+      .then(function(){ bouton.disabled = false; });
+  });
 
   /* ---------- Connexion / inscription ---------- */
   function reglerMode(m){
@@ -699,6 +902,17 @@ var SUPABASE_PUBLISHABLE_KEY = "";
   for(var o = 0; o < ongletsBtn.length; o++){
     ongletsBtn[o].addEventListener("click", function(){ reglerMode(this.getAttribute("data-mode")); });
   }
+
+  function oauth(fournisseur, nom){
+    if(!sb){ msgCompte("Les comptes ouvrent bientôt.", true); return; }
+    sb.auth.signInWithOAuth({provider:fournisseur, options:{redirectTo: location.origin}}).then(function(r){
+      if(r && r.error) msgCompte("La connexion " + nom + " n’est pas encore activée sur ce site.", true);
+    });
+  }
+  $("btn-google").hidden = !CONNEXION.google;
+  $("btn-apple").hidden = !CONNEXION.apple;
+  $("btn-google").addEventListener("click", function(){ oauth("google", "Google"); });
+  $("btn-apple").addEventListener("click", function(){ oauth("apple", "Apple"); });
 
   $("form-auth").addEventListener("submit", function(e){
     e.preventDefault();
@@ -753,7 +967,8 @@ var SUPABASE_PUBLISHABLE_KEY = "";
     if(!sb) return;
     sb.auth.signOut().then(function(){
       session = null;
-      etat = {connecte:false, email:null, role:"user", plan:"gratuit", statut:"aucun", fin_periode:null, illimite:false, restants:null};
+      etat = etatVide();
+      editionProfil = false;
       msgCompte("Tu es déconnecté.", false);
       rafraichirStatut();
     });
@@ -780,7 +995,7 @@ var SUPABASE_PUBLISHABLE_KEY = "";
         rafraichirStatut();
         if(viaLien && (evenement === "PASSWORD_RECOVERY" || evenement === "SIGNED_IN")){
           viaLien = false;
-          if(evenement === "SIGNED_IN") msgCompte("Adresse confirmée, tu es connecté.", false);
+          if(evenement === "SIGNED_IN") msgCompte("Connexion réussie.", false);
           location.hash = "#compte";
         }
       }, 0);
@@ -825,15 +1040,69 @@ var SUPABASE_PUBLISHABLE_KEY = "";
       var essais = 0;
       var minuteur = setInterval(function(){
         essais++;
-        rafraichirStatut().then(function(){ if(etat.illimite || essais >= 8) clearInterval(minuteur); });
+        rafraichirStatut().then(function(){ if(etat.niveau === "premium" || essais >= 8) clearInterval(minuteur); });
       }, 2500);
     }
   }catch(e){}
 
-  /* ---------- Nouveautés (annonces) ---------- */
+  /* ---------- Classement ---------- */
+  function chargerClassement(){
+    if(!sb){ classementCache = []; rendreClassement(); return Promise.resolve(); }
+    return Promise.resolve(sb.rpc("classement_mois")).then(function(r){
+      classementCache = (r && r.data) || [];
+      rendreClassement();
+    }).catch(function(){ classementCache = []; rendreClassement(); });
+  }
+  function rendreClassement(){
+    var mois = "";
+    try{ mois = new Date().toLocaleDateString("fr-FR", {month:"long", year:"numeric"}); }catch(e){}
+    $("classement-sous-titre").textContent = "Les personnes qui ont fait le plus de demandes en " + mois + ". Le classement repart de zéro chaque mois.";
+
+    var inv = $("classement-invite");
+    inv.textContent = "";
+    if(sb && !etat.connecte){
+      inv.hidden = false;
+      var a1 = document.createElement("a"); a1.href = "#compte"; a1.textContent = "Connecte-toi pour apparaître dans le classement.";
+      inv.appendChild(a1);
+    } else if(sb && etat.connecte && !etat.pseudo){
+      inv.hidden = false;
+      var a2 = document.createElement("a"); a2.href = "#compte"; a2.textContent = "Choisis un pseudo et une photo pour apparaître dans le classement.";
+      inv.appendChild(a2);
+    } else { inv.hidden = true; }
+
+    var liste = $("liste-classement");
+    liste.textContent = "";
+    if(!classementCache.length){
+      var li0 = document.createElement("li");
+      li0.style.display = "block";
+      li0.textContent = sb ? "Personne n’est encore au classement ce mois-ci. Sois le premier !" : "Le classement arrive bientôt.";
+      liste.appendChild(li0);
+      return;
+    }
+    var medailles = ["🥇","🥈","🥉"];
+    var moi = (etat.pseudo || "").toLowerCase();
+    classementCache.forEach(function(ligne, idx){
+      var li = document.createElement("li");
+      if(moi && ligne.pseudo.toLowerCase() === moi) li.className = "moi";
+      var rang = document.createElement("span"); rang.className = "rang";
+      rang.textContent = idx < 3 ? medailles[idx] : "#" + (idx + 1);
+      var nom = document.createElement("span"); nom.className = "nom";
+      nom.appendChild(document.createTextNode(ligne.pseudo));
+      var tag = creerRole(ligne.role); if(tag) nom.appendChild(tag);
+      var score = document.createElement("span"); score.className = "score";
+      score.textContent = pluriel(ligne.n, "utilisation");
+      li.appendChild(rang);
+      li.appendChild(creerAvatar(ligne.avatar, "pdp"));
+      li.appendChild(nom);
+      li.appendChild(score);
+      liste.appendChild(li);
+    });
+  }
+
+  /* ---------- Annonces ---------- */
   function lireVu(){ try{ return localStorage.getItem("formule-annonces-vues") || ""; }catch(e){ return ""; } }
   function majPoint(){
-    $("point-news").hidden = !(annonces.length && annonces[0].created_at > lireVu());
+    $("point-annonces").hidden = !(annonces.length && annonces[0].created_at > lireVu());
   }
   function marquerVu(){
     if(annonces.length){ try{ localStorage.setItem("formule-annonces-vues", annonces[0].created_at); }catch(e){} }
@@ -845,7 +1114,7 @@ var SUPABASE_PUBLISHABLE_KEY = "";
       .then(function(r){
         annonces = (r && r.data) || [];
         majPoint();
-        if(!$("vue-nouveautes").hidden) rendreFil();
+        if(!$("vue-annonces").hidden) rendreFil();
       }).catch(function(){});
   }
   function rendreFil(){
@@ -912,7 +1181,12 @@ var SUPABASE_PUBLISHABLE_KEY = "";
     bouton.textContent = "Génération…";
     api("/api/formule", {method:"POST", body: JSON.stringify({question:question, logiciel:$("logiciel").value})})
     .then(function(res){
-      if(res.status === 429){ etat.restants = 0; etat.illimite = false; return; }
+      if(res.status === 429){
+        etat.restants = 0; etat.illimite = false;
+        if(res.d.niveau) etat.niveau = res.d.niveau;
+        if(res.d.max) etat.max = res.d.max;
+        return;
+      }
       if(!res.ok){ montrerErreur(res.d.erreur || "Une erreur est survenue."); return; }
       if(!res.d.formule){ montrerErreur(res.d.explication || "Aucune formule trouvée."); return; }
       $("formule").textContent = res.d.formule;
@@ -921,6 +1195,8 @@ var SUPABASE_PUBLISHABLE_KEY = "";
       $("copier").textContent = "Copier";
       if(typeof res.d.restants === "number") etat.restants = res.d.restants;
       etat.illimite = !!res.d.illimite;
+      if(res.d.niveau) etat.niveau = res.d.niveau;
+      if(res.d.max) etat.max = res.d.max;
       $("resultat").scrollIntoView({behavior:"smooth", block:"nearest"});
     })
     .catch(function(){ montrerErreur("Connexion impossible. Vérifie ta connexion et réessaie."); })
