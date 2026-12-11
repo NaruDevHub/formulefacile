@@ -1,0 +1,5 @@
+sql
+tests
+docs
+*.md
+.env.example
