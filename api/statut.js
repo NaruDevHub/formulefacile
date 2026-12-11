@@ -1,5 +1,5 @@
 // GET /api/statut : qui est connecté, son niveau, ses essais restants. Déclenche aussi le rattrapage (tick).
-import { admin, lireUtilisateur, lireEtat, acces, cleQuota, reglagesManquants } from "../lib/serveur.js";
+import { admin, lireUtilisateur, lireEtat, acces, cleQuota, reglagesManquants, estAdminRole, suspension } from "../lib/serveur.js";
 import { envoyerFile } from "../lib/emails.js";
 
 export default async function handler(req, res) {
@@ -26,8 +26,13 @@ export default async function handler(req, res) {
 
     res.status(200).json({
       connecte: !!user,
+      id: user?.id || null,
       email: user?.email || null,
       role: etat?.role || "user",
+      est_admin: estAdminRole(etat?.role),          // administrateur OU Fondateur (sert à afficher les outils admin)
+      est_fondateur: etat?.role === "founder",       // l'écran Fondateur est de toute façon revérifié par le serveur
+      suspendu_jusqu_au: suspension(etat)?.jusqua || null,
+      offert_type: etat?.offert_type || null, offert_fin: etat?.offert_fin || null,
       pseudo: etat?.pseudo || null,
       avatar: etat?.avatar || null,
       plan: etat?.plan || "gratuit",
@@ -41,6 +46,7 @@ export default async function handler(req, res) {
       membre_depuis: etat?.created_at || null,
     });
   } catch (e) {
+    console.error("statut:", e?.message);
     res.status(500).json({ erreur: "Service momentanément indisponible." });
   }
 }

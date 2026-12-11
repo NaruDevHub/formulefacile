@@ -15,7 +15,7 @@ async function trouverPseudo(pseudo) {
 }
 
 const MESSAGES_ERREUR = {
-  INTERDIT: "Action réservée aux administrateurs.",
+  INTERDIT: "Tu n’as pas le droit de faire cette action sur ce compte.",
   DESTINATAIRE_INCONNU: "Ce pseudo n’existe pas.",
   TEXTE_INVALIDE: "Le message est vide ou trop long (2000 caractères maximum).",
   BADGE_INCONNU: "Badge inconnu.",
@@ -85,8 +85,9 @@ export default async function handler(req, res) {
       case "badges_lire": {   // badges manuels actuels d'une personne (pour pré-cocher les cases)
         const cible = await trouverPseudo(b.pseudo);
         if (!cible) return res.status(404).json({ erreur: "Ce pseudo n’existe pas." });
-        const { data } = await admin.from("badges_utilisateurs").select("badge").eq("user_id", cible.id);
-        return res.status(200).json({ actifs: (data || []).map((x) => x.badge) });
+        const { data, error } = await admin.from("badges_utilisateurs").select("badge,expire_le").eq("user_id", cible.id).in("badge", ["actif", "certifie", "fidele"]);
+        if (error) throw error;   // l'écran affiche une erreur et REFUSE d'enregistrer (jamais de cases toutes décochées par erreur)
+        return res.status(200).json({ actifs: (data || []).filter((x) => !x.expire_le || new Date(x.expire_le) > new Date()).map((x) => x.badge) });
       }
 
       // ---- Boîte de réception de l'administration ----
