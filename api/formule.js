@@ -1,3 +1,4 @@
+
 // POST /api/formule : génère une formule (quotas appliqués côté serveur)
 import { createHash } from "node:crypto";
 import {
@@ -30,24 +31,30 @@ export default async function handler(req, res) {
   }
   if (question.length > 500) return res.status(400).json({ erreur: "Message trop long (500 caractères maximum)." });
 
+  let etape = "authentification";
   try {
     const user = await lireUtilisateur(req);
+    etape = "etat_utilisateur";
     const etat = user ? await lireEtat(user) : null;
     const a = acces(etat);
     const quota = cleQuota(req, user, a, etat);
 
     // 1) Anti-script : pas plus de DEBIT_MAX requêtes par minute (même pour les illimités)
+    etape = "debit_ok";
     const { data: debitOk, error: e1 } = await admin.rpc("debit_ok", {
       p_cle: user ? "u:" + user.id : "ip:" + empreinteIp(req), p_max: DEBIT_MAX, p_fenetre: DEBIT_FENETRE,
     });
     if (e1) throw e1;
+    if (typeof debitOk !== "boolean") throw new Error("Réponse débit invalide");
     if (debitOk === false) return res.status(429).json({ erreur: "Doucement : trop de demandes en peu de temps. Réessaie dans une minute.", debit: true });
 
     // 2) Quota de la personne (jamais pour les illimités)
     let restants = null;
     if (!a.illimite) {
+      etape = "utiliser_quota";
       const { data, error } = await admin.rpc("utiliser_quota", { p_cle: quota.cle, p_jour: quota.jour, p_limite: a.limite });
       if (error) throw error;
+      if (!Number.isInteger(data)) throw new Error("Réponse quota invalide");
       if (data === -1) {
         return res.status(429).json({ erreur: "Limite atteinte.", limite: true, restants: 0, niveau: a.niveau, periode: a.periode, max: a.limite });
       }
@@ -57,7 +64,12 @@ export default async function handler(req, res) {
 
     // 3) Budget global du jour (protège ta facture Anthropic) — les administrateurs passent toujours
     if (a.niveau !== "admin") {
-      const { data: budgetOk } = await admin.rpc("budget_ok", { p_jour: jourParis(), p_max: BUDGET_JOUR_GLOBAL });
+      const { data: budgetOk, error: budgetError } = await admin.rpc("budget_ok", { p_jour: jourParis(), p_max: BUDGET_JOUR_GLOBAL });
+      if (budgetError || typeof budgetOk !== "boolean") {
+        await rendreEssai();
+        etape = "budget_ok";
+        throw budgetError || new Error("Réponse budget invalide");
+      }
       if (budgetOk === false) {
         await rendreEssai();
         return res.status(503).json({ erreur: "Le service est très sollicité aujourd’hui. Réessaie demain." });
@@ -70,11 +82,12 @@ export default async function handler(req, res) {
         method: "POST",
         headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
         body: JSON.stringify({
-          model: "claude-haiku-5-5", max_tokens: 600, system: SYSTEM,
+          model: process.env.ANTHROPIC_MODEL || "claude-haiku-5-5", max_tokens: 600, system: SYSTEM,
           messages: [{ role: "user", content: `Logiciel : ${cible}\nDemande : ${question.trim()}` }],
         }),
       });
       if (!r.ok) {
+        console.error("[FormuleFacile] Anthropic HTTP", r.status);
         await rendreEssai();
         return res.status(502).json({ erreur: "Le service est indisponible. Réessaie dans un instant." });
       }
@@ -95,10 +108,12 @@ export default async function handler(req, res) {
         illimite: a.illimite, niveau: a.niveau, periode: a.periode, max: a.limite, recompense: a.recompense,
       });
     } catch (e) {
+      console.error("[FormuleFacile] génération", { type: e?.name });
       await rendreEssai();
       return res.status(500).json({ erreur: "Impossible de générer la formule. Reformule ta demande." });
     }
   } catch (e) {
+    console.error("[FormuleFacile]", etape, { code: e?.code, message: e?.message });
     const basePasPrete = /function|relation|schema cache|does not exist/i.test(e?.message || "");
     return res.status(500).json({
       erreur: basePasPrete
