@@ -3,8 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FormuleFacile – Formules Excel et Google Sheets en français</title>
-<meta name="description" content="Décris ce que tu veux calculer et obtiens la formule Excel ou Google Sheets en français, avec les bons noms de fonctions et les points-virgules. Gratuit.">
+<script>
+/* Thème et langue appliqués AVANT l'affichage (pas de flash blanc/noir ni de français qui clignote) */
+(function(){try{var d=document.documentElement,t=localStorage.getItem("fs-theme");if(t==="sombre")d.setAttribute("data-theme","sombre");
+var ok=["fr","en","es","de","it","pt"],l=localStorage.getItem("fs-lang"),q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+if(q&&ok.indexOf(q)>=0)l=q;if(!l){var n=(navigator.languages&&navigator.languages[0])||navigator.language||"fr";l=String(n).slice(0,2).toLowerCase();}
+if(ok.indexOf(l)<0)l="fr";d.setAttribute("lang",l);
+if(l!=="fr"){d.className+=" i18n-attente";setTimeout(function(){d.className=d.className.replace(" i18n-attente","");},2500);}}catch(e){}})();
+</script>
+<title>FormulaSnap – Formules Excel et Google Sheets en un instant</title>
+<meta name="description" content="Décris ce que tu veux calculer et obtiens la formule Excel ou Google Sheets dans la langue de ton choix, avec les bons noms de fonctions et les bons séparateurs. Vos formules en un instant. Gratuit.">
+<meta name="theme-color" content="#1d6b43">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FormulaSnap">
+<meta property="og:title" content="FormulaSnap – Formules Excel et Google Sheets en un instant">
+<meta property="og:description" content="Décris ce que tu veux calculer et obtiens la formule Excel ou Google Sheets dans la langue de ton choix. Vos formules en un instant.">
+<meta property="og:image" content="https://formulasnap.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FormulaSnap – Formules Excel et Google Sheets en un instant">
+<meta name="twitter:description" content="Smart formulas in a snap. Excel and Google Sheets formulas from plain words.">
+<meta name="twitter:image" content="https://formulasnap.com/og-image.png">
+<link rel="icon" href="/avatars/a1.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -12,11 +33,14 @@
 :root{
   --papier:#f7f8f4; --encre:#1b2a22; --grille:#d9ded3; --vert:#1d6b43; --vert-clair:#e3f0e8;
   --bande:#1d6b43; --alerte:#a63d2f; --gris:#56645b; --bleu:#2f5bea; --or:#f2a516;
+  --vert-fond:#1d6b43;   /* fond des boutons verts à texte blanc : identique à --vert en mode clair */
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark){
-  :root{ --papier:#121915; --encre:#e8eee9; --grille:#26322b; --vert:#4fb27d; --vert-clair:#1b2c22;
-         --bande:#1a5c3a; --alerte:#e58a7d; --gris:#9aaa9f; color-scheme: dark; }
+/* Mode sombre : uniquement quand la personne le choisit (le mode clair reste le thème par défaut) */
+:root[data-theme="sombre"]{
+  --papier:#10171a; --encre:#e8eee9; --grille:#243029; --vert:#4fb27d; --vert-clair:#1b2c22;
+  --bande:#1a5c3a; --alerte:#f0958a; --gris:#a3b3a8; --vert-fond:#237a4e; --bleu:#6f8dff;
+  color-scheme: dark;
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
@@ -54,7 +78,6 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
   .droite{order:0;width:auto;justify-self:end;flex-wrap:nowrap}
   .droite > *{flex:none}
 }
-@media (min-width:820px) and (max-width:1059px){ .btn-nav .txt{display:none} }
 .menu{
   position:absolute;left:16px;top:calc(100% + 6px);min-width:250px;background:var(--papier);color:var(--encre);
   border:2px solid var(--encre);box-shadow:6px 6px 0 rgba(0,0,0,.25);padding:6px;display:grid;z-index:30;
@@ -97,7 +120,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 /* ===== Éléments communs ===== */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;cursor:pointer;
-  border:2px solid var(--encre);background:var(--vert);color:#fff;padding:12px 20px;min-height:48px;border-radius:0;text-decoration:none;text-align:center;
+  border:2px solid var(--encre);background:var(--vert-fond);color:#fff;padding:12px 20px;min-height:48px;border-radius:0;text-decoration:none;text-align:center;
 }
 .btn:hover{filter:brightness(1.1)}
 .btn.clair{background:var(--papier);color:var(--encre)}
@@ -115,7 +138,7 @@ textarea,select,input[type=email],input[type=password],input[type=text]{
 textarea{min-height:104px;resize:vertical}
 .exemples{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.95rem;color:var(--gris)}
 .puce{font:inherit;font-size:.92rem;cursor:pointer;color:var(--encre);background:var(--vert-clair);border:1.5px solid var(--vert);padding:6px 12px;border-radius:0}
-.puce:hover{background:var(--vert);color:#fff}
+.puce:hover{background:var(--vert-fond);color:#fff}
 .ligne{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:16px}
 .ligne > div{flex:1 1 200px}
 .ligne .btn{flex:1 1 200px}
@@ -179,7 +202,7 @@ textarea{min-height:104px;resize:vertical}
 .onglets{display:flex;margin:0 0 18px;border:2px solid var(--encre)}
 .onglet{flex:1;font:inherit;font-weight:600;cursor:pointer;padding:12px;background:var(--papier);color:var(--encre);border:0;border-radius:0}
 .onglet + .onglet{border-left:2px solid var(--encre)}
-.onglet.actif{background:var(--vert);color:#fff}
+.onglet.actif{background:var(--vert-fond);color:#fff}
 .champ{margin-bottom:14px}
 .coche{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0 0 14px}
 .coche input{margin-top:5px;flex:none;width:18px;height:18px}
@@ -272,8 +295,6 @@ textarea{min-height:104px;resize:vertical}
 .btn-nav:hover,.btn-carre:hover{background:rgba(255,255,255,.25)}
 .ico{width:22px;height:22px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn-nav .txt{display:inline}
-@media (max-width:559px){ .btn-nav .txt,.btn-abo .txt-abo{display:none} .btn-nav{padding:8px 10px;min-width:46px} }
-@media (min-width:560px) and (max-width:1059px){ .groupe.gauche .btn-nav .txt{display:none} .groupe.fin .btn-nav .txt{display:none} }
 .btn-abo{padding:8px clamp(8px,2.2vw,16px)}
 
 /* Pastilles de notification */
@@ -441,7 +462,7 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
 .jauge i{display:block;height:100%;background:var(--vert)}
 .jauge.haut i{background:var(--alerte)}
 .periodes{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
-.periodes .petit-btn.actif{background:var(--vert);color:#fff;border-color:var(--vert)}
+.periodes .petit-btn.actif{background:var(--vert-fond);color:#fff;border-color:var(--vert-fond)}
 .graph{border:2px solid var(--encre);padding:12px 14px;margin:0 0 16px;background:var(--papier)}
 .graph h3{margin:0 0 8px;font-size:1.05rem}
 .graph svg{width:100%;height:auto;display:block}
@@ -477,6 +498,85 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
 .fenetre .bloc-gestion h3{margin:0 0 8px;font-size:1rem}
 .fenetre input[type=text],.fenetre input[type=password],.fenetre textarea,.fenetre select{font:inherit;padding:8px 10px;border:2px solid var(--encre);background:var(--papier);color:var(--encre);border-radius:0;width:100%}
 .grille-mod-avatars{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+
+/* =====================================================================
+   FORMULASNAP : langues, thèmes, barre du haut qui s'adapte, sélecteurs
+   (le mode clair garde les valeurs d'origine ; rien ci-dessous ne change le rendu clair sur ordinateur quand la place suffit)
+   ===================================================================== */
+html.i18n-attente body{visibility:hidden}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Barre du haut : jamais de chevauchement. La disposition d'origine est conservée tant qu'il y a la place ;
+   sinon le script ajoute .compact (icônes seules), puis .empile (deux rangées), puis .pile (une colonne) */
+.groupe.gauche,.groupe.fin{flex-wrap:wrap}
+@media (min-width:820px){ .groupe.gauche,.groupe.fin{flex-wrap:nowrap} }
+.bande.compact .btn-nav .txt,.bande.compact .btn-abo .txt-abo{display:none}
+.bande.compact .btn-nav{padding:8px 10px;min-width:46px}
+.bande.empile .interieur{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"logo logo" "gauche droite"}
+.bande.empile .groupe.gauche,.bande.empile .groupe.fin{flex-wrap:wrap}
+.bande.pile .interieur{grid-template-columns:1fr;grid-template-areas:"logo" "gauche" "droite";row-gap:16px}
+.bande.pile .groupe.gauche,.bande.pile .groupe.fin{flex-wrap:wrap;justify-content:center}
+.logo{min-width:0;overflow-wrap:anywhere}
+
+/* Sélecteur de langue du site (liste native : s'ouvre toujours entièrement à l'écran, y compris sur mobile) */
+.sel-lang{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;min-width:46px;padding:0 10px;margin:0;
+  color:#fff;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.7);font-weight:700;font-size:.85rem;cursor:pointer;flex:none;
+}
+.sel-lang:hover{background:rgba(255,255,255,.25)}
+.sel-lang:focus-within{outline:3px solid var(--or);outline-offset:2px}
+.sel-lang .ico{width:20px;height:20px}
+.sel-lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0;padding:0;background:transparent;color:#000}
+.bande.compact .sel-lang .code{display:none}
+@media (max-width:559px){ .sel-lang .code{display:none} }
+
+/* Langue de la formule + options avancées */
+.ligne > div{min-width:0}
+.avance{margin-top:14px;font-size:.95rem}
+.avance summary{cursor:pointer;color:var(--gris);min-height:44px;display:flex;align-items:center;gap:6px}
+.avance summary::before{content:"▸";display:inline-block;transition:transform .15s}
+.avance[open] summary::before{transform:rotate(90deg)}
+.avance[open] summary{margin-bottom:6px}
+.avance .petit-aide{color:var(--gris);font-size:.88rem;margin:6px 0 0}
+
+/* Choix du thème : petit rectangle, légèrement espacé de la boîte de génération */
+.theme-zone{margin-top:16px;display:flex;justify-content:flex-end}
+.theme-sel{display:inline-flex;max-width:100%;border:2px solid var(--encre);background:var(--papier)}
+.theme-btn{font:inherit;font-size:.92rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:6px 14px;cursor:pointer;background:transparent;color:var(--encre);border:0;border-radius:0}
+.theme-btn + .theme-btn{border-left:2px solid var(--encre)}
+.theme-btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn[aria-pressed="true"]{background:var(--vert-fond);color:#fff}
+.theme-btn:not([aria-pressed="true"]):hover{background:var(--vert-clair)}
+.pied-outils{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 14px}
+body[data-vue="accueil"] .pied-outils{display:none}
+.pied .slogan{margin:0 0 6px;font-weight:600;color:var(--encre)}
+
+/* Badge vert OFFICIEL : même style partout (messagerie, nouveautés) */
+.auteur .officiel,.etiquette-systeme .officiel{font-size:.7rem;background:var(--bande);color:#fff;padding:2px 6px;letter-spacing:.03em;font-weight:700}
+.auteur{flex-wrap:wrap}
+
+/* Traduction automatique : petite mention discrète + lien « texte original » */
+.trad-note{font-size:.82rem;color:var(--gris);margin:6px 0 0;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center}
+.trad-note button{font:inherit;font-size:.82rem;background:none;border:0;color:var(--vert);text-decoration:underline;cursor:pointer;padding:6px 0;min-height:32px}
+.annonce .trad-note,.msg-corps + .trad-note{padding:0 12px 8px}
+.texte-original{white-space:pre-wrap;border-left:3px solid var(--grille);padding-left:10px;color:var(--gris);margin:6px 0 0}
+.note-legale{border:2px dashed var(--vert);padding:10px 14px;margin:0 0 18px;font-size:.95rem}
+html[lang="fr"] .note-legale{display:none}
+
+/* Gestion des contenus officiels (Fondateur) */
+.contenu-carte{border:2px solid var(--encre);background:var(--papier);padding:12px 14px;margin:0 0 12px;display:grid;gap:6px}
+.contenu-carte header{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.contenu-carte h3{margin:0;font-size:1.05rem;overflow-wrap:anywhere}
+.contenu-carte p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.contenu-carte .actions{display:flex;flex-wrap:wrap;gap:8px}
+.contenu-carte .petit-btn{min-height:40px;padding:6px 14px}
+
+/* Robustesse : jamais de texte qui déborde, tableaux défilants à l'intérieur, fenêtres défilantes */
+.enveloppe,.carte,.fenetre,.annonce,.msg,.contenu-carte{overflow-wrap:break-word}
+.tableau-defile,.graph,.table-fin{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fenetre{max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+.voile{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+@media (max-width:520px){ .fenetre{padding:16px} }
 </style>
 </head>
 <body>
@@ -494,7 +594,7 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
         <span class="pastille" id="pastille-msg" hidden></span>
       </a>
     </div>
-    <a class="logo" href="#accueil">FormuleFacile</a>
+    <a class="logo" href="#accueil" translate="no">FormulaSnap</a>
     <div class="groupe fin">
       <a class="btn-nav" href="#classement" aria-label="Classement">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>
@@ -509,6 +609,14 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 2 7l5 4 5-7 5 7 5-4-1 11z" stroke-linejoin="round"/></svg>
         <span class="txt">Fondateur</span>
       </a>
+      <label class="sel-lang" title="Langue du site">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 4 5.7 4 9s-1.4 6.3-4 9c-2.6-2.7-4-5.7-4-9s1.4-6.3 4-9z"/></svg>
+        <span class="code" id="code-langue" translate="no">FR</span>
+        <select id="sel-langue" aria-label="Langue du site" translate="no">
+          <option value="fr" lang="fr">Français</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option>
+          <option value="de" lang="de">Deutsch</option><option value="it" lang="it">Italiano</option><option value="pt" lang="pt">Português</option>
+        </select>
+      </label>
       <a class="btn-abo" href="#tarifs">
         <span class="couronne" aria-hidden="true">
           <svg viewBox="0 0 24 20"><path d="M2 17 L1 5 L7 10 L12 2 L17 10 L23 5 L22 17 Z" fill="#f5b800" stroke="#3a2a00" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.6" fill="#fff4b3"/></svg>
@@ -540,14 +648,32 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
       <div>
         <label for="logiciel">Logiciel</label>
         <select id="logiciel">
-          <option value="excel">Excel (français)</option>
-          <option value="sheets">Google Sheets (français)</option>
+          <option value="excel">Excel</option>
+          <option value="sheets">Google Sheets</option>
+        </select>
+      </div>
+      <div>
+        <label for="langue-formule">Langue de la formule</label>
+        <select id="langue-formule" translate="no">
+          <option value="fr">Français (SOMME, SI)</option><option value="en">English (SUM, IF)</option><option value="es">Español (SUMA, SI)</option>
+          <option value="de">Deutsch (SUMME, WENN)</option><option value="it">Italiano (SOMMA, SE)</option><option value="pt">Português (SOMA, SE)</option>
         </select>
       </div>
       <button id="go" class="btn" type="button">Générer la formule</button>
     </div>
+    <details class="avance" id="avance">
+      <summary>Options avancées</summary>
+      <label for="sep-formule">Séparateur d’arguments</label>
+      <select id="sep-formule">
+        <option value="auto">Automatique (selon la langue)</option>
+        <option value="pv">Point-virgule ( ; )</option>
+        <option value="virgule">Virgule ( , )</option>
+      </select>
+      <p class="petit-aide">La langue des fonctions et les paramètres régionaux de ton tableur sont deux réglages différents : choisis ici le séparateur que ton tableur utilise réellement.</p>
+    </details>
     <p class="reste" id="reste"></p>
   </section>
+  <div class="theme-zone"><div class="theme-sel" role="group" aria-label="Thème" data-theme-sel></div></div>
 
   <section id="resultat" aria-live="polite" hidden>
     <pre class="formule" id="formule"></pre>
@@ -568,7 +694,7 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
   </section>
 
   <section class="bloc" aria-labelledby="titre-confiance">
-    <h2 id="titre-confiance">Pourquoi FormuleFacile</h2>
+    <h2 id="titre-confiance">Pourquoi FormulaSnap</h2>
     <ul class="confiance">
       <li><strong>Vraiment en français</strong>Les noms de fonctions de ton Excel français, et le point-virgule comme séparateur.</li>
       <li><strong>Aucun fichier envoyé</strong>Tu n’importes pas ton tableau. Seule ta description est traitée.</li>
@@ -654,7 +780,7 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
 <!-- ============ NOUVEAUTÉS ============ -->
 <main class="enveloppe texte" id="vue-nouveautes" hidden>
   <h1>Nouveautés</h1>
-  <p class="intro">Les évolutions du site FormuleFacile : nouvelles fonctions, améliorations, corrections.</p>
+  <p class="intro">Les évolutions du site FormulaSnap : nouvelles fonctions, améliorations, corrections.</p>
 
   <section class="carte" id="form-pub" hidden>
     <h2>Publier</h2>
@@ -668,6 +794,8 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
       <p class="aide-pub" id="pub-aide"></p>
     </div>
     <div class="champ" id="pub-ligne-pseudo" hidden><label for="pub-pseudo">Pseudo du destinataire</label><input id="pub-pseudo" type="text" maxlength="20" autocomplete="off"></div>
+    <div class="champ" id="pub-ligne-signature" hidden><label for="pub-signature">Signature</label>
+      <select id="pub-signature"><option value="moi">Moi (message personnel, avec mon pseudo et mes badges)</option><option value="equipe">Équipe FormulaSnap (OFFICIEL)</option></select></div>
     <div class="champ"><label for="pub-titre">Titre</label><input id="pub-titre" type="text" maxlength="120"></div>
     <div class="champ"><label for="pub-texte">Message</label><textarea id="pub-texte" maxlength="2000"></textarea></div>
     <label class="coche" id="pub-ligne-essentiel" hidden><input type="checkbox" id="pub-essentiel"><span>Message important : envoyer aussi l’email aux personnes qui ont désactivé les emails</span></label>
@@ -726,6 +854,7 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
       <button class="onglet" type="button" data-fd="finance">Finances</button>
       <button class="onglet" type="button" data-fd="users">Utilisateurs</button>
       <button class="onglet" type="button" data-fd="journal">Journal</button>
+      <button class="onglet" type="button" data-fd="contenus">Contenus officiels</button>
     </div>
     <section id="fd-apercu"></section>
     <section id="fd-graph" hidden></section>
@@ -741,6 +870,12 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
         <div class="pagination" id="fd-pagination" hidden></div>
       </div>
       <div id="fd-detail" hidden></div>
+    </section>
+    <section id="fd-contenus" hidden>
+      <p class="petit">Annonces officielles et messages système. Tu vois le texte original, la date et le type. La suppression est définitive et ne touche ni au journal d’audit ni aux données financières.</p>
+      <div class="champ"><label for="fd-ct-type">Type de contenu</label>
+        <select id="fd-ct-type"><option value="annonces">Annonces publiques (Nouveautés)</option><option value="messages">Messages système et officiels (messagerie)</option></select></div>
+      <div id="fd-ct-liste"></div>
     </section>
     <section id="fd-journal" hidden>
       <div class="recherche"><select id="fd-journal-filtre" aria-label="Filtrer par type d’action"></select></div>
@@ -828,13 +963,15 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
 <!-- ============ MENTIONS LÉGALES ============ -->
 <main class="enveloppe texte" id="vue-mentions" hidden>
   <h1>Mentions légales</h1>
+  <p class="note-legale">Les documents juridiques sont rédigés en français, qui est la seule version juridiquement contraignante. Les autres langues ne sont proposées qu’à titre d’information : en cas de doute, la version française fait foi.</p>
   <h2>Éditeur du site</h2>
   <p>Email : <span data-info="email"></span></p>
   <p>Créateur du projet : Naru (Pseudonyme).</p>
+  <p>FormulaSnap est un produit de Naru Corporation (Naru Corp).</p>
   <h2>Hébergement</h2>
   <p>Le site est hébergé par Vercel Inc., États-Unis (vercel.com).</p>
   <h2>Nom de domaine</h2>
-  <p>Le nom de domaine est enregistré auprès d’OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
+  <p>Le nom de domaine du site est enregistré auprès d’un bureau d’enregistrement de noms de domaine.</p>
   <h2>Propriété intellectuelle</h2>
   <p>Le contenu du site (textes, design, code) est protégé. Les formules générées sont à ta disposition pour ton usage.</p>
   <h2>Contact</h2>
@@ -844,10 +981,11 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
 <!-- ============ CONDITIONS D'UTILISATION ET DE VENTE ============ -->
 <main class="enveloppe texte" id="vue-cgu" hidden>
   <h1>Conditions d’utilisation et de vente</h1>
+  <p class="note-legale">Les documents juridiques sont rédigés en français, qui est la seule version juridiquement contraignante. Les autres langues ne sont proposées qu’à titre d’information : en cas de doute, la version française fait foi.</p>
   <p>Dernière mise à jour : <span data-info="date"></span>.</p>
 
   <h2>1. Le service</h2>
-  <p>FormuleFacile génère, à partir d’une description en français, des formules pour Excel et Google Sheets à l’aide d’une intelligence artificielle. Le service est proposé gratuitement dans la limite de 3 formules par jour. L’abonnement Premium mensuel donne droit à 150 formules par période de facturation, et l’abonnement Premium annuel à des formules illimitées dans le cadre d’un usage normal.</p>
+  <p>FormulaSnap génère, à partir d’une description, des formules pour Excel et Google Sheets (dans la langue de fonctions choisie) à l’aide d’une intelligence artificielle. Le service est proposé gratuitement dans la limite de 3 formules par jour. L’abonnement Premium mensuel donne droit à 150 formules par période de facturation, et l’abonnement Premium annuel à des formules illimitées dans le cadre d’un usage normal.</p>
 
   <h2>2. Compte, pseudo et photo de profil</h2>
   <p>Tu peux créer un compte avec ton email ou via Google. Ton pseudo, ta photo de profil, tes badges, ton rang et ton nombre de formules sont visibles par tous sur ton profil public. Ton adresse email n’est jamais affichée. Il est interdit d’utiliser un pseudo injurieux, de te faire passer pour quelqu’un d’autre ou pour l’équipe du site. L’éditeur peut modifier un pseudo ou suspendre un compte qui ne respecte pas ces règles.</p>
@@ -885,6 +1023,7 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
 <!-- ============ POLITIQUE DE CONFIDENTIALITÉ ============ -->
 <main class="enveloppe texte" id="vue-confidentialite" hidden>
   <h1>Politique de confidentialité</h1>
+  <p class="note-legale">Les documents juridiques sont rédigés en français, qui est la seule version juridiquement contraignante. Les autres langues ne sont proposées qu’à titre d’information : en cas de doute, la version française fait foi.</p>
   <p>Dernière mise à jour : <span data-info="date"></span>.</p>
 
   <h2>Contact</h2>
@@ -894,6 +1033,8 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
   <ul>
     <li><strong>Ta description :</strong> le texte que tu écris pour obtenir une formule est envoyé à un prestataire d’intelligence artificielle (Anthropic) pour générer la réponse. N’y mets pas de données personnelles ou confidentielles.</li>
     <li><strong>Compte :</strong> ton adresse email, et ton mot de passe (stocké chiffré) si tu t’inscris par email. Si tu te connectes avec Google, nous recevons ton adresse email. Ces données sont gérées par notre prestataire Supabase.</li>
+    <li><strong>Traduction automatique :</strong> pour afficher les annonces et les messages dans ta langue, leur titre et leur texte (rien d’autre : ni ton email, ni ton pseudo) peuvent être envoyés à notre prestataire d’intelligence artificielle (Anthropic). Cela inclut les messages privés qui te sont adressés et ta réponse éventuelle. La traduction est enregistrée pour ne pas être refaite ; le texte original est toujours conservé et accessible.</li>
+    <li><strong>Préférences :</strong> la langue du site, le thème clair ou sombre et la langue des formules sont enregistrés dans ton navigateur et, si tu es connecté, sur ton compte pour les retrouver sur tes autres appareils.</li>
     <li><strong>Profil public :</strong> ton pseudo, ta photo, tes badges, ta date d’inscription, ton rang, tes podiums et ton nombre total de formules sont publics. Ton email n’est jamais affiché.</li>
     <li><strong>Présence en ligne :</strong> pour savoir combien de personnes utilisent le site en ce moment, ton navigateur envoie toutes les minutes un identifiant aléatoire (stocké dans ton navigateur), et ton compte si tu es connecté. Aucune adresse IP n’est conservée dans ce but ; ces données sont supprimées automatiquement après 24 heures.</li>
     <li><strong>Modération :</strong> les actions de l’équipe sur un compte (changement de pseudo, avertissement, suspension, badges, Premium offert) sont enregistrées dans un journal réservé aux fondateurs, conservé 24 mois pour la sécurité du site et le respect de tes droits.</li>
@@ -929,12 +1070,18 @@ main.enveloppe{padding-top:32px;padding-bottom:56px}
       <a href="#cgu">Conditions d’utilisation et de vente</a>
       <a href="#confidentialite">Politique de confidentialité</a>
     </nav>
-    <p>Vérifie toujours le résultat sur tes données avant de l’utiliser pour un travail important. © FormuleFacile</p>
+    <div class="pied-outils"><div class="theme-sel" role="group" aria-label="Thème" data-theme-sel></div></div>
+    <p class="slogan">Vos formules en un instant.</p>
+    <p>Vérifie toujours le résultat sur tes données avant de l’utiliser pour un travail important. © <span translate="no">FormulaSnap · Naru Corporation</span></p>
   </div>
 </footer>
 
+<script src="/i18n.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
+/* Moteur de traduction : si i18n.js n'a pas pu se charger, le site reste en français */
+var I18N = window.I18N || (window.I18N = { lang: "fr", loc: "fr-FR", t: function (k, v) { return String(k).replace(/\{(\d+)\}/g, function (m, i) { return v && v[i] !== undefined ? v[i] : m; }); }, setLang: function () {} });
+function T(k, v) { return I18N.t(k, v); }
 /* ============================================================
    RÉGLAGES (seule zone à modifier dans ce fichier)
    ============================================================ */
@@ -955,17 +1102,19 @@ var ICONES = {
   check: '<path d="M12 2l2.4 1.6 2.9-.1 1 2.7 2.4 1.7-.9 2.8.9 2.8-2.4 1.7-1 2.7-2.9-.1L12 22l-2.4-1.6-2.9.1-1-2.7L3.3 16l.9-2.8-.9-2.8 2.4-1.7 1-2.7 2.9.1z"/><path d="M8 12l3 3 5-6" fill="none" stroke="#0b64a8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   diamond: '<path d="M6 3h12l4 6-10 13L2 9z"/>',
   equipe: '<path d="M12 2 4 5v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11V5z"/>',
-  crown: '<path d="M3 18 2 7l5 4 5-7 5 7 5-4-1 11z"/><rect x="3" y="19" width="18" height="2.4"/>'
+  crown: '<path d="M3 18 2 7l5 4 5-7 5 7 5-4-1 11z"/><rect x="3" y="19" width="18" height="2.4"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'
 };
 var BADGES = {
-  founder: { lib: "Fondateur", cl: "b-fondateur", ico: "crown", desc: "Fondateur de FormuleFacile : le rang le plus élevé, avec tous les pouvoirs d’administration." },
-  admin: { lib: "Administrateur", cl: "b-admin", ico: "shield", desc: "Membre de l’équipe qui administre FormuleFacile." },
+  founder: { lib: "Fondateur", cl: "b-fondateur", ico: "crown", desc: "Fondateur de FormulaSnap : le rang le plus élevé, avec tous les pouvoirs d’administration." },
+  admin: { lib: "Administrateur", cl: "b-admin", ico: "shield", desc: "Membre de l’équipe qui administre FormulaSnap." },
   premium_annuel: { lib: "Premium annuel", cl: "b-annuel", ico: "star", desc: "Abonné au plan Premium annuel : formules illimitées." },
   premium_mensuel: { lib: "Premium mensuel", cl: "b-mensuel", ico: "star", desc: "Abonné au plan Premium mensuel : 150 formules par période." },
   top1: { lib: "TOP #1", cl: "b-top1", ico: "medal", desc: "Première place du classement du mois dernier. Badge conservé pendant tout le mois." },
   top2: { lib: "TOP #2", cl: "b-top2", ico: "medal", desc: "Deuxième place du classement du mois dernier. Badge conservé pendant tout le mois." },
   top3: { lib: "TOP #3", cl: "b-top3", ico: "medal", desc: "Troisième place du classement du mois dernier. Badge conservé pendant tout le mois." },
-  actif: { lib: "Utilisateur actif", cl: "b-actif", ico: "bolt", desc: "Attribué par l’équipe aux personnes qui utilisent régulièrement FormuleFacile." },
+  actif: { lib: "Utilisateur actif", cl: "b-actif", ico: "bolt", desc: "Attribué par l’équipe aux personnes qui utilisent régulièrement FormulaSnap." },
   certifie: { lib: "Utilisateur certifié", cl: "b-certifie", ico: "check", desc: "Attribué par l’équipe à un compte reconnu comme fiable. Ce badge ne signifie pas que l’identité a été vérifiée." },
   fidele: { lib: "Membre fidèle", cl: "b-fidele", ico: "diamond", desc: "Attribué par l’équipe aux membres présents depuis longtemps." }
 };
@@ -1011,19 +1160,19 @@ function anciennete(depuis, maintenant) {
   if (b.j < a.j) mois--;
   if (mois <= 0) {
     var jours = Math.round((Date.UTC(b.y, b.m - 1, b.j) - Date.UTC(a.y, a.m - 1, a.j)) / 86400000);
-    if (jours <= 0) return "Aujourd'hui";
-    return jours === 1 ? "1 jour" : jours + " jours";
+    if (jours <= 0) return T("Aujourd'hui");
+    return jours === 1 ? T("1 jour") : T("{0} jours", [jours]);
   }
   var ans = Math.floor(mois / 12), rm = mois % 12, parts = [];
-  if (ans) parts.push(ans === 1 ? "1 an" : ans + " ans");
-  if (rm) parts.push(rm + " mois");
-  return parts.join(" et ");
+  if (ans) parts.push(ans === 1 ? T("1 an") : T("{0} ans", [ans]));
+  if (rm) parts.push(T("{0} mois", [rm]));
+  return parts.length === 2 ? T("{0} et {1}", parts) : parts.join("");
 }
-function dateCourte(iso) { return new Date(iso).toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" }); }
-function dateLongue(iso) { try { return new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }); } catch (e) { return ""; } }
-function dateHeure(iso) { try { return new Date(iso).toLocaleString("fr-FR", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }); } catch (e) { return ""; } }
-function nomMois(iso) { try { return new Date(iso + "T12:00:00Z").toLocaleDateString("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" }); } catch (e) { return ""; } }
-function pluriel(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
+function dateCourte(iso) { return new Date(iso).toLocaleDateString(I18N.loc, { timeZone: "Europe/Paris" }); }
+function dateLongue(iso) { try { return new Date(iso).toLocaleDateString(I18N.loc, { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }); } catch (e) { return ""; } }
+function dateHeure(iso) { try { return new Date(iso).toLocaleString(I18N.loc, { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }); } catch (e) { return ""; } }
+function nomMois(iso) { try { return new Date(iso + "T12:00:00Z").toLocaleDateString(I18N.loc, { month: "long", year: "numeric", timeZone: "UTC" }); } catch (e) { return ""; } }
+function pluriel(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }   /* ancien helper (français) : les textes traduits utilisent T() */
 function ls(cle, valeur) {
   try { if (valeur === undefined) return localStorage.getItem(cle); localStorage.setItem(cle, valeur); } catch (e) { return null; }
   return null;
@@ -1033,7 +1182,7 @@ function ls(cle, valeur) {
 function badgeEl(code) {
   var b = BADGES[code];
   if (!b) return null;
-  var e = h("button", { type: "button", class: "bdg " + b.cl, "data-badge": code, "aria-label": b.lib + " : " + b.desc });
+  var e = h("button", { type: "button", class: "bdg " + b.cl, "data-badge": code, "aria-label": T(b.lib) + " : " + T(b.desc) });
   e.appendChild(svg(b.ico));
   e.appendChild(document.createTextNode(b.lib));
   return e;
@@ -1051,7 +1200,7 @@ function initInfobulle() {
   function montrer(el) {
     var b = BADGES[el.getAttribute("data-badge")];
     if (!b) return;
-    vider(bulle); bulle.appendChild(h("strong", { text: b.lib })); bulle.appendChild(document.createTextNode(b.desc));
+    vider(bulle); bulle.appendChild(h("strong", { text: T(b.lib) })); bulle.appendChild(document.createTextNode(T(b.desc)));
     bulle.hidden = false; bulle.style.left = "0px"; bulle.style.top = "0px";
     var r = el.getBoundingClientRect(), w = bulle.offsetWidth, hh = bulle.offsetHeight;
     var x = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
@@ -1073,6 +1222,19 @@ function initInfobulle() {
 function demarrer(CFG) {
   var $ = function (id) { return document.getElementById(id); };
   initInfobulle();
+  /* Adresse publique du site (variable SITE_URL de Vercel) : lien canonique + aperçus de partage. Rien n'est écrit en dur. */
+  try {
+    var site = String((CFG && CFG.site) || "").replace(/\/+$/, "");
+    if (/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(site)) {
+      var can = document.querySelector('link[rel="canonical"]') || document.createElement("link");
+      can.setAttribute("rel", "canonical"); can.setAttribute("href", site + "/"); if (!can.parentNode) document.head.appendChild(can);
+      [["property", "og:url", site + "/"], ["property", "og:image", site + "/og-image.png"], ["name", "twitter:image", site + "/og-image.png"]].forEach(function (x) {
+        var m = document.querySelector("meta[" + x[0] + "='" + x[1] + "']");
+        if (!m) { m = document.createElement("meta"); m.setAttribute(x[0], x[1]); document.head.appendChild(m); }
+        m.setAttribute("content", x[2]);
+      });
+    }
+  } catch (e) {}
 
   /* ---------- Infos légales ---------- */
   document.querySelectorAll("[data-info]").forEach(function (c) { c.textContent = INFOS[c.getAttribute("data-info")] || ""; });
@@ -1122,12 +1284,12 @@ function demarrer(CFG) {
   /* Pseudo + avatar cliquables vers le profil public */
   function lienPseudo(pseudo, avatar, classeAvatar) {
     if (!pseudo) return h("span", { class: "nom-p", text: "(sans pseudo)" });
-    return h("a", { class: "lien-pseudo", href: "#profil/" + encodeURIComponent(pseudo), "aria-label": "Voir le profil de " + pseudo },
+    return h("a", { class: "lien-pseudo", href: "#profil/" + encodeURIComponent(pseudo), "aria-label": T("Voir le profil de {0}", [pseudo]) },
       avatar !== undefined ? creerAvatar(avatar, classeAvatar || "pdp") : null, h("span", { class: "nom-p", text: pseudo }));
   }
   function medaille(rang) {
     var cl = rang === 1 ? "b-top1" : rang === 2 ? "b-top2" : "b-top3";
-    return h("span", { class: "bdg " + cl, style: "padding:4px;cursor:default", "aria-label": "Rang " + rang }, svg("medal"));
+    return h("span", { class: "bdg " + cl, style: "padding:4px;cursor:default", "aria-label": T("Rang {0}", [rang]) }, svg("medal"));
   }
   function modal(titre, contenu, boutons) {
     var avant = document.activeElement;
@@ -1155,7 +1317,7 @@ function demarrer(CFG) {
     if (doree) { el.appendChild(h("span", { text: txt })); el.appendChild(h("i", { text: "✦", "aria-hidden": "true" })); }
     else el.textContent = txt;
     var lien = el.parentNode;
-    if (lien) lien.setAttribute("aria-label", libelle + (n > 0 ? " : " + n + (doree ? " non lus dont une récompense ou un badge" : " non lus") : ""));
+    if (lien) lien.setAttribute("aria-label", T(libelle) + (n > 0 ? " : " + T(doree ? "{0} non lus dont une récompense ou un badge" : "{0} non lus", [n]) : ""));
   }
   function majPastilles() {
     /* Doré = priorité, et affiche le TOTAL des non lus (ex. 3 normaux + 1 récompense = doré 4) */
@@ -1191,21 +1353,22 @@ function demarrer(CFG) {
   /* ---------- Navigation ---------- */
   var vues = ["accueil", "tarifs", "classement", "nouveautes", "messagerie", "profil", "fondateur", "compte", "mentions", "cgu", "confidentialite"];
   var titres = {
-    accueil: "FormuleFacile – Formules Excel et Google Sheets en français", tarifs: "Abonnements – FormuleFacile",
-    classement: "Classement du mois – FormuleFacile", nouveautes: "Nouveautés – FormuleFacile", messagerie: "Messagerie – FormuleFacile",
-    profil: "Profil – FormuleFacile", fondateur: "Tableau de bord Fondateur – FormuleFacile", compte: "Mon compte – FormuleFacile", mentions: "Mentions légales – FormuleFacile",
-    cgu: "Conditions d’utilisation et de vente – FormuleFacile", confidentialite: "Politique de confidentialité – FormuleFacile"
+    accueil: "FormulaSnap – Formules Excel et Google Sheets en un instant", tarifs: "Abonnements – FormulaSnap",
+    classement: "Classement du mois – FormulaSnap", nouveautes: "Nouveautés – FormulaSnap", messagerie: "Messagerie – FormulaSnap",
+    profil: "Profil – FormulaSnap", fondateur: "Tableau de bord Fondateur – FormulaSnap", compte: "Mon compte – FormulaSnap", mentions: "Mentions légales – FormulaSnap",
+    cgu: "Conditions d’utilisation et de vente – FormulaSnap", confidentialite: "Politique de confidentialité – FormulaSnap"
   };
   var vueCourante = "accueil", pile = [], argProfil = null, signature = "";
-  function route() {
+  function route(garder) {
     var hsh = (location.hash || "").replace(/^#/, ""), arg = null;
     if (hsh.indexOf("profil/") === 0) { try { arg = decodeURIComponent(hsh.slice(7)); } catch (e) { arg = null; } hsh = "profil"; }
     if (hsh === "annonces") { hsh = "nouveautes"; history.replaceState(null, "", "#nouveautes"); }
     if (vues.indexOf(hsh) < 0 || (hsh === "profil" && !arg)) hsh = "accueil";
     vueCourante = hsh;
     vues.forEach(function (v) { $("vue-" + v).hidden = (v !== hsh); });
-    document.title = titres[hsh] + (arg ? "" : "");
-    window.scrollTo(0, 0);
+    document.title = T(titres[hsh]);
+    document.body.setAttribute("data-vue", hsh);
+    if (garder !== true) window.scrollTo(0, 0);
     if (hsh === "classement") chargerClassement();
     if (hsh === "nouveautes") { chargerNouveautes(true).then(marquerNouveautesVues); }
     if (hsh === "messagerie") { ouvrirMessagerie(); }
@@ -1223,14 +1386,14 @@ function demarrer(CFG) {
 
   /* ---------- Interface selon le compte ---------- */
   function texteRestant() {
-    if (etat.role === "founder") return "Compte Fondateur : formules illimitées.";
-    if (etat.role === "admin") return "Compte administrateur : formules illimitées.";
-    if (etat.niveau === "annuel") return "Premium annuel : formules illimitées.";
-    if (etat.recompense) return "Récompense du classement : formules illimitées jusqu’au " + dateLongue(etat.recompense_fin) + ".";
+    if (etat.role === "founder") return T("Compte Fondateur : formules illimitées.");
+    if (etat.role === "admin") return T("Compte administrateur : formules illimitées.");
+    if (etat.niveau === "annuel") return T("Premium annuel : formules illimitées.");
+    if (etat.recompense) return T("Récompense du classement : formules illimitées jusqu’au {0}.", [dateLongue(etat.recompense_fin)]);
     if (typeof etat.restants !== "number") return "";
-    var s = etat.restants > 1 ? "s" : "";
-    if (etat.niveau === "mensuel") return "Premium mensuel : " + etat.restants + " formule" + s + " restante" + s + " sur " + etat.max + " pour cette période.";
-    return etat.restants > 0 ? etat.restants + " formule" + s + " gratuite" + s + " restante" + s + " aujourd’hui." : "";
+    var plur = etat.restants > 1;
+    if (etat.niveau === "mensuel") return T(plur ? "Premium mensuel : {0} formules restantes sur {1} pour cette période." : "Premium mensuel : {0} formule restante sur {1} pour cette période.", [etat.restants, etat.max]);
+    return etat.restants > 0 ? T(plur ? "{0} formules gratuites restantes aujourd’hui." : "{0} formule gratuite restante aujourd’hui.", [etat.restants]) : "";
   }
   function majLimite() {
     var el = $("limite"); vider(el);
@@ -1238,22 +1401,23 @@ function demarrer(CFG) {
     el.hidden = !epuise;
     if (!epuise) return;
     if (etat.niveau === "mensuel") {
-      el.textContent = "Tu as utilisé tes " + etat.max + " formules de cette période." + (etat.fin_periode ? " Elles reviennent à ton prochain renouvellement, le " + dateLongue(etat.fin_periode) + "." : "");
+      el.textContent = T("Tu as utilisé tes {0} formules de cette période.", [etat.max]) + (etat.fin_periode ? " " + T("Elles reviennent à ton prochain renouvellement, le {0}.", [dateLongue(etat.fin_periode)]) : "");
     } else {
-      el.appendChild(h("a", { href: "#tarifs", text: "Tu as utilisé tes " + etat.max + " formules gratuites du jour. Passe à l’abonnement Premium pour continuer." }));
+      el.appendChild(h("a", { href: "#tarifs", text: T("Tu as utilisé tes {0} formules gratuites du jour. Passe à l’abonnement Premium pour continuer.", [etat.max]) }));
     }
   }
   function detailCompte() {
     var abonne = etat.plan !== "gratuit" && (etat.statut === "active" || etat.statut === "trialing");
     var t;
-    if (estAdm()) t = "Accès illimité aux formules. Tu peux publier des nouveautés et écrire aux membres." + (etat.role === "founder" ? " Tu as accès au tableau de bord Fondateur." : "");
-    else if (etat.niveau === "annuel") t = "Premium annuel : formules illimitées." + (etat.fin_periode ? " Période en cours jusqu’au " + dateLongue(etat.fin_periode) + "." : "");
+    if (estAdm()) t = T("Accès illimité aux formules. Tu peux publier des nouveautés et écrire aux membres.") + (etat.role === "founder" ? " " + T("Tu as accès au tableau de bord Fondateur.") : "");
+    else if (etat.niveau === "annuel") t = T("Premium annuel : formules illimitées.") + (etat.fin_periode ? " " + T("Période en cours jusqu’au {0}.", [dateLongue(etat.fin_periode)]) : "");
     else if (etat.niveau === "mensuel") {
-      t = etat.recompense ? "Premium mensuel + récompense : tes formules sont illimitées jusqu’au " + dateLongue(etat.recompense_fin) + " et ne sont pas décomptées de tes " + etat.max + " formules."
-        : "Il te reste " + pluriel(etat.restants === null ? etat.max : etat.restants, "formule") + " sur " + etat.max + " pour cette période. Le quota repasse à " + etat.max + " à chaque renouvellement (non cumulable)." + (abonne && etat.fin_periode ? " Prochain renouvellement : " + dateLongue(etat.fin_periode) + "." : "");
-    } else if (etat.recompense) t = "Récompense du classement : formules illimitées jusqu’au " + dateLongue(etat.recompense_fin) + ".";
-    else t = "Compte gratuit : " + etat.max + " formules par jour. Passe Premium pour plus.";
-    if (etat.recompenses_reserve > 0) t += " Tu as " + pluriel(etat.recompenses_reserve, "récompense") + " en réserve : " + (etat.niveau === "annuel" ? "elle démarrera automatiquement à la fin de ton abonnement annuel s’il n’est pas renouvelé." : "elle démarrera automatiquement à la fin de la récompense en cours.");
+      var rest = etat.restants === null ? etat.max : etat.restants;
+      t = etat.recompense ? T("Premium mensuel + récompense : tes formules sont illimitées jusqu’au {0} et ne sont pas décomptées de tes {1} formules.", [dateLongue(etat.recompense_fin), etat.max])
+        : T(rest > 1 ? "Il te reste {0} formules sur {1} pour cette période. Le quota repasse à {1} à chaque renouvellement (non cumulable)." : "Il te reste {0} formule sur {1} pour cette période. Le quota repasse à {1} à chaque renouvellement (non cumulable).", [rest, etat.max]) + (abonne && etat.fin_periode ? " " + T("Prochain renouvellement : {0}.", [dateLongue(etat.fin_periode)]) : "");
+    } else if (etat.recompense) t = T("Récompense du classement : formules illimitées jusqu’au {0}.", [dateLongue(etat.recompense_fin)]);
+    else t = T("Compte gratuit : {0} formules par jour. Passe Premium pour plus.", [etat.max]);
+    if (etat.recompenses_reserve > 0) t += " " + T(etat.recompenses_reserve > 1 ? "Tu as {0} récompenses en réserve : " : "Tu as {0} récompense en réserve : ", [etat.recompenses_reserve]) + T(etat.niveau === "annuel" ? "elle démarrera automatiquement à la fin de ton abonnement annuel s’il n’est pas renouvelé." : "elle démarrera automatiquement à la fin de la récompense en cours.");
     return t;
   }
   function majInterface() {
@@ -1299,6 +1463,7 @@ function demarrer(CFG) {
   function rafraichirStatut() {
     return api("/api/statut").then(function (res) {
       if (res.ok && res.d && typeof res.d.connecte === "boolean") { etat = res.d; }
+      appliquerPrefsCompte();
       majInterface(); battement();
       /* Si on était déjà sur une page (profil, messagerie…) avant de connaître le compte, on la redessine */
       var sig = etat.connecte + "|" + etat.role + "|" + etat.pseudo;
@@ -1317,7 +1482,7 @@ function demarrer(CFG) {
   /* ---------- Photos de profil ---------- */
   AVATARS.forEach(function (nom) {
     $("grille-avatars").appendChild(h("label", { class: "choix-avatar" },
-      h("input", { type: "radio", name: "avatar", value: nom, "aria-label": "Photo " + nom }),
+      h("input", { type: "radio", name: "avatar", value: nom, "aria-label": T("Photo {0}", [nom]) }),
       h("img", { src: "/avatars/" + nom, alt: "", width: 64, height: 64, loading: "lazy" })));
   });
   $("c-edit").addEventListener("click", function () { editionProfil = true; $("p-pseudo").value = etat.pseudo || ""; majInterface(); });
@@ -1539,7 +1704,7 @@ function demarrer(CFG) {
   })();
   function chargerClassement() {
     var mois = moisClassement === "precedent" ? debutMoisParis(-1) : debutMoisParis(0);
-    $("classement-sous-titre").textContent = "Les personnes qui ont fait le plus de demandes en " + nomMois(mois) + ". Le classement repart de zéro chaque mois (heure de Paris).";
+    $("classement-sous-titre").textContent = T("Les personnes qui ont fait le plus de demandes en {0}. Le classement repart de zéro chaque mois (heure de Paris).", [nomMois(mois)]);
     $("classement-regle").textContent = "Tout le monde concourt avec les mêmes règles, équipe comprise. Seules les demandes réussies comptent, une même question n’est comptée qu’une fois par jour.";
     var inv = vider($("classement-invite"));
     if (sb && !etat.connecte) { inv.hidden = false; inv.appendChild(h("a", { href: "#compte", text: "Connecte-toi pour apparaître dans le classement." })); }
@@ -1556,13 +1721,13 @@ function demarrer(CFG) {
         var rang = h("span", { class: "rang" }, l.rang <= 3 ? medaille(l.rang) : "#" + l.rang);
         var nom = h("span", { class: "nom" }, lienPseudo(l.pseudo), rendreBadges(l.badges));
         var li = h("li", { class: moi && l.pseudo.toLowerCase() === moi ? "moi" : "" },
-          rang, h("a", { class: "lien-pseudo", href: "#profil/" + encodeURIComponent(l.pseudo), "aria-label": "Profil de " + l.pseudo, tabindex: "-1" }, creerAvatar(l.avatar, "pdp")),
-          nom, h("span", { class: "score", text: pluriel(l.n, "utilisation") }));
+          rang, h("a", { class: "lien-pseudo", href: "#profil/" + encodeURIComponent(l.pseudo), "aria-label": T("Profil de {0}", [l.pseudo]), tabindex: "-1" }, creerAvatar(l.avatar, "pdp")),
+          nom, h("span", { class: "score", text: T(l.n > 1 ? "{0} utilisations" : "{0} utilisation", [l.n]) }));
         liste.appendChild(li);
       });
       /* Toujours 100 places affichées : les places vides sont purement visuelles (aucun faux compte en base) */
       for (var i = lignes.length + 1; i <= 100; i++) {
-        liste.appendChild(h("li", { class: "libre", "aria-label": "Place " + i + " libre" },
+        liste.appendChild(h("li", { class: "libre", "aria-label": T("Place {0} libre", [i]) },
           h("span", { class: "rang", text: "#" + i }), h("span", { class: "pdp-vide", "aria-hidden": "true" }),
           h("span", { class: "nom", text: "Place libre" }), h("span", { class: "score", text: "—" })));
       }
@@ -1576,19 +1741,22 @@ function demarrer(CFG) {
     var avant = (!reset && nouveautes.length) ? nouveautes[nouveautes.length - 1].id : null;
     return Promise.resolve(sb.rpc("liste_nouveautes", { p_limite: 10, p_avant: avant })).then(function (r) {
       var d = (r && r.data) || [];
-      nouveautes = reset ? d : nouveautes.concat(d); nlFin = d.length < 10; rendreNouveautes();
+      nouveautes = reset ? d : nouveautes.concat(d); nlFin = d.length < 10; rendreNouveautes(); demanderTraductions("annonce", d, rendreNouveautes);
     }).catch(function () {});
   }
   function rendreNouveautes() {
     var fil = vider($("fil"));
     if (!nouveautes.length) fil.appendChild(h("p", { class: "vide", text: "Aucune nouveauté pour l’instant." }));
     nouveautes.forEach(function (a) {
-      var auteur = a.auteur_pseudo
+      /* Officiel = décidé par la base (colonne « officiel »), jamais d'après le texte du pseudo */
+      var officiel = a.officiel === true || !a.auteur_pseudo;
+      var auteur = !officiel
         ? h("div", { class: "auteur" }, lienPseudo(a.auteur_pseudo, a.auteur_avatar || null, "pdp petit"), rendreBadges(a.auteur_badges))
-        : h("div", { class: "auteur" }, h("span", { class: "logo-equipe" }, svg("equipe")), h("strong", { text: "Équipe FormuleFacile" }));
+        : h("div", { class: "auteur" }, h("span", { class: "logo-equipe" }, svg("equipe")), h("strong", { text: "Équipe FormulaSnap", translate: "no" }), h("span", { class: "officiel", text: "OFFICIEL" }));
+      var c = contenuAffiche("annonce", a);
       var art = h("article", { class: "annonce" }, auteur,
-        h("header", null, h("h2", { text: a.titre }), h("time", { datetime: a.created_at, text: dateHeure(a.created_at) })),
-        h("p", { text: a.texte }));
+        h("header", null, h("h2", { text: c.titre, translate: "no" }), h("time", { datetime: a.created_at, text: dateHeure(a.created_at) })),
+        h("p", { text: c.texte, translate: "no" }), noteTraduction("annonce", a, c));
       if (estAdm()) {
         art.appendChild(h("button", { type: "button", class: "suppr", text: "Supprimer", onclick: function () {
           modal("Supprimer cette nouveauté ?", h("p", { text: "Cette action est définitive." }), [
@@ -1614,7 +1782,7 @@ function demarrer(CFG) {
   };
   function reglerFormPub() {
     var t = $("pub-type").value;
-    $("pub-aide").textContent = AIDES[t]; $("pub-ligne-pseudo").hidden = t !== "prive"; $("pub-ligne-essentiel").hidden = t !== "general";
+    $("pub-aide").textContent = T(AIDES[t]); $("pub-ligne-signature").hidden = t === "general"; $("pub-ligne-pseudo").hidden = t !== "prive"; $("pub-ligne-essentiel").hidden = t !== "general";
     $("pub-envoyer").textContent = t === "nouveaute" ? "Publier" : "Envoyer";
   }
   $("pub-type").addEventListener("change", reglerFormPub); reglerFormPub();
@@ -1622,10 +1790,10 @@ function demarrer(CFG) {
   function envoyerPub(confirme) {
     var t = $("pub-type").value, b = $("pub-envoyer");
     b.disabled = true;
-    return api("/api/admin", { method: "POST", body: JSON.stringify({ action: "publier", type: t, titre: $("pub-titre").value, texte: $("pub-texte").value, pseudo: $("pub-pseudo").value, essentiel: $("pub-essentiel").checked, confirme: confirme === true }) }).then(function (res) {
+    return api("/api/admin", { method: "POST", body: JSON.stringify({ action: "publier", type: t, titre: $("pub-titre").value, texte: $("pub-texte").value, pseudo: $("pub-pseudo").value, essentiel: $("pub-essentiel").checked, signature: $("pub-signature").value === "equipe" && t !== "general" ? "equipe" : "moi", confirme: confirme === true }) }).then(function (res) {
       if (!res.ok) { msgPub(res.d.erreur || "Envoi impossible.", true); return; }
       $("pub-titre").value = ""; $("pub-texte").value = "";
-      msgPub(t === "nouveaute" ? "Nouveauté publiée." : t === "general" ? (res.d.doublon ? "Ce message identique a déjà été envoyé aujourd’hui : rien n’a été renvoyé." : "Message envoyé à " + pluriel(res.d.destinataires, "compte") + ".") : "Message envoyé.", false);
+      msgPub(t === "nouveaute" ? "Nouveauté publiée." : t === "general" ? (res.d.doublon ? "Ce message identique a déjà été envoyé aujourd’hui : rien n’a été renvoyé." : T(res.d.destinataires > 1 ? "Message envoyé à {0} comptes." : "Message envoyé à {0} compte.", [res.d.destinataires])) : "Message envoyé.", false);
       if (t === "nouveaute") return chargerNouveautes(true);
     }).catch(function () { msgPub("Connexion impossible.", true); }).then(function () { b.disabled = false; });
   }
@@ -1671,7 +1839,7 @@ function demarrer(CFG) {
     var avant = (!reset && messages.length) ? messages[messages.length - 1].id : null;
     return Promise.resolve(sb.rpc("mes_messages", { p_limite: 20, p_avant: avant })).then(function (r) {
       var d = (r && r.data) || [];
-      messages = reset ? d : messages.concat(d); msgFin = d.length < 20; rendreMessages();
+      messages = reset ? d : messages.concat(d); msgFin = d.length < 20; rendreMessages(); demanderTraductions("message", d, rendreMessages);
     }).catch(function () {});
   }
   function rendreReponse() {
@@ -1703,18 +1871,18 @@ function demarrer(CFG) {
     $("msg-vide").hidden = messages.length > 0; $("msg-plus").hidden = msgFin || !messages.length;
     messages.forEach(function (m) {
       var moi = m.auteur === "utilisateur", ouvert = !!ouverts[m.id];
-      var exp;
-      if (m.auteur === "systeme") exp = h("span", { class: "etiquette-systeme" }, h("span", { class: "logo-equipe" }, svg("equipe")), "FormuleFacile — Système officiel", h("span", { class: "officiel", text: "OFFICIEL" }));
+      var exp, c = contenuAffiche("message", m);
+      if (m.auteur === "systeme" || m.officiel === true) exp = h("span", { class: "etiquette-systeme" }, h("span", { class: "logo-equipe" }, svg("equipe")), "FormulaSnap — Système officiel", h("span", { class: "officiel", text: "OFFICIEL" }));
       else if (m.auteur === "admin") exp = h("span", { class: "auteur", style: "display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap" }, lienPseudo(m.admin_pseudo, m.admin_avatar || null, "pdp petit"), rendreBadges(m.admin_badges));
       else exp = h("strong", { text: "Vous" });
-      var apercu = (m.titre || m.texte || "").slice(0, 90);
+      var apercu = (c.titre || c.texte || "").slice(0, 90);
       var carte = h("div", { class: "msg" + (!m.lu && !moi ? " non-lu" : "") + (m.doree ? " doree" : "") + (moi ? " moi" : "") },
         h("div", { style: "padding:10px 12px 0" }, exp),
         h("button", { type: "button", class: "msg-tete", "aria-expanded": ouvert ? "true" : "false", onclick: function () { basculer(m); } },
           (!m.lu && !moi) ? h("span", { class: "point-nl", "aria-label": "Non lu" }) : null,
-          h("span", { class: "qui" }, h("span", { class: "sujet", text: m.titre || (moi ? "Ta réponse" : "Message") }), h("small", { text: dateHeure(m.created_at) + (ouvert ? "" : " — " + apercu) }))));
+          h("span", { class: "qui" }, h("span", { class: "sujet", text: c.titre || T(moi ? "Ta réponse" : "Message"), translate: c.titre ? "no" : null }), h("small", { text: dateHeure(m.created_at) + (ouvert ? "" : " — " + apercu) }))));
       if (ouvert) {
-        carte.appendChild(h("div", { class: "msg-corps", text: m.texte }));
+        carte.appendChild(h("div", { class: "msg-corps", text: c.texte, translate: "no" })); var nt = noteTraduction("message", m, c); if (nt) carte.appendChild(nt);
         if (!moi) carte.appendChild(h("div", { class: "msg-actions" }, h("button", { type: "button", class: "petit-btn danger", text: "Signaler ce message", onclick: function () { signaler(m); } })));
       }
       liste.appendChild(carte);
@@ -1748,7 +1916,7 @@ function demarrer(CFG) {
     api("/api/admin", { method: "POST", body: JSON.stringify({ action: "inbox" }) }).then(function (res) {
       var l = vider($("adm-liste"));
       if (!res.ok) { l.appendChild(h("p", { class: "erreur", text: res.d.erreur || "Erreur." })); return; }
-      $("adm-sig").textContent = res.d.signalements ? res.d.signalements + " signalement(s) à traiter." : "Aucun signalement à traiter.";
+      $("adm-sig").textContent = res.d.signalements ? T("{0} signalement(s) à traiter.", [res.d.signalements]) : T("Aucun signalement à traiter.");
       if (res.d.signalements) { $("adm-sig").appendChild(document.createTextNode(" ")); $("adm-sig").appendChild(h("button", { type: "button", class: "petit-btn", text: "Voir", onclick: voirSignalements })); }
       if (!res.d.conversations.length) l.appendChild(h("p", { class: "vide", text: "Aucune conversation pour l’instant." }));
       res.d.conversations.forEach(function (c) {
@@ -1760,24 +1928,30 @@ function demarrer(CFG) {
     });
   }
   function ouvrirFil(pseudo) {
-    api("/api/admin", { method: "POST", body: JSON.stringify({ action: "fil", pseudo: pseudo }) }).then(function (res) {
+    api("/api/admin", { method: "POST", body: JSON.stringify({ action: "fil", pseudo: pseudo }) }).then(function (res) { ouvrirFilRendu(res, pseudo); });
+  }
+  function ouvrirFilRendu(res, pseudo) {
+    {
       var z = vider($("adm-fil")); $("adm-fil").hidden = false; $("adm-liste").hidden = true;
       z.appendChild(h("button", { type: "button", class: "btn clair", text: "← Toutes les conversations", onclick: chargerBoiteAdmin }));
       z.appendChild(h("h2", { style: "margin-top:14px" }, lienPseudo(pseudo)));
+      var rendreFil = function () { ouvrirFilRendu(res, pseudo); };
       (res.d.messages || []).forEach(function (m) {
+        var c = contenuAffiche("message", m);
         z.appendChild(h("div", { class: "msg" + (m.auteur === "utilisateur" ? " moi" : "") },
           h("div", { style: "padding:10px 12px 0" }, h("strong", { text: m.auteur === "utilisateur" ? pseudo : m.auteur === "admin" ? "Administration" : "Système" }), " ", h("small", { class: "vide", text: dateHeure(m.created_at) })),
-          h("div", { class: "msg-corps", style: "padding-top:6px", text: (m.titre ? m.titre + "\n\n" : "") + m.texte })));
+          h("div", { class: "msg-corps", style: "padding-top:6px", translate: "no", text: (c.titre ? c.titre + "\n\n" : "") + c.texte }), noteTraduction("message", m, c, rendreFil)));
       });
+      demanderTraductions("message", res.d.messages || [], rendreFil, true);
       var ta = h("textarea", { maxlength: "2000", "aria-label": "Message à envoyer" }), info = h("p", { class: "message", hidden: true });
-      z.appendChild(h("div", { class: "reponse" }, h("strong", { text: "Écrire à " + pseudo + " (une réponse possible)" }), ta,
+      z.appendChild(h("div", { class: "reponse" }, h("strong", { text: T("Écrire à {0} (une réponse possible)", [pseudo]) }), ta,
         h("div", { class: "actions" }, h("button", { type: "button", class: "btn", text: "Envoyer", onclick: function () {
           if (!ta.value.trim()) return;
           api("/api/admin", { method: "POST", body: JSON.stringify({ action: "publier", type: "prive", pseudo: pseudo, texte: ta.value }) }).then(function (r) {
             if (r.ok) ouvrirFil(pseudo); else { info.textContent = r.d.erreur || "Erreur."; info.className = "message err"; info.hidden = false; }
           });
         } })), info));
-    });
+    }
   }
   function voirSignalements() {
     api("/api/admin", { method: "POST", body: JSON.stringify({ action: "signalements" }) }).then(function (res) {
@@ -1785,7 +1959,7 @@ function demarrer(CFG) {
       z.appendChild(h("button", { type: "button", class: "btn clair", text: "← Retour", onclick: chargerBoiteAdmin }));
       z.appendChild(h("h2", { style: "margin-top:14px", text: "Signalements" }));
       (res.d.signalements || []).forEach(function (s) {
-        z.appendChild(h("div", { class: "msg" }, h("div", { class: "msg-corps", style: "padding-top:10px", text: "Signalé par " + s.par + " (" + dateHeure(s.date) + ")\nMotif : " + (s.motif || "—") + "\n\n" + (s.message ? (s.message.titre ? s.message.titre + "\n" : "") + s.message.texte : "(message supprimé)") }),
+        z.appendChild(h("div", { class: "msg" }, h("div", { class: "msg-corps", style: "padding-top:10px", text: T("Signalé par {0} ({1})", [s.par, dateHeure(s.date)]) + "\n" + T("Motif : {0}", [s.motif || "—"]) + "\n\n" + (s.message ? (s.message.titre ? s.message.titre + "\n" : "") + s.message.texte : T("(message supprimé)")) }),
           h("div", { class: "msg-actions" }, h("button", { type: "button", class: "petit-btn", text: "Marquer comme traité", onclick: function () { api("/api/admin", { method: "POST", body: JSON.stringify({ action: "traiter_signalement", id: s.id }) }).then(voirSignalements); } }))));
       });
       if (!(res.d.signalements || []).length) z.appendChild(h("p", { class: "vide", text: "Aucun signalement." }));
@@ -1800,7 +1974,7 @@ function demarrer(CFG) {
     Promise.resolve(sb.rpc("profil_public", { p_pseudo: pseudo })).then(function (r) {
       var p = r && r.data; vider(box);
       if (!p) { box.appendChild(h("h1", { text: "Profil introuvable" })); box.appendChild(h("p", { text: "Aucun membre ne porte ce pseudo." })); return; }
-      document.title = p.pseudo + " – FormuleFacile";
+      document.title = p.pseudo + " – FormulaSnap";
       box.appendChild(h("div", { class: "profil-tete" }, creerAvatar(p.avatar, "pdp grand"), h("div", null, h("div", { class: "nom-gros", text: p.pseudo }), rendreBadges(p.badges))));
       if (p.badges && p.badges.length) {
         var ul = h("ul", { class: "desc-badges" });
@@ -1809,7 +1983,7 @@ function demarrer(CFG) {
       }
       var mr = p.meilleur_rang;
       box.appendChild(h("div", { class: "stats" },
-        h("div", { class: "stat" }, h("b", { text: mr ? "#" + mr.rang : "—" }), h("span", { text: mr ? "Meilleur rang (" + nomMois(mr.mois) + ")" : "Meilleur rang : aucun pour l’instant" })),
+        h("div", { class: "stat" }, h("b", { text: mr ? "#" + mr.rang : "—" }), h("span", { text: mr ? T("Meilleur rang ({0})", [nomMois(mr.mois)]) : T("Meilleur rang : aucun pour l’instant") })),
         h("div", { class: "stat" }, h("b", { text: p.rang_actuel ? "#" + p.rang_actuel : "—" }), h("span", { text: "Rang actuel" })),
         h("div", { class: "stat" }, h("b", { text: String(p.total || 0) }), h("span", { text: "Formules générées" })),
         h("div", { class: "stat" }, h("b", { text: String(p.podiums || 0) }), h("span", { text: "Podiums (top 3)" }))));
@@ -1819,18 +1993,18 @@ function demarrer(CFG) {
           h("button", { type: "button", class: "btn" + (etat.est_fondateur ? " clair" : ""), text: "Gérer les badges", onclick: function () { gererBadges(p.pseudo); } }),
           h("button", { type: "button", class: "btn clair", text: "Envoyer un message", onclick: function () { envoyerMessageA(p.pseudo); } })));
       }
-      box.appendChild(h("p", { class: "depuis", text: "Membre depuis " + dateCourte(p.membre_depuis) + " (" + anciennete(p.membre_depuis) + ")" }));
+      box.appendChild(h("p", { class: "depuis", text: T("Membre depuis {0} ({1})", [dateCourte(p.membre_depuis), anciennete(p.membre_depuis)]) }));
     }).catch(function () { vider(box).appendChild(h("p", { class: "erreur", text: "Impossible de charger ce profil." })); });
   }
   function gererBadges(pseudo) {
     api("/api/admin", { method: "POST", body: JSON.stringify({ action: "badges_lire", pseudo: pseudo }) }).then(function (res) {
       /* Si on n'a pas pu lire les badges actuels, on N'AFFICHE PAS des cases décochées (risque de tout retirer par erreur) */
       if (!res.ok || !res.d || !Array.isArray(res.d.actifs)) {
-        modal("Gérer les badges", h("p", { class: "message err", text: "Impossible de lire les badges actuels de " + pseudo + " : " + ((res.d && res.d.erreur) || "réponse invalide") + ". Par sécurité, l’enregistrement est désactivé." }), [{ texte: "Fermer", clair: true, action: function (fermer) { fermer(); } }]);
+        modal("Gérer les badges", h("p", { class: "message err", text: T("Impossible de lire les badges actuels de {0} : {1}. Par sécurité, l’enregistrement est désactivé.", [pseudo, (res.d && res.d.erreur) || T("réponse invalide")]) }), [{ texte: "Fermer", clair: true, action: function (fermer) { fermer(); } }]);
         return;
       }
       var actuels = res.d.actifs, coches = {};
-      var form = h("div", null, h("p", { text: "Badges manuels de " + pseudo + ". Cocher envoie un message de félicitations (une seule réponse possible). Décocher ne prévient pas la personne." }));
+      var form = h("div", null, h("p", { text: T("Badges manuels de {0}. Cocher envoie un message de félicitations (une seule réponse possible). Décocher ne prévient pas la personne.", [pseudo]) }));
       BADGES_MANUELS.forEach(function (b) {
         var inp = h("input", { type: "checkbox", value: b[0] }); inp.checked = actuels.indexOf(b[0]) > -1; coches[b[0]] = inp;
         form.appendChild(h("label", { class: "coche" }, inp, badgeEl(b[0])));
@@ -1853,7 +2027,7 @@ function demarrer(CFG) {
   }
   function envoyerMessageA(pseudo) {
     var titre = h("input", { type: "text", maxlength: "120", "aria-label": "Titre" }), ta = h("textarea", { maxlength: "2000", "aria-label": "Message" }), info = h("p", { class: "message err", hidden: true });
-    modal("Message à " + pseudo, h("div", null, h("label", { text: "Titre (facultatif)" }), titre, h("label", { text: "Message", style: "margin-top:10px" }), ta, h("p", { class: "petit", style: "margin:8px 0 0", text: "La personne pourra répondre une seule fois." }), info), [
+    modal(T("Message à {0}", [pseudo]), h("div", null, h("label", { text: "Titre (facultatif)" }), titre, h("label", { text: "Message", style: "margin-top:10px" }), ta, h("p", { class: "petit", style: "margin:8px 0 0", text: "La personne pourra répondre une seule fois." }), info), [
       { texte: "Envoyer", action: function (fermer, bt) {
         if (!ta.value.trim()) return; bt.disabled = true;
         api("/api/admin", { method: "POST", body: JSON.stringify({ action: "publier", type: "prive", pseudo: pseudo, titre: titre.value, texte: ta.value }) }).then(function (r) {
@@ -1871,7 +2045,7 @@ function demarrer(CFG) {
     var question = $("question").value.trim();
     if (question.length < 5) { montrerErreur("Décris ce que tu veux calculer (5 caractères minimum)."); return; }
     var bouton = $("go"); bouton.disabled = true; bouton.textContent = "Génération…";
-    api("/api/formule", { method: "POST", body: JSON.stringify({ question: question, logiciel: $("logiciel").value }) }).then(function (res) {
+    api("/api/formule", { method: "POST", body: JSON.stringify({ question: question, logiciel: $("logiciel").value, langue_formule: $("langue-formule").value, langue_explication: I18N.lang, separateur: $("sep-formule").value }) }).then(function (res) {
       if (res.status === 429 && res.d.limite) { etat.restants = 0; etat.illimite = false; if (res.d.niveau) etat.niveau = res.d.niveau; if (res.d.max) etat.max = res.d.max; return; }
       if (!res.ok) { montrerErreur(res.d.erreur || "Une erreur est survenue."); return; }
       if (!res.d.formule) { montrerErreur(res.d.explication || "Aucune formule trouvée."); if (typeof res.d.restants === "number") etat.restants = res.d.restants; return; }
@@ -1902,10 +2076,10 @@ function demarrer(CFG) {
      (l'écran est caché aux autres, mais c'est le SERVEUR qui refuse tout appel d'un non-Fondateur)
      ============================================================ */
   var fd = { onglet: "apercu", periode: "30j", timer: null, tic: 0, filtre: "tous", recherche: "", page: 0, detail: null, ouvrirPseudo: null, avant: null, journalFiltre: "" };
-  var nf = new Intl.NumberFormat("fr-FR");
+  var nf = { format: function (x) { return new Intl.NumberFormat(I18N.loc).format(x); } };
   function n0(v) { return nf.format(Number(v) || 0); }
   function argent(centimes, dev) {
-    try { return (Number(centimes) / 100).toLocaleString("fr-FR", { style: "currency", currency: String(dev || "eur").toUpperCase() }); } catch (e) { return (Number(centimes) / 100).toFixed(2) + " " + dev; }
+    try { return (Number(centimes) / 100).toLocaleString(I18N.loc, { style: "currency", currency: String(dev || "eur").toUpperCase() }); } catch (e) { return (Number(centimes) / 100).toFixed(2) + " " + dev; }
   }
   function ilYa(iso) {
     if (!iso) return "jamais";
@@ -1926,8 +2100,8 @@ function demarrer(CFG) {
     if (v === null || v === undefined) return "—";
     if (typeof v === "string") return BADGES[v] ? BADGES[v].lib : (LIB_ROLE[v] || v);
     if (typeof v === "object") {
-      if (v.badge) return (BADGES[v.badge] ? BADGES[v.badge].lib : v.badge) + (v.expire_le ? " (jusqu’au " + dateCourte(v.expire_le) + ")" : "");
-      if (v.type) return "Premium " + v.type + (v.fin ? " jusqu’au " + dateCourte(v.fin) : " sans fin");
+      if (v.badge) return (BADGES[v.badge] ? BADGES[v.badge].lib : v.badge) + (v.expire_le ? " " + T("(jusqu’au {0})", [dateCourte(v.expire_le)]) : "");
+      if (v.type) return v.fin ? T("Premium {0} jusqu’au {1}", [T(v.type), dateCourte(v.fin)]) : T("Premium {0} sans fin", [T(v.type)]);
     }
     var t = JSON.stringify(v); return t.length > 90 ? t.slice(0, 90) + "…" : t;
   }
@@ -1953,12 +2127,13 @@ function demarrer(CFG) {
   function basculerFd(nom, force) {
     fd.onglet = nom; erreurFd("");
     document.querySelectorAll("#fd-onglets .onglet").forEach(function (b) { b.classList.toggle("actif", b.getAttribute("data-fd") === nom); });
-    ["apercu", "graph", "finance", "users", "journal"].forEach(function (p) { $("fd-" + p).hidden = p !== nom; });
+    ["apercu", "graph", "finance", "users", "journal", "contenus"].forEach(function (p) { $("fd-" + p).hidden = p !== nom; });
     if (nom === "apercu") chargerApercu();
     if (nom === "graph") chargerGraph();
     if (nom === "finance") chargerFinance();
     if (nom === "users") { if (fd.detail) rendreDetail(); else chargerUsers(); }
     if (nom === "journal") chargerJournal(true);
+    if (nom === "contenus") chargerContenus();
   }
   document.querySelectorAll("#fd-onglets .onglet").forEach(function (b) {
     b.addEventListener("click", function () { if (b.getAttribute("data-fd") === "users") fd.detail = null; basculerFd(b.getAttribute("data-fd")); });
@@ -1984,7 +2159,7 @@ function demarrer(CFG) {
       if (!r.ok) { erreurFd(r.d.erreur || "Impossible de charger les statistiques."); return; }
       erreurFd("");
       var s = r.d.stats, g = s.generations, c = s.comptes, p = s.presence, a = s.abonnements, ro = s.roles, bu = r.d.budget, co = r.d.cout, t = s.tokens;
-      $("fd-maj").textContent = "Mis à jour à " + new Date(s.maintenant).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris" }) + " · actualisation automatique toutes les 15 secondes";
+      $("fd-maj").textContent = T("Mis à jour à {0} · actualisation automatique toutes les 15 secondes", [new Date(s.maintenant).toLocaleTimeString(I18N.loc, { timeZone: "Europe/Paris" })]);
       var z = vider($("fd-apercu"));
       z.appendChild(groupe("En direct", [
         kpi("Visiteurs présents (navigateurs actifs)", n0(p.visiteurs), "Actifs dans les 2 dernières minutes", "vert"),
@@ -2009,7 +2184,7 @@ function demarrer(CFG) {
       var pct = bu.pourcent, jauge = h("div", { class: "jauge" + (pct >= 85 ? " haut" : ""), role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct) }, h("i", { style: "width:" + pct + "%" }));
       z.appendChild(h("section", { class: "groupe-kpi" }, h("h2", { text: "Plafond global du jour" }),
         h("div", { class: "carte", style: "margin-top:10px" },
-          h("p", { style: "margin:0", text: n0(bu.utilise) + " demandes à l’IA utilisées sur " + n0(bu.max) + " autorisées aujourd’hui (" + pct + " %)." }), jauge,
+          h("p", { style: "margin:0", text: T("{0} demandes à l’IA utilisées sur {1} autorisées aujourd’hui ({2} %).", [n0(bu.utilise), n0(bu.max), pct]) }), jauge,
           h("small", { class: "vide", text: "Au-delà, les comptes non administrateurs sont mis en pause jusqu’à demain (protège ta facture IA)." }))));
       var kc = [kpi("Jetons envoyés (ce mois)", n0(t.entree_mois)), kpi("Jetons reçus (ce mois)", n0(t.sortie_mois))];
       if (co) {
@@ -2099,20 +2274,20 @@ function demarrer(CFG) {
       erreurFd("");
       var f = r.d, z = vider($("fd-finance"));
       if (!f.disponible) {
-        z.appendChild(h("div", { class: "message err", text: "Chiffres financiers indisponibles : " + (f.raison || "Stripe ne répond pas.") + " Aucun chiffre n’est affiché plutôt que de risquer une valeur fausse." }));
+        z.appendChild(h("div", { class: "message err", text: T("Chiffres financiers indisponibles :") + " " + (f.raison || T("Stripe ne répond pas.")) + " " + T("Aucun chiffre n’est affiché plutôt que de risquer une valeur fausse.") }));
         return;
       }
       var d = f.devise;
       z.appendChild(h("p", { class: "avertissement-fd" },
         h("strong", { text: f.mode === "live" ? "Stripe en mode RÉEL. " : "Stripe en mode TEST (les montants sont fictifs, ce n’est pas de l’argent réel). " }),
-        "Chiffres lus directement chez Stripe à " + new Date(f.maj).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris" }) + ". MRR = abonnements actifs au prix catalogue (remises non déduites)." +
+        "Chiffres lus directement chez Stripe à " + new Date(f.maj).toLocaleTimeString(I18N.loc, { timeZone: "Europe/Paris" }) + ". MRR = abonnements actifs au prix catalogue (remises non déduites)." +
         (f.tronque ? " Attention : plus de 3000 éléments, les totaux sont partiels." : "") + (f.devises_multiples ? " Plusieurs devises détectées : seule la principale est comptée." : "")));
       z.appendChild(groupe("Revenus récurrents", [
         kpi("MRR (par mois)", argent(f.mrr, d)), kpi("ARR (par an)", argent(f.arr, d), "MRR × 12"),
         kpi("Abonnements actifs chez Stripe", n0(f.abonnes_stripe)), kpi("Résiliations programmées", n0(f.resiliation_programmee), "actifs jusqu’à la fin de période")]));
       z.appendChild(groupe("Encaissements nets (payés − remboursés)", [
         kpi("Aujourd’hui", argent(f.net.aujourdhui, d)), kpi("Cette semaine", argent(f.net.semaine, d)),
-        kpi("Ce mois-ci", argent(f.net.mois, d)), kpi("Depuis le lancement", argent(f.net.total, d), "encaissé " + argent(f.encaisse.total, d) + " · remboursé " + argent(f.rembourse.total, d))]));
+        kpi("Ce mois-ci", argent(f.net.mois, d)), kpi("Depuis le lancement", argent(f.net.total, d), T("encaissé {0} · remboursé {1}", [argent(f.encaisse.total, d), argent(f.rembourse.total, d)]))]));
       z.appendChild(groupe("Abonnements résiliés", [
         kpi("Aujourd’hui", n0(f.resilies.aujourdhui)), kpi("Cette semaine", n0(f.resilies.semaine)), kpi("Ce mois-ci", n0(f.resilies.mois)), kpi("Depuis le lancement", n0(f.resilies.total))]));
       var m = f.marge;
@@ -2124,7 +2299,7 @@ function demarrer(CFG) {
       if (sr.ok) {
         var mp = {}; f.serie.forEach(function (x) { mp[x.t] = x.montant; });
         var pts = sr.d.points.map(function (p) { return { t: p.t, montant: mp[p.t] || 0 }; });
-        z.appendChild(barres("Encaissements nets (" + d.toUpperCase() + ")", pts, [{ cle: "montant", nom: "Encaissé − remboursé", couleur: "#1d6b43" }], function (c) { return argent(c, d); }));
+        z.appendChild(barres(T("Encaissements nets ({0})", [d.toUpperCase()]), pts, [{ cle: "montant", nom: "Encaissé − remboursé", couleur: "#1d6b43" }], function (c) { return argent(c, d); }));
       }
     }).catch(function () { erreurFd("Connexion impossible."); });
   }
@@ -2149,7 +2324,7 @@ function demarrer(CFG) {
   function libPlan(u) {
     var parts = [];
     if (u.plan !== "gratuit" && (u.statut === "active" || u.statut === "trialing")) parts.push(u.plan === "annuel" ? "Premium annuel (payant)" : "Premium mensuel (payant)");
-    if (u.offert) parts.push("Premium offert " + u.offert.type + (u.offert.fin ? " jusqu’au " + dateCourte(u.offert.fin) : " sans fin"));
+    if (u.offert) parts.push(T("Premium offert {0}", [T(u.offert.type)]) + " " + (u.offert.fin ? T("jusqu’au {0}", [dateCourte(u.offert.fin)]) : T("sans fin")));
     if (!parts.length) parts.push(u.statut === "canceled" ? "Gratuit (abonnement terminé)" : "Gratuit");
     return parts.join(" + ");
   }
@@ -2162,14 +2337,14 @@ function demarrer(CFG) {
     ligne("Abonnement", libPlan(u));
     ligne("Statut", h("span", null, h("span", { class: "point" + (u.en_ligne ? " on" : "") }), u.en_ligne ? "En ligne" : "Hors ligne"));
     ligne("Dernière activité", u.derniere_activite ? ilYa(u.derniere_activite) + " (" + dateHeure(u.derniere_activite) + ")" : "Jamais vu");
-    ligne("Compte créé", dateCourte(u.created_at) + " · ancienneté : " + anciennete(u.created_at));
+    ligne("Compte créé", T("{0} · ancienneté : {1}", [dateCourte(u.created_at), anciennete(u.created_at)]));
     ligne("Formules générées (total)", n0(u.total_formules));
     ligne("Demandes comptées aujourd’hui", n0(u.compte_aujourdhui));
     ligne("Demandes restantes", quotaTxt(u.quota));
     ligne("Rang actuel", u.rang_actuel ? "#" + u.rang_actuel : "Pas classé ce mois-ci");
     ligne("Meilleur rang historique", u.meilleur_rang ? "#" + u.meilleur_rang : "Aucun");
     ligne("Podiums", n0(u.podiums));
-    ligne("Récompenses", (u.recompense_active_fin ? "Active jusqu’au " + dateCourte(u.recompense_active_fin) : "Aucune active") + " · " + n0(u.recompenses_reserve) + " en attente");
+    ligne("Récompenses", T("{0} · {1} en attente", [u.recompense_active_fin ? T("Active jusqu’au {0}", [dateCourte(u.recompense_active_fin)]) : T("Aucune active"), n0(u.recompenses_reserve)]));
     if (u.suspendu_jusqu_au) ligne("Suspension", "Jusqu’au " + dateHeure(u.suspendu_jusqu_au) + (u.suspension_motif ? " — " + u.suspension_motif : ""));
     return dl;
   }
@@ -2190,14 +2365,14 @@ function demarrer(CFG) {
       if (fd.detail || fd.onglet !== "users") return;
       erreurFd("");
       var z = vider($("fd-liste"));
-      $("fd-total").textContent = n0(r.d.total) + " compte" + (r.d.total > 1 ? "s" : "") + " · actualisation automatique";
+      $("fd-total").textContent = T(r.d.total > 1 ? "{0} comptes · actualisation automatique" : "{0} compte · actualisation automatique", [n0(r.d.total)]);
       if (!r.d.lignes.length) z.appendChild(h("p", { class: "vide", text: "Aucun compte ne correspond." }));
       r.d.lignes.forEach(function (u) { z.appendChild(carteUtilisateur(u)); });
       var pages = Math.max(1, Math.ceil(r.d.total / r.d.par_page));
       var pg = vider($("fd-pagination")); pg.hidden = pages <= 1;
       if (pages > 1) {
         pg.appendChild(h("button", { type: "button", class: "btn clair", text: "← Précédent", disabled: fd.page === 0, onclick: function () { fd.page--; chargerUsers(); } }));
-        pg.appendChild(h("span", { text: "Page " + (fd.page + 1) + " / " + pages }));
+        pg.appendChild(h("span", { text: T("Page {0} / {1}", [fd.page + 1, pages]) }));
         pg.appendChild(h("button", { type: "button", class: "btn clair", text: "Suivant →", disabled: fd.page + 1 >= pages, onclick: function () { fd.page++; chargerUsers(); } }));
       }
     }).catch(function () { erreurFd("Connexion impossible."); });
@@ -2226,8 +2401,8 @@ function demarrer(CFG) {
     return h("div", { class: "journal-ligne" },
       h("strong", { text: LIB_ACTION[j.action] || j.action }), " ",
       h("small", { text: dateHeure(j.cree_le) }), h("br"),
-      "Par " + (j.acteur_pseudo || "système") + (avecCible ? " → " + (j.cible_pseudo || "(compte sans pseudo)") : ""), h("br"),
-      "Avant : " + dateValeur(j.ancienne_valeur) + "  ·  Après : " + dateValeur(j.nouvelle_valeur),
+      T("Par {0}", [j.acteur_pseudo || T("système")]) + (avecCible ? " → " + (j.cible_pseudo || T("(compte sans pseudo)")) : ""), h("br"),
+      T("Avant : {0}  ·  Après : {1}", [dateValeur(j.ancienne_valeur), dateValeur(j.nouvelle_valeur)]),
       j.raison ? h("span", null, h("br"), "Raison : " + j.raison) : null);
   }
   function rendreDetail() {
@@ -2320,7 +2495,7 @@ function demarrer(CFG) {
   function actionAvatar(u) {
     var choisi = null, info = h("p", { class: "message err", hidden: true }), grille = h("div", { class: "grille-mod-avatars" });
     AVATARS.forEach(function (nom) {
-      var inp = h("input", { type: "radio", name: "mod-avatar", value: nom, "aria-label": "Photo " + nom });
+      var inp = h("input", { type: "radio", name: "mod-avatar", value: nom, "aria-label": T("Photo {0}", [nom]) });
       inp.addEventListener("change", function () { choisi = nom; });
       grille.appendChild(h("label", { class: "choix-avatar" }, inp, h("img", { src: "/avatars/" + nom, alt: "", width: 64, height: 64, loading: "lazy" })));
     });
@@ -2517,6 +2692,225 @@ function demarrer(CFG) {
   setInterval(battement, 60000);
   document.addEventListener("visibilitychange", battement);
 
+  /* ============================================================
+     RÉGLAGES : langue du site, thème, langue des formules, logiciel, séparateur
+     Visiteur : mémorisé dans le navigateur. Connecté : aussi sur le compte (retrouvé sur un autre appareil).
+     ============================================================ */
+  var LANGUES_SITE = ["fr", "en", "es", "de", "it", "pt"], prefsId = null, THEME = "clair";
+  function surCompte(partiel) {
+    if (!sb || !etat.connecte) return;
+    try {
+      Promise.resolve(sb.rpc("maj_preferences", {
+        p_langue: partiel.langue || null, p_theme: partiel.theme || null, p_langue_formule: partiel.langue_formule || null,
+        p_logiciel: partiel.logiciel || null, p_sep: partiel.sep || null })).catch(function () {});
+    } catch (e) {}
+  }
+  function appliquerTheme(t, sauver) {
+    THEME = t === "sombre" ? "sombre" : "clair";
+    if (THEME === "sombre") document.documentElement.setAttribute("data-theme", "sombre"); else document.documentElement.removeAttribute("data-theme");
+    var mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.setAttribute("content", THEME === "sombre" ? "#10171a" : "#1d6b43");
+    document.querySelectorAll("[data-theme-sel] .theme-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-t") === THEME)); });
+    if (sauver) { ls("fs-theme", THEME); surCompte({ theme: THEME }); }
+  }
+  document.querySelectorAll("[data-theme-sel]").forEach(function (zone) {
+    [["clair", "sun", "Clair"], ["sombre", "moon", "Sombre"]].forEach(function (x) {
+      zone.appendChild(h("button", { type: "button", class: "theme-btn", "data-t": x[0], "aria-pressed": "false", onclick: function () { appliquerTheme(x[0], true); } }, svg(x[1]), h("span", { text: x[2] })));
+    });
+  });
+  appliquerTheme(ls("fs-theme") === "sombre" ? "sombre" : "clair", false);
+
+  function mettreCodeLangue() { $("code-langue").textContent = I18N.lang.toUpperCase(); $("sel-langue").value = I18N.lang; }
+  function redessiner() {
+    /* Re-dessine la page affichée dans la nouvelle langue, sans perdre le texte tapé ni l'endroit où l'on était */
+    document.title = T(titres[vueCourante] || titres.accueil);
+    majInterface(); majPastilles();
+    if (vueCourante === "classement") chargerClassement();
+    else if (vueCourante === "nouveautes") { rendreNouveautes(); demanderTraductions("annonce", nouveautes, rendreNouveautes); }
+    else if (vueCourante === "messagerie") { rendreMessages(); demanderTraductions("message", messages, rendreMessages); }
+    else if (vueCourante === "profil") rendreProfil(argProfil);
+    else if (vueCourante === "fondateur" && fd && fd.onglet) basculerFd(fd.onglet);
+    if ($("resultat") && !$("resultat").hidden) $("copier").textContent = T("Copier");
+    ajusterBande();
+  }
+  function changerLangue(l, sauver) {
+    if (LANGUES_SITE.indexOf(l) < 0) l = "fr";
+    I18N.setLang(l);
+    mettreCodeLangue();
+    if (!ls("fs-lf")) { $("langue-formule").value = l; }   /* tant que tu n'as pas choisi une langue de formule, elle suit celle du site */
+    if (sauver) { ls("fs-lang", l); surCompte({ langue: l }); }
+    redessiner();
+  }
+  $("sel-langue").addEventListener("change", function () { changerLangue(this.value, true); });
+
+  /* Langue / logiciel / séparateur de la formule */
+  function chargerPrefsLocales() {
+    var lf = ls("fs-lf"), lo = ls("fs-logiciel"), sp = ls("fs-sep");
+    $("langue-formule").value = LANGUES_SITE.indexOf(lf) >= 0 ? lf : I18N.lang;
+    if (lo === "excel" || lo === "sheets") $("logiciel").value = lo;
+    if (sp === "auto" || sp === "pv" || sp === "virgule") $("sep-formule").value = sp;
+    if ($("sep-formule").value !== "auto") $("avance").open = true;
+  }
+  $("langue-formule").addEventListener("change", function () { ls("fs-lf", this.value); surCompte({ langue_formule: this.value }); });
+  $("logiciel").addEventListener("change", function () { ls("fs-logiciel", this.value); surCompte({ logiciel: this.value }); });
+  $("sep-formule").addEventListener("change", function () { ls("fs-sep", this.value); surCompte({ sep: this.value }); });
+
+  /* À la connexion : les réglages du compte passent devant ; ceux qui n'existent pas encore sur le compte y sont enregistrés */
+  function appliquerPrefsCompte() {
+    if (!etat.connecte) { prefsId = null; return; }
+    if (prefsId === etat.id) return;
+    prefsId = etat.id;
+    var pr = etat.prefs || {}, envoyer = {}, change = false;
+    if (pr.langue && LANGUES_SITE.indexOf(pr.langue) >= 0) { if (pr.langue !== I18N.lang) { ls("fs-lang", pr.langue); changerLangue(pr.langue, false); change = true; } else ls("fs-lang", pr.langue); }
+    else if (ls("fs-lang")) envoyer.langue = ls("fs-lang");
+    if (pr.theme) { if (pr.theme !== THEME) appliquerTheme(pr.theme, true); } else if (ls("fs-theme")) envoyer.theme = ls("fs-theme");
+    if (pr.langue_formule) { ls("fs-lf", pr.langue_formule); } else if (ls("fs-lf")) envoyer.langue_formule = ls("fs-lf");
+    if (pr.logiciel_pref) { ls("fs-logiciel", pr.logiciel_pref); } else if (ls("fs-logiciel")) envoyer.logiciel = ls("fs-logiciel");
+    if (pr.sep_formule) { ls("fs-sep", pr.sep_formule); } else if (ls("fs-sep")) envoyer.sep = ls("fs-sep");
+    chargerPrefsLocales();
+    if (Object.keys(envoyer).length) surCompte(envoyer);
+  }
+  mettreCodeLangue(); chargerPrefsLocales();
+
+  /* ============================================================
+     BARRE DU HAUT : aucun chevauchement, quelle que soit la largeur, la langue ou le rôle
+     ============================================================ */
+  function ajusterBande() {
+    var b = document.querySelector(".bande"); if (!b) return;
+    b.classList.remove("compact", "empile", "pile");
+    function deborde(permettreRetour) {
+      var gs = b.querySelectorAll(".groupe"), i, j, enfants;
+      for (i = 0; i < gs.length; i++) {
+        /* on mesure les boutons eux-mêmes (pas scrollWidth : la pastille dorée et son étincelle dépassent volontairement) */
+        enfants = [].filter.call(gs[i].children, function (c) { return c.offsetParent !== null; });
+        var gr = gs[i].getBoundingClientRect();
+        for (j = 0; j < enfants.length; j++) {
+          var br = enfants[j].getBoundingClientRect();
+          if (br.right > gr.right + 1 || br.left < gr.left - 1) return true;
+        }
+        if (!permettreRetour) for (j = 1; j < enfants.length; j++) if (Math.abs(enfants[j].offsetTop - enfants[0].offsetTop) > 4) return true;
+      }
+      var logo = b.querySelector(".logo"), r = logo.getBoundingClientRect();
+      for (i = 0; i < gs.length; i++) {
+        enfants = [].filter.call(gs[i].children, function (c) { return c.offsetParent !== null; });
+        for (j = 0; j < enfants.length; j++) {
+          var q = enfants[j].getBoundingClientRect();
+          if (q.left < r.right - 1 && q.right > r.left + 1 && q.top < r.bottom - 1 && q.bottom > r.top + 1) return true;
+        }
+      }
+      return b.scrollWidth > b.clientWidth + 1;
+    }
+    if (!deborde()) return;
+    /* les noms des boutons sont gardés le plus longtemps possible : d'abord deux rangées, puis une colonne, les icônes seules ne sont qu'un dernier recours */
+    b.classList.add("empile"); if (!deborde(false)) return;
+    b.classList.add("pile"); if (!deborde(true)) return;
+    b.classList.remove("pile"); b.classList.add("empile", "compact"); if (!deborde(false)) return;
+    b.classList.add("pile");
+  }
+  var minuteurBande = null;
+  function planifierBande() { clearTimeout(minuteurBande); minuteurBande = setTimeout(ajusterBande, 60); }
+  window.addEventListener("resize", planifierBande);
+  window.addEventListener("orientationchange", planifierBande);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(planifierBande);
+  ["btn-fondateur", "btn-compte"].forEach(function (id) { var e = $(id); if (e && window.MutationObserver) new MutationObserver(planifierBande).observe(e, { attributes: true, attributeFilter: ["hidden"], childList: true, characterData: true, subtree: true }); });
+
+  /* ============================================================
+     TRADUCTION AUTOMATIQUE du contenu dynamique (annonces, messages)
+     Le texte original est toujours conservé et consultable ; le service est appelé côté serveur uniquement.
+     ============================================================ */
+  var TR = {};
+  function cleTr(type, id) { return I18N.lang + "|" + type + "|" + id; }
+  function contenuAffiche(type, o) {
+    var t = TR[cleTr(type, o.id)];
+    if (t && t.statut === "ok" && !t.original) return { titre: t.titre !== undefined && t.titre !== null ? t.titre : o.titre, texte: t.texte, traduit: true };
+    return { titre: o.titre, texte: o.texte, traduit: false };
+  }
+  function noteTraduction(type, o, c, rendu) {
+    var t = TR[cleTr(type, o.id)];
+    if (!t || t.statut !== "ok") return null;
+    var redraw = rendu || (type === "annonce" ? rendreNouveautes : rendreMessages);
+    var zone = h("div", { class: "trad-note" }, h("span", { text: "Traduit automatiquement" }),
+      h("button", { type: "button", text: t.original ? "Voir la traduction" : "Voir le texte original", onclick: function (e) { e.stopPropagation(); t.original = !t.original; redraw(); } }));
+    return zone;
+  }
+  function demanderTraductions(type, liste, rendu, equipe, essai) {
+    var lg = I18N.lang, ids = [], objs = {};
+    if (!liste || (type === "message" && (!sb || !etat.connecte))) return;
+    liste.forEach(function (o) {
+      if (!o || !o.id) return;
+      if (type === "message" && o.auteur === "utilisateur" && !equipe) return;   /* tes propres réponses ne sont pas traduites */
+      if (o.langue_origine === lg) return;
+      var k = cleTr(type, o.id);
+      if (TR[k]) return;
+      TR[k] = { statut: "charge" }; ids.push(o.id); objs[o.id] = o;
+    });
+    if (!ids.length) return;
+    for (var i = 0; i < ids.length; i += 20) (function (lot) {
+      api("/api/traduire", { method: "POST", body: JSON.stringify({ type: type, ids: lot, langue: lg }) }).then(function (res) {
+        var r = (res.ok && res.d && res.d.resultats) || {}, encore = [];
+        lot.forEach(function (id) {
+          var k = cleTr(type, id), x = r[id];
+          if (x && x.statut === "ok") TR[k] = { statut: "ok", titre: x.titre, texte: x.texte, original: false };
+          else if (x && x.statut === "en_cours" && (essai || 0) < 3) { delete TR[k]; encore.push(objs[id]); }
+          else TR[k] = { statut: "aucune" };
+        });
+        if (lg === I18N.lang && rendu) rendu();
+        if (encore.length) setTimeout(function () { if (lg === I18N.lang) demanderTraductions(type, encore, rendu, equipe, (essai || 0) + 1); }, 3000);
+      }).catch(function () { lot.forEach(function (id) { TR[cleTr(type, id)] = { statut: "aucune" }; }); });   /* panne : l'original reste affiché */
+    })(ids.slice(i, i + 20));
+  }
+
+  /* ============================================================
+     FONDATEUR : gestion des contenus officiels (annonces + messages système)
+     ============================================================ */
+  function chargerContenus() {
+    var type = $("fd-ct-type").value, zone = vider($("fd-ct-liste"));
+    zone.appendChild(h("p", { class: "vide", text: "Chargement…" }));
+    appelF("contenus", { type: type }).then(function (res) {
+      vider(zone);
+      if (!res.ok) { zone.appendChild(h("p", { class: "erreur", text: res.d.erreur || "Erreur." })); return; }
+      var l = res.d.contenus || [];
+      if (!l.length) { zone.appendChild(h("p", { class: "vide", text: "Aucun contenu." })); return; }
+      l.forEach(function (c) {
+        var estAnnonce = type === "annonces", id = estAnnonce ? c.id : c.ref;
+        var carte = h("article", { class: "contenu-carte" },
+          h("header", null,
+            (!estAnnonce || c.officiel) ? h("span", { class: "officiel", text: "OFFICIEL" }) : h("span", { class: "petit", text: "Annonce personnelle" }),
+            h("small", { text: dateHeure(c.created_at) + " · " + T(estAnnonce ? "Annonce publique" : "Message système") + (!estAnnonce ? " · " + T(c.destinataires > 1 ? "{0} destinataires" : "{0} destinataire", [c.destinataires]) : "") })),
+          c.titre ? h("h3", { text: c.titre, translate: "no" }) : null,
+          h("p", { text: c.texte, translate: "no" }));
+        if (c.titre_original !== c.titre || c.texte_original !== c.texte) carte.appendChild(h("details", null, h("summary", { text: "Texte original enregistré" }), h("p", { class: "texte-original", text: (c.titre_original ? c.titre_original + "\n\n" : "") + c.texte_original, translate: "no" })));
+        var actions = h("div", { class: "actions" });
+        if (estAnnonce) actions.appendChild(h("button", { type: "button", class: "petit-btn danger", text: "Supprimer l’annonce publique", onclick: function () { confirmerSuppression("annonce", id, "annonce", c); } }));
+        else {
+          if (c.destinataires > 1) actions.appendChild(h("button", { type: "button", class: "petit-btn danger", text: "Supprimer pour tous les destinataires", onclick: function () { confirmerSuppression("message", id, "groupe", c); } }));
+          actions.appendChild(h("button", { type: "button", class: "petit-btn danger", text: c.destinataires > 1 ? "Supprimer pour un seul destinataire" : "Supprimer ce message", onclick: function () { confirmerSuppression("message", id, "un", c); } }));
+        }
+        carte.appendChild(actions); zone.appendChild(carte);
+      });
+    }).catch(function () { vider(zone).appendChild(h("p", { class: "erreur", text: "Connexion impossible." })); });
+  }
+  $("fd-ct-type").addEventListener("change", chargerContenus);
+  function confirmerSuppression(type, ref, portee, c) {
+    var portees = {
+      annonce: "Cette annonce publique disparaîtra pour tout le monde.",
+      groupe: "",
+      un: "Seul un message (un destinataire) sera retiré ; les autres destinataires le gardent."
+    };
+    var phrase = portee === "groupe" ? "" : T(portees[portee]);
+    if (portee === "groupe") phrase = T("Ce message sera retiré de la messagerie de TOUS les destinataires de cet envoi ({0}).", [T(c.destinataires > 1 ? "{0} personnes" : "{0} personne", [c.destinataires])]);
+    modal(T("Supprimer ce contenu officiel ?"), h("div", null, h("p", { text: phrase }),
+      h("p", { text: "Cette action est définitive. Elle est inscrite dans le journal. Il ne sera pas recréé automatiquement." })), [
+      { texte: "Oui, supprimer", action: function (fermer, bt) {
+        bt.disabled = true;
+        appelF("contenu_supprimer", { type: type, ref: ref, portee: portee, confirmer: true }).then(function (r) {
+          fermer();
+          if (!r.ok) { erreurFd(r.d.erreur || "Suppression impossible."); return; }
+          chargerContenus();
+        }).catch(function () { fermer(); erreurFd("Connexion impossible."); });
+      } },
+      { texte: "Annuler", clair: true, action: function (fermer) { fermer(); } }]);
+  }
+
   /* ---------- Démarrage ---------- */
   pile = [location.hash || "#accueil"];
   reglerMode("connexion");
@@ -2524,6 +2918,7 @@ function demarrer(CFG) {
   majCompteurs();
   majInterface();
   battement();
+  ajusterBande();
   window.__ff = { route: route, etat: function () { return etat; } };   /* utilisé seulement par les tests */
 }
 
