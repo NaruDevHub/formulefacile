@@ -14,3 +14,6 @@ create publication supabase_realtime;
 -- Comme sur Supabase : droits par défaut très larges sur public
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+-- Sessions de connexion (pour tester la révocation des sessions)
+create table if not exists auth.sessions (id uuid primary key default gen_random_uuid(), user_id uuid references auth.users(id) on delete cascade, created_at timestamptz default now());
+grant all on auth.sessions to service_role;

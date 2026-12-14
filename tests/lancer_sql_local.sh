@@ -17,3 +17,8 @@ insert into public.annonces(titre,texte) values ('Ancienne','Texte ancien');
 EOS
 $P -d ff -f sql/01_migration.sql >/dev/null 2>/tmp/mig.err && echo "migration ok" || { echo MIG KO; tail /tmp/mig.err; }
 $P -d ff -f tests/02_scenarios.sql 2>&1 | grep -E "NOTICE:  OK|ÉCHEC|ERROR" | sed 's/psql:tests.02_scenarios.sql:[0-9]*: //'
+$P -d ff -f sql/07_fondateur.sql >/dev/null 2>/tmp/f07.err && echo "07 fondateur ok" || { echo 07 KO; tail /tmp/f07.err; }
+$P -d ff -f tests/03_fondateur.sql 2>&1 | grep -E "NOTICE:  OK|ÉCHEC|ERROR" | sed 's/psql:tests.03_fondateur.sql:[0-9]*: //'
+$P -d ff -f sql/08_formulasnap.sql >/dev/null 2>/tmp/f08.err && echo "08 formulasnap ok" || { echo 08 KO; tail /tmp/f08.err; }
+$P -d ff -f sql/08_formulasnap.sql >/dev/null 2>/tmp/f08b.err && echo "08 rejouée sans erreur (idempotente)" || { echo 08 rejeu KO; tail /tmp/f08b.err; }
+$P -d ff -f tests/04_formulasnap.sql 2>&1 | grep -E "NOTICE:  OK|ÉCHEC|ERROR" | sed 's/psql:tests.04_formulasnap.sql:[0-9]*: //'
