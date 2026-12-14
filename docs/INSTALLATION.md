@@ -31,7 +31,7 @@ Tu as collé dans des conversations/captures ta clé secrète Supabase (`sb_secr
 
 🧑 *Authentication* → *URL Configuration* :
 - **Site URL** : `https://formulefacile.vercel.app` (puis ton domaine plus tard).
-- **Redirect URLs** : ajoute `https://formulefacile.vercel.app/**` (et `https://formulefacile.fr/**` plus tard).
+- **Redirect URLs** : ajoute `https://formulefacile.vercel.app/**` (et `https://formulasnap.com/**` plus tard).
 
 🧑 *Authentication* → *Sign In / Providers* → **Email** :
 - *Confirm email* : activé (les gens doivent confirmer leur adresse).
@@ -43,7 +43,7 @@ Tu as collé dans des conversations/captures ta clé secrète Supabase (`sb_secr
 
 « Unsupported provider: provider is not enabled » veut dire que Google n'est pas activé dans Supabase. Le site affiche maintenant un message clair, mais il faut l'activer :
 
-1. 🧑 https://console.cloud.google.com → **New project** (nom : FormuleFacile).
+1. 🧑 https://console.cloud.google.com → **New project** (nom : FormulaSnap).
 2. 🧑 *APIs & Services* → *OAuth consent screen* → **External** → nom de l'app, ton email (support + développeur) → *Scopes* : `email`, `profile`, `openid` → enregistre. Clique **Publish app** (statut « In production »), sinon seuls les « testeurs » peuvent se connecter.
 3. 🧑 *Credentials* → **Create credentials** → **OAuth client ID** → type **Web application** :
    - *Authorized JavaScript origins* : `https://formulefacile.vercel.app` (+ ton domaine plus tard)
@@ -56,16 +56,16 @@ Tu as collé dans des conversations/captures ta clé secrète Supabase (`sb_secr
 
 Le site fonctionne **sans** emails : tout arrive dans la messagerie. Les emails sont un plus.
 
-**Contrainte importante** : Resend n'envoie à des adresses quelconques que depuis **un nom de domaine que tu as vérifié**. Sans domaine, il ne peut envoyer qu'à l'adresse de ton propre compte Resend (c'est ce que dit sa documentation, à confirmer au moment du test). Tant que `formulefacile.fr` n'est pas acheté :
+**Contrainte importante** : Resend n'envoie à des adresses quelconques que depuis **un nom de domaine que tu as vérifié**. Sans domaine, il ne peut envoyer qu'à l'adresse de ton propre compte Resend (c'est ce que dit sa documentation, à confirmer au moment du test). Tant que `formulasnap.com` n'est pas acheté :
 - laisse `RESEND_API_KEY` **vide** dans Vercel → aucun email ne part, rien n'est bloqué ;
 - ⚠️ avant d'activer plus tard, vide la file ancienne pour ne pas renvoyer de vieux messages : `update public.emails_a_envoyer set statut = 'ignore' where statut in ('attente','echec');`
 
-Avec un domaine (acheté par un adulte, OVH ≈ 6 €/an) :
-1. 🧑 https://resend.com → compte → **Domains** → *Add Domain* `formulefacile.fr`.
-2. 🧑 Resend te donne des lignes DNS (SPF en TXT, DKIM, et une pour le « return path »). OVH → *Web Cloud* → *Noms de domaine* → `formulefacile.fr` → *Zone DNS* → *Ajouter une entrée* : recopie chaque ligne exactement (type, nom, valeur). Clique **Verify** dans Resend (quelques minutes à quelques heures).
+Avec un domaine (acheté par un adulte, ≈ 6 à 15 €/an selon le registrar) :
+1. 🧑 https://resend.com → compte → **Domains** → *Add Domain* `formulasnap.com`.
+2. 🧑 Resend te donne des lignes DNS (SPF en TXT, DKIM, et une pour le « return path »). Chez ton registrar (là où le domaine est acheté) → gestion DNS (zone DNS) de `formulasnap.com` → *Ajouter une entrée* : recopie chaque ligne exactement (type, nom, valeur). Clique **Verify** dans Resend (quelques minutes à quelques heures).
 3. 🧑 Ajoute un **DMARC** (TXT, nom `_dmarc`) : `v=DMARC1; p=none; rua=mailto:Naru.Corporation000@gmail.com` (« p=none » = surveillance sans rien bloquer ; tu durciras plus tard).
 4. 🧑 Resend → **API Keys** → *Create* (accès « Sending ») → copie.
-5. 🧑 Vercel : `RESEND_API_KEY` = la clé, `EMAIL_FROM` = `FormuleFacile <contact@formulefacile.fr>`, `EMAIL_PLAFOND_JOUR` = `90` → redéploie.
+5. 🧑 Vercel : `RESEND_API_KEY` = la clé, `EMAIL_FROM` = `FormulaSnap <contact@formulasnap.com>`, `EMAIL_PLAFOND_JOUR` = `90` → redéploie.
 6. (Optionnel) Supabase → *Authentication → SMTP Settings* → *Enable custom SMTP* : host `smtp.resend.com`, port `465`, user `resend`, mot de passe = la clé Resend, expéditeur = ton `EMAIL_FROM`.
 
 Limites du plan gratuit Resend (vérifiées lors de ce travail) : **100 emails par jour, 3 000 par mois**. Au-delà l'envoi est mis en pause (pas de facture). Le site s'arrête à 90/jour et réessaie le lendemain : rien n'est perdu, les messages restent sur le site. Un email en panne ne bloque jamais un message du site (jusqu’à 5 essais espacés, puis marqué « echec »).

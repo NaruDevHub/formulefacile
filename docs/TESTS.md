@@ -53,14 +53,14 @@ Fais-les dans l'ordre, après l'installation. Utilise **2 comptes de test** (ex.
 
 ## F. Publication (admin)
 - ☐ Formulaire à 3 types : Nouveauté / Message système général / Message privé.
-- ☐ **Nouveauté** : visible par tous, avec ton avatar, pseudo, badges, date et heure. Les anciennes annonces s'affichent avec « Équipe FormuleFacile ».
+- ☐ **Nouveauté** : visible par tous, avec ton avatar, pseudo, badges, date et heure. Les anciennes annonces s'affichent avec « Équipe FormulaSnap ».
 - ☐ **Message général** : fenêtre de confirmation → arrive à tous les comptes, **sans** zone de réponse. Renvoyer le même texte le même jour : « déjà envoyé », pas de doublon.
 - ☐ **Privé** : à un pseudo, une seule réponse.
 - ☐ Un membre (non admin) qui tente `fetch('/api/admin', …)` reçoit 403.
 - ☐ Ancien lien `/#annonces` ouvre « Nouveautés ».
 
 ## G. Classement et récompense
-- ☐ Classement : texte « Le premier du classement remporte 14 jours de générations illimitées ! », 3 badges TOP présentés, admins marqués « Hors concours ».
+- ☐ Classement : texte « Le premier du classement remporte 14 jours de générations illimitées ! », 3 badges TOP présentés, 100 places affichées (vides = « Place libre »), plus aucun « Hors concours ».
 - ☐ Génère une même question 3 fois avec un compte connecté → le classement n'augmente que de 1 (pas de doublon).
 - ☐ Simulation d'une fin de mois sans rien envoyer : `select public.finaliser_classement('AAAA-MM-01', false, true);` (mois terminé).
 - ☐ Fin de mois réelle (ou `select public.tick();` le 1er) : 1er → message « Félicitations pour votre première place ! » + 14 jours illimités démarrés ; 2e et 3e → message + badge TOP. Relancer `tick()` : **aucun** nouveau message ni nouveau lot.
@@ -77,3 +77,25 @@ Fais-les dans l'ordre, après l'installation. Utilise **2 comptes de test** (ex.
 - ☐ Navigateur déconnecté, console : `fetch('<url supabase>/rest/v1/profiles?select=*', {headers:{apikey:'<clé publique>'}})` → liste vide ou erreur (pas d'emails).
 - ☐ Aucune clé `sb_secret_`, `sk-ant-`, `sk_live_` dans le dépôt GitHub (barre de recherche du dépôt).
 - ☐ Les anciennes clés d'avant sont bien supprimées (étape 0).
+
+## Fondateur (à faire à la main après installation)
+- ☐ Lien couronne visible uniquement pour le Fondateur ; badge doré en premier sur son profil.
+- ☐ Compte admin simple : pas de lien, `/api/fondateur` → 403.
+- ☐ Changer un rôle sans code / avec mauvais code → refusé ; avec bon code + pseudo retapé → appliqué et noté au Journal.
+- ☐ Suspendre un compte test : il ne peut plus générer ; « Lever la suspension » le débloque ; « Déconnecter » ferme ses sessions.
+- ☐ Offrir un Premium à un compte gratuit : quota adapté, aucun paiement créé ; retirer le Premium.
+- ☐ Badges : cases pré-cochées, décocher + enregistrer retire vraiment ; si la lecture échoue, « Enregistrer » est bloqué.
+- ☐ Finances : chiffres Stripe réels (ou « indisponible »).
+
+---
+
+## Mise à jour FormulaSnap : tests ajoutés
+
+| Fichier | Ce qu'il vérifie | Comment le lancer |
+|---|---|---|
+| `tests/04_formulasnap.sql` | Préférences par compte, remplacement du nom, drapeau officiel, usurpation impossible, cache de traduction, droits, nettoyage, suppression Fondateur (portées, anti-recréation, journal), droits SQL | `bash tests/lancer_sql_local.sh` (PostgreSQL local) |
+| `tests/api_formulasnap.mjs` | Langue/séparateur des formules + vérification serveur, traduction (droits, budget, cache, panne, injection), signature officielle, contenus Fondateur, statut | copie `api/` et `lib/` à côté (comme `api_simule.mjs`), `node api_formulasnap.mjs` |
+| `tests/playwright/*.cjs` | Navigateur réel (Chromium) : fonctionnel, matrice responsive 320→3840 px, débordements de toutes les pages, couverture des textes par langue, captures | `npm i --no-save playwright && npx playwright install chromium`, puis `node tests/playwright/fonctionnel.cjs` (idem pour les autres) |
+| `tests/ui_jsdom.js` | Mis à jour (nouveau nom, 6 onglets Fondateur) | comme avant |
+
+Aucun de ces tests ne touche à la vraie production ni n'envoie de vrai paiement.

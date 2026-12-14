@@ -22,7 +22,7 @@
   - Gratuit : démarre tout de suite. Mensuel : démarre tout de suite (non décompté des 150).
   - **Annuel : mise en réserve**, démarre automatiquement quand l'abonnement annuel s'arrête sans renouvellement (le webhook Stripe et le rattrapage s'en occupent).
   - Plusieurs victoires : **file d'attente**, une seule récompense active à la fois, jamais perdue, jamais dupliquée (contrainte unique par personne et par mois).
-- **Règle pour les administrateurs (décision prise, modifiable)** : ils **apparaissent** dans le classement avec la mention « Hors concours », sans numéro de rang, sans badge TOP et sans lot. Pour qu'ils concourent : `update public.reglages set valeur = 'non' where cle = 'recompense_exclut_admins';`. Le 1er « officiel » est donc le meilleur non-admin.
+- **Administrateurs et Fondateurs** : ils concourent au classement comme tout le monde (mêmes règles, mêmes lots, aucun avantage). L'ancien « hors concours » est supprimé. Seuls les 100 premiers comptes réels sont classés ; les places vides sont juste affichées « Place libre ».
 - **Automatisation** : `tick()` (SQL) finalise tous les mois terminés qui ne l'étaient pas (rattrapage), active les lots, nettoie les données techniques. Il est appelé par le cron Vercel (1×/jour), par chaque visite du site (au plus toutes les 10 min) et par Stripe. Sans risque de doublon (verrous + clés uniques).
 - Messages automatiques : 1re / 2e / 3e place, démarrage de la réserve ; badges manuels envoyés au nom de l'admin qui les donne (une réponse possible), groupés s'il y en a plusieurs ; retirer un badge n'envoie rien.
 
@@ -35,7 +35,7 @@ Rien n'est inventé. `stats_mensuelles` existe depuis la mise en place du classe
 - **`profiles` (emails, Stripe) n'est jamais exposée** : aucun droit pour les visiteurs, un membre ne lit que sa propre ligne, personne ne peut modifier un profil depuis le navigateur (impossible de se donner le rôle admin). Les profils publics passent par `profil_public()` qui ne renvoie ni identifiant, ni email, ni Stripe (testé).
 - Toutes les tables sensibles ont la RLS activée **et** les droits retirés (`revoke`). Chaque fonction est interdite par défaut puis ouverte au cas par cas (`sql/02_verifier.sql` te montre la liste).
 - Actions admin : vérifiées côté serveur (`/api/admin`) **et** côté base (`envoyer_admin`, `gerer_badges` refusent un non-admin).
-- Identité « FormuleFacile — Système officiel » : le type d'expéditeur vient de la base, pas du texte ; les pseudos « admin », « système », « officiel », « support »… sont interdits aux non-admins.
+- Identité « FormulaSnap — Système officiel » : le type d'expéditeur vient de la base, pas du texte ; les pseudos « admin », « système », « officiel », « support »… sont interdits aux non-admins.
 - Rendu des messages : uniquement du texte (aucun HTML interprété) → pas de XSS (testé).
 - Webhook Stripe : signature obligatoire + idempotence (table `stripe_evenements`). Un abonnement actif au prix inconnu ne donne aucun avantage.
 - `/api/cron` exige `CRON_SECRET` (comparaison à temps constant).
@@ -53,3 +53,10 @@ Classement limité à 100 lignes ; nouveautés par 10 ; messages par 20 (boutons
 ## 7. Stripe : ce qui exige le titulaire légal
 
 Compte Stripe live, vérification d'identité, IBAN, éventuelle micro-entreprise/SIRET, TVA : doivent être au nom d'un **adulte** (un parent tant que tu es mineur). Les CGU actuelles disent « sans TVA selon le régime de l'éditeur » : à faire valider par la personne titulaire. Tout le mode test est faisable seul. Je ne suis pas juriste : fais relire les CGU avant de vendre pour de vrai.
+
+## Rôles (Fondateur / Administrateur)
+- Hiérarchie vérifiée par le serveur **et** par la base (déclencheur qui bloque toute écriture de rôle hors fonctions autorisées). Un admin ne peut ni se promouvoir, ni toucher un Fondateur. Le dernier Fondateur ne peut être ni rétrogradé ni supprimé.
+- Changer un rôle : Fondateur uniquement + pseudo retapé + code `FONDATEUR_CODE_SECURITE` (5 essais / 10 min). Sans ce code configuré, c'est refusé.
+- Journal des actions d'administration : non modifiable, non supprimable, conservé 24 mois, lisible par les Fondateurs seulement.
+- Premium offert / badges d'honneur : séparés de Stripe et du classement réel ; ils ne créent aucun faux paiement.
+- Jamais accessibles, même au Fondateur : mots de passe, jetons, clés, informations bancaires.
