@@ -14,6 +14,9 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const nettoyer = (t, max) => String(t ?? "").trim().slice(0, max);
 
 const MESSAGES_ERREUR = {
+  INTROUVABLE: "Ce contenu n’existe plus.",
+  PORTEE_INVALIDE: "Portée de suppression invalide.",
+  TYPE_CONTENU_INVALIDE: "Type de contenu invalide.",
   INTERDIT: "Action réservée aux Fondateurs.",
   INTERDIT_FONDATEUR: "Cette action n’est pas permise sur un autre Fondateur.",
   AUTO_MODIFICATION: "Tu ne peux pas faire cette action sur ton propre compte.",
@@ -260,6 +263,26 @@ export default async function handler(req, res) {
         const { data, error } = await admin.rpc("mod_revoquer_sessions", { p_acteur: moi, p_cible: cible, p_raison: raison });
         if (error) throw error;
         return res.status(200).json({ ok: true, sessions_revoquees: data === true });
+      }
+      // ================= Contenus officiels (annonces + messages système) =================
+      case "contenus": {
+        const type = b.type === "messages" ? "messages" : b.type === "annonces" ? "annonces" : null;
+        if (!type) return res.status(400).json({ erreur: MESSAGES_ERREUR.TYPE_CONTENU_INVALIDE });
+        const { data, error } = await admin.rpc("fondateur_contenus", { p_acteur: moi, p_type: type, p_limite: 60 });
+        if (error) throw error;
+        return res.status(200).json({ type, contenus: data || [] });
+      }
+      case "contenu_supprimer": {
+        if (!exigerConfirmation()) return;
+        const ref = Number(b.ref);
+        if (!Number.isSafeInteger(ref) || ref <= 0) return res.status(400).json({ erreur: "Identifiant invalide." });
+        const type = b.type === "annonce" ? "annonce" : b.type === "message" ? "message" : null;
+        if (!type) return res.status(400).json({ erreur: MESSAGES_ERREUR.TYPE_CONTENU_INVALIDE });
+        const portee = type === "annonce" ? "annonce" : b.portee === "groupe" ? "groupe" : b.portee === "un" ? "un" : null;
+        if (!portee) return res.status(400).json({ erreur: MESSAGES_ERREUR.PORTEE_INVALIDE });
+        const { data, error } = await admin.rpc("fondateur_supprimer_contenu", { p_acteur: moi, p_type: type, p_ref: ref, p_portee: portee });
+        if (error) throw error;
+        return res.status(200).json({ ok: true, ...data });
       }
       default:
         return res.status(400).json({ erreur: "Action inconnue." });

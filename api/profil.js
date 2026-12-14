@@ -2,7 +2,7 @@
 import { admin, lireUtilisateur, lireEtat, estAdminRole, suspension } from "../lib/serveur.js";
 
 // Mots que les non-administrateurs n'ont pas le droit d'utiliser dans leur pseudo
-const INTERDITS = ["admin", "administrateur", "ceo", "staff", "moderateur", "formulefacile", "systeme", "officiel", "support"];
+const INTERDITS = ["admin", "administrateur", "ceo", "staff", "moderateur", "formulefacile", "formulasnap", "narucorp", "narucorporation", "systeme", "officiel", "support"];
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ erreur: "Méthode non autorisée." });

@@ -24,7 +24,17 @@ export default async function handler(req, res) {
       restants = Math.max(0, a.limite - (data?.n || 0));
     }
 
+    // Préférences du compte (langue du site, thème, langue des formules...) : retrouvées sur tous les appareils
+    let prefs = null;
+    if (user) {
+      try {
+        const { data: pr } = await admin.from("profiles").select("langue,theme,langue_formule,logiciel_pref,sep_formule").eq("id", user.id).maybeSingle();
+        if (pr) prefs = pr;
+      } catch (e) { /* les préférences ne bloquent jamais le statut */ }
+    }
+
     res.status(200).json({
+      prefs,
       connecte: !!user,
       id: user?.id || null,
       email: user?.email || null,

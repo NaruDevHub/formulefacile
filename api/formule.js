@@ -4,18 +4,7 @@ import {
   admin, lireUtilisateur, lireEtat, acces, cleQuota, empreinteIp, reglagesManquants, suspension,
   DEBIT_MAX, DEBIT_FENETRE, BUDGET_JOUR_GLOBAL, jourParis,
 } from "../lib/serveur.js";
-
-const SYSTEM = `Tu es un expert Excel et Google Sheets pour des utilisateurs francophones.
-Tu réponds UNIQUEMENT par un objet JSON, sans texte autour ni balises markdown :
-{"formule": "...", "explication": "..."}
-
-Règles :
-- La formule utilise les noms de fonctions FRANÇAIS (SI, SOMME.SI.ENS, RECHERCHEV, RECHERCHEX, NB.SI, CONCAT, TEXTE...).
-- Séparateur d'arguments : le point-virgule (;). Séparateur décimal : la virgule.
-- La formule commence par "=".
-- Si une information manque (colonnes, plage), suppose des plages réalistes (A2:A100...) et dis-le dans l'explication.
-- Explication : 2 à 4 phrases simples, en français, qui décrivent ce que fait chaque partie.
-- Si la demande n'a aucun rapport avec les tableurs, renvoie {"formule": "", "explication": "Je ne réponds qu'aux questions sur Excel et Google Sheets."}`;
+import { langueValide, promptFormule, verifierFormule } from "../lib/langues.js";
 
 // Statistiques du tableau de bord Fondateur (réussie / echec / refus + jetons). Ne bloque JAMAIS une génération.
 async function noter(resultat, tokensIn = 0, tokensOut = 0) {
@@ -30,7 +19,11 @@ export default async function handler(req, res) {
   const manque = reglagesManquants();
   if (manque.length) return res.status(500).json({ erreur: "Réglage manquant dans Vercel : " + manque.join(", ") + "." });
 
-  const { question, logiciel } = req.body || {};
+  const { question, logiciel, langue_formule, langue_explication, separateur } = req.body || {};
+  // Langue des formules et langue des explications : deux réglages indépendants, validés ici (jamais crus sur parole).
+  // Valeurs absentes = comportement d'origine (formules et explications en français, séparateur « ; »).
+  const lf = langueValide(langue_formule), le = langueValide(langue_explication);
+  const sepChoix = ["auto", "pv", "virgule"].includes(separateur) ? separateur : "auto";
   if (typeof question !== "string" || question.trim().length < 5) {
     return res.status(400).json({ erreur: "Décris ce que tu veux calculer (5 caractères minimum)." });
   }
@@ -77,32 +70,53 @@ export default async function handler(req, res) {
       }
     }
 
-    const cible = logiciel === "sheets" ? "Google Sheets (en français)" : "Excel (en français)";
+    const tableur = logiciel === "sheets" ? "sheets" : "excel";
+    const SYSTEM = promptFormule({ logiciel: tableur, langueFormule: lf, langueExplication: le, separateur: sepChoix });
     try {
-      const r = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
-        body: JSON.stringify({
-          model: "claude-haiku-5-5", max_tokens: 600, system: SYSTEM,
-          messages: [{ role: "user", content: `Logiciel : ${cible}\nDemande : ${question.trim()}` }],
-        }),
-      });
-      if (!r.ok) {
-        console.error("formule: Anthropic a répondu", r.status, (await r.text().catch(() => "")).slice(0, 300));
+      const appelerIA = async (messages) => {
+        const r = await fetch("https://api.anthropic.com/v1/messages", {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
+          body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 600, system: SYSTEM, messages }),
+        });
+        if (!r.ok) {
+          console.error("formule: Anthropic a répondu", r.status, (await r.text().catch(() => "")).slice(0, 300));
+          return { echec: true };
+        }
+        const data = await r.json();
+        return {
+          tIn: Number(data.usage?.input_tokens) || 0, tOut: Number(data.usage?.output_tokens) || 0,
+          texte: (data.content || []).map((b) => b.text || "").join("").trim(),
+        };
+      };
+      const demande = [{ role: "user", content: `Spreadsheet: ${tableur === "sheets" ? "Google Sheets" : "Excel"}\nRequest: ${question.trim()}` }];
+      let rep = await appelerIA(demande);
+      if (rep.echec) {
         await noter("echec");
         await rendreEssai();
         return res.status(502).json({ erreur: "Le service est indisponible. Réessaie dans un instant." });
       }
-      const data = await r.json();
-      const tIn = Number(data.usage?.input_tokens) || 0, tOut = Number(data.usage?.output_tokens) || 0;
-      const texte = (data.content || []).map((b) => b.text || "").join("").trim();
+      let tIn = rep.tIn, tOut = rep.tOut, texte = rep.texte;
       let resultat;
-      try { resultat = JSON.parse(texte.replace(/```json|```/g, "").trim()); }
+      const lire = (t) => JSON.parse(t.replace(/```json|```/g, "").trim());
+      try { resultat = lire(texte); }
       catch (pe) {
         console.error("formule: réponse IA illisible", texte.slice(0, 200));
         await noter("echec", tIn, tOut);
         await rendreEssai();
         return res.status(500).json({ erreur: "Impossible de générer la formule. Reformule ta demande." });
+      }
+      // Contrôle serveur : fonctions dans la bonne langue + bon séparateur. En cas d'écart : UNE seule correction demandée à l'IA.
+      const problemes = verifierFormule(resultat.formule, lf, sepChoix);
+      if (problemes.length) {
+        try {
+          const rep2 = await appelerIA([...demande, { role: "assistant", content: texte }, { role: "user", content: "Your formula does not respect the rules: " + problemes.join("; ") + ". Return the corrected JSON only." }]);
+          if (!rep2.echec) {
+            tIn += rep2.tIn; tOut += rep2.tOut;
+            const corrige = lire(rep2.texte);
+            if (verifierFormule(corrige.formule, lf, sepChoix).length <= problemes.length) resultat = corrige;
+          }
+        } catch (e) { console.error("formule: correction impossible", e?.message); }
       }
       await noter(resultat.formule ? "reussie" : "refus", tIn, tOut);
 

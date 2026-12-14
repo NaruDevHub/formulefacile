@@ -40,8 +40,12 @@ export default async function handler(req, res) {
         const titre = nettoyer(b.titre, 120), texte = nettoyer(b.texte, 2000);
         if (b.type === "nouveaute") {
           if (!titre || !texte) return res.status(400).json({ erreur: "Remplis le titre et le message." });
-          const { error } = await admin.from("annonces").insert({ titre, texte, auteur_id: adminId });
+          // Signature : décidée ICI, côté serveur, uniquement pour un administrateur/Fondateur déjà vérifié (exigerAdmin).
+          // « equipe » = publication OFFICIELLE (badge vert) ; sinon publication personnelle (avatar, pseudo, rôle, badges de l'auteur).
+          const officiel = b.signature === "equipe";
+          const { error } = await admin.from("annonces").insert({ titre, texte, auteur_id: adminId, officiel, langue_origine: "fr" });
           if (error) throw error;
+          if (officiel) { try { await admin.rpc("journaliser", { p_acteur: adminId, p_cible: null, p_action: "nouveaute_officielle", p_ancienne: null, p_nouvelle: { titre }, p_raison: null }); } catch (e) { /* le journal ne bloque pas la publication */ } }
           return res.status(200).json({ ok: true });
         }
         if (b.type === "general") {
@@ -56,7 +60,9 @@ export default async function handler(req, res) {
           const cible = await trouverPseudo(b.pseudo);
           if (!cible) return res.status(404).json({ erreur: "Ce pseudo n’existe pas." });
           if (!texte) return res.status(400).json({ erreur: "Écris un message." });
-          const { error } = await admin.rpc("envoyer_admin", { p_admin: adminId, p_dest: cible.id, p_titre: titre || null, p_texte: texte });
+          const { error } = b.signature === "equipe"
+            ? await admin.rpc("envoyer_systeme_prive", { p_admin: adminId, p_dest: cible.id, p_titre: titre || null, p_texte: texte })   // officiel : sans droit de réponse
+            : await admin.rpc("envoyer_admin", { p_admin: adminId, p_dest: cible.id, p_titre: titre || null, p_texte: texte });
           if (error) throw error;
           await apres();
           return res.status(200).json({ ok: true });
@@ -69,6 +75,7 @@ export default async function handler(req, res) {
         if (!Number.isInteger(id)) return res.status(400).json({ erreur: "Identifiant invalide." });
         const { error } = await admin.from("annonces").delete().eq("id", id);
         if (error) throw error;
+        try { await admin.rpc("nettoyer_traductions"); } catch (e) { /* ménage non bloquant */ }
         return res.status(200).json({ ok: true });
       }
 

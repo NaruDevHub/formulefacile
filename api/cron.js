@@ -20,8 +20,10 @@ export default async function handler(req, res) {
   try {
     const { data: tick, error } = await admin.rpc("tick");
     if (error) throw error;
+    let traductions = null;
+    try { const r = await admin.rpc("nettoyer_traductions"); traductions = r?.data ?? null; } catch (e) { /* ménage non bloquant */ }
     const emails = await envoyerFile(50);
-    return res.status(200).json({ ok: true, tick, emails });
+    return res.status(200).json({ ok: true, tick, emails, traductions_nettoyees: traductions });
   } catch (e) {
     console.error("cron", e?.message);
     return res.status(500).json({ erreur: "Échec de la tâche planifiée." });
