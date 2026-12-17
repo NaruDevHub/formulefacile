@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://formulasnap.com/sitemap.xml
+Sitemap: https://www.formulasnap.com/sitemap.xml

@@ -14,17 +14,19 @@ if(l!=="fr"){d.className+=" i18n-attente";setTimeout(function(){d.className=d.cl
 <title>FormulaSnap – Formules Excel et Google Sheets en un instant</title>
 <meta name="description" content="Décris ce que tu veux calculer et obtiens la formule Excel ou Google Sheets dans la langue de ton choix, avec les bons noms de fonctions et les bons séparateurs. Vos formules en un instant. Gratuit.">
 <meta name="theme-color" content="#1d6b43">
+<link rel="canonical" href="https://www.formulasnap.com/">
+<meta property="og:url" content="https://www.formulasnap.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FormulaSnap">
 <meta property="og:title" content="FormulaSnap – Formules Excel et Google Sheets en un instant">
 <meta property="og:description" content="Décris ce que tu veux calculer et obtiens la formule Excel ou Google Sheets dans la langue de ton choix. Vos formules en un instant.">
-<meta property="og:image" content="https://formulasnap.com/og-image.png">
+<meta property="og:image" content="https://www.formulasnap.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FormulaSnap – Formules Excel et Google Sheets en un instant">
 <meta name="twitter:description" content="Smart formulas in a snap. Excel and Google Sheets formulas from plain words.">
-<meta name="twitter:image" content="https://formulasnap.com/og-image.png">
+<meta name="twitter:image" content="https://www.formulasnap.com/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -1226,19 +1228,7 @@ function initInfobulle() {
 function demarrer(CFG) {
   var $ = function (id) { return document.getElementById(id); };
   initInfobulle();
-  /* Adresse publique du site (variable SITE_URL de Vercel) : lien canonique + aperçus de partage. Rien n'est écrit en dur. */
-  try {
-    var site = String((CFG && CFG.site) || "").replace(/\/+$/, "");
-    if (/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(site)) {
-      var can = document.querySelector('link[rel="canonical"]') || document.createElement("link");
-      can.setAttribute("rel", "canonical"); can.setAttribute("href", site + "/"); if (!can.parentNode) document.head.appendChild(can);
-      [["property", "og:url", site + "/"], ["property", "og:image", site + "/og-image.png"], ["name", "twitter:image", site + "/og-image.png"]].forEach(function (x) {
-        var m = document.querySelector("meta[" + x[0] + "='" + x[1] + "']");
-        if (!m) { m = document.createElement("meta"); m.setAttribute(x[0], x[1]); document.head.appendChild(m); }
-        m.setAttribute("content", x[2]);
-      });
-    }
-  } catch (e) {}
+  /* Lien canonique et aperçus : écrits en dur dans le <head> (https://www.formulasnap.com/), le script n'y touche pas. */
 
   /* ---------- Infos légales ---------- */
   document.querySelectorAll("[data-info]").forEach(function (c) { c.textContent = INFOS[c.getAttribute("data-info")] || ""; });
